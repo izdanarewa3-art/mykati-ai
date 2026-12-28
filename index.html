@@ -3,69 +3,93 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MYKATI AI</title>
 <style>
-body{margin:0;background:#0b0b0f;color:#fff;font-family:Arial}
-header{padding:16px;background:#111;border-bottom:2px solid gold;display:flex;justify-content:space-between}
-header b{color:gold;font-size:22px}
-#chat{height:calc(100vh - 150px);overflow:auto;padding:14px}
-.msg{max-width:85%;padding:12px;border-radius:16px;margin:8px 0;white-space:pre-wrap;line-height:1.5}
-.me{background:gold;color:#000;margin-left:auto}
-.ai{background:#1c1c24}
-.msg img{max-width:100%;border-radius:12px}
-.bar{display:flex;gap:8px;padding:10px;background:#111;position:fixed;bottom:0;left:0;right:0}
-input[type=text]{flex:1;padding:13px;border-radius:25px;border:1px solid #333;background:#1c1c24;color:#fff}
-button{background:gold;border:0;border-radius:25px;padding:0 18px;font-weight:bold}
-label{font-size:24px;cursor:pointer;padding:8px}
-select{background:#1c1c24;color:#fff;border-radius:12px}
+*{box-sizing:border-box}body{margin:0;background:#0e1621;color:#fff;font-family:Arial}
+header{position:fixed;top:0;left:0;right:0;height:60px;background:#17212b;display:flex;align-items:center;gap:12px;padding:8px 14px;z-index:5}
+.av{width:44px;height:44px;border-radius:50%;background:gold;color:#000;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px}
+header small{color:#7f91a4}header select{margin-left:auto;background:#0e1621;color:#fff;border:0;border-radius:10px;padding:8px}
+#chat{padding:76px 10px 118px;min-height:100vh;background:#0e1621}
+.row{display:flex;margin:6px 0}.row.me{justify-content:flex-end}
+.msg{max-width:82%;padding:9px 12px;border-radius:14px;line-height:1.5;white-space:pre-wrap;position:relative}
+.ai .msg{background:#182533;border-bottom-left-radius:4px}
+.me .msg{background:#2b5278;border-bottom-right-radius:4px}
+.time{display:block;text-align:right;font-size:11px;color:#9db2c8;margin-top:4px}
+.msg img{max-width:100%;border-radius:10px}
+.quick{position:fixed;bottom:66px;left:0;right:0;display:flex;gap:8px;padding:8px;overflow:auto;background:#0e1621}
+.quick button{background:#17212b;color:#fff;border:1px solid #2b5278;border-radius:20px;padding:8px 14px;white-space:nowrap}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#17212b;display:flex;align-items:center;gap:8px;padding:9px}
+.bar input[type=text]{flex:1;background:transparent;border:0;color:#fff;font-size:16px;outline:0}
+.send{width:46px;height:46px;border-radius:50%;border:0;background:#2aabee;color:#fff;font-size:20px}
+label{font-size:24px;cursor:pointer}
 </style></head><body>
-<header><b>MYKATI AI</b>
-<select id="market">
-<option value="bitcoin">BTC/USDT</option><option value="ethereum">ETH/USDT</option>
-<option value="sui">SUI/USDT</option><option value="solana">SOL/USDT</option>
-<option value="ripple">XRP/USDT</option>
-<option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option>
-<option value="USDJPY">USD/JPY</option>
-</select></header>
+<header><div class="av">M</div><div><b>MYKATI AI</b><br><small id="status">online</small></div>
+<select id="market"><option value="bitcoin">BTC/USDT</option><option value="ethereum">ETH/USDT</option>
+<option value="sui">SUI/USDT</option><option value="solana">SOL/USDT</option><option value="ripple">XRP/USDT</option>
+<option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option></select></header>
+
 <div id="chat"></div>
-<div class="bar">
-<label>📷<input id="pic" type="file" accept="image/*" hidden></label>
-<input id="q" type="text" placeholder="Tambayi MYKATI AI... misali: yi analysis">
-<button onclick="send()">➤</button>
+<div class="quick">
+<button onclick="quick('yi analysis')">📊 Analysis</button>
+<button onclick="quick('turomin hoton cat')">🖼️ Hoto</button>
+<button onclick="quick('menene bitcoin')">₿ Bitcoin</button>
+<button onclick="quick('kawo labaran duniya na yau')">🌍 Labarai</button>
+<button onclick="quick('koyamin trading')">🎓 Koyo</button>
 </div>
+<div class="bar"><label>📎<input id="pic" type="file" accept="image/*" hidden></label>
+<input id="q" type="text" placeholder="Message">
+<button class="send" onclick="send()">➤</button></div>
+
 <script>
-const chat=document.getElementById('chat');
-function add(t,c='ai',img=''){let d=document.createElement('div');d.className='msg '+c;
-d.innerHTML=(img?`<img src="${img}"><br>`:'')+t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-add('Sannu Ibrahim, ni ne MYKATI AI.\nKa rubuta: analysis, ko ka zabi coin/forex a sama, ko ka turo hoto.');
-document.getElementById('pic').onchange=e=>{
- let f=e.target.files[0]; if(!f)return;
- let r=new FileReader(); r.onload=()=>{add('Na karbi hotonka. Rubuta abin da kake so in yi masa: analysis / bayani.','me',r.result);
- add('Na ga hoto. Don in karanta chart din da gaske, sai mun hada Vision AI API a mataki na gaba.')}; r.readAsDataURL(f);
-};
-function rsi(p){let g=0,l=0;for(let i=p.length-14;i<p.length;i++){let d=p[i]-p[i-1];d>0?g+=d:l-=d}
-return l==0?100:100-(100/(1+g/l))}
+const chat=document.getElementById('chat'),statusEl=document.getElementById('status');
+const now=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function add(t,who='ai',img=''){
+ let r=document.createElement('div');r.className='row '+who;
+ r.innerHTML=`<div class="msg">${img?`<img src="${img}"><br>`:''}<span></span><span class="time">${now()} ${who=='me'?'✓✓':''}</span></div>`;
+ r.querySelector('span').textContent=t;chat.appendChild(r);scrollTo(0,document.body.scrollHeight);return r;
+}
+add('Sannu Ibrahim 👋 Ni ne MYKATI AI.\nKa tambaye ni komai da Hausa: trading, labarai, ilimi, ko ka ce "turomin hoton..." in kirkiro maka.');
+
+document.getElementById('pic').onchange=e=>{let f=e.target.files[0];if(!f)return;
+ let r=new FileReader();r.onload=()=>{add('Na turo hoto','me',r.result);
+ askAI('User ya turo hoto, ka gaya masa da Hausa cewa ka karba, ka tambaye shi me yake so ka yi masa da hoton: analysis na chart, bayani, ko gyara?')};r.readAsDataURL(f)};
+
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function rsi(p){let g=0,l=0;for(let i=p.length-14;i<p.length;i++){let d=p[i]-p[i-1];d>0?g+=d:l-=d}return l==0?100:100-(100/(1+g/l))}
+
 async function analysis(){
- let m=document.getElementById('market').value, box=add('Ina yin analysis...');
+ let m=document.getElementById('market').value,box=add('Ina yin analysis...'),span=box.querySelector('span');
  try{
-  if(m.includes('USD')&&m.length==6){
-   let base=m.slice(0,3),quote=m.slice(3);
-   let j=await(await fetch(`https://api.frankfurter.app/latest?from=${base}&to=${quote}`)).json();
-   box.textContent=`📊 FOREX ${m}\nFarashi: ${j.rates[quote]}\n\nFundamental: Ka duba labaran USD, interest rate da CPI kafin trade.`;
-   return;
-  }
-  let coin=await(await fetch(`https://api.coingecko.com/api/v3/coins/${m}?localization=false&tickers=false&community_data=false&developer_data=false`)).json();
-  let chart=await(await fetch(`https://api.coingecko.com/api/v3/coins/${m}/market_chart?vs_currency=usd&days=30`)).json();
-  let p=chart.prices.map(x=>x[1]), price=p[p.length-1];
-  let ma7=avg(p.slice(-7)),ma25=avg(p.slice(-25)),r=rsi(p);
+  if(m.length==6){let j=await(await fetch(`https://api.frankfurter.app/latest?from=${m.slice(0,3)}&to=${m.slice(3)}`)).json();
+   span.textContent=`📊 FOREX ${m}\nFarashi: ${j.rates[m.slice(3)]}\n\nFundamental: ka duba USD news, CPI da interest rate kafin trade.`;return}
+  let c=await(await fetch(`https://api.coingecko.com/api/v3/coins/${m}?localization=false&tickers=false&community_data=false&developer_data=false`)).json();
+  let ch=await(await fetch(`https://api.coingecko.com/api/v3/coins/${m}/market_chart?vs_currency=usd&days=30`)).json();
+  let p=ch.prices.map(x=>x[1]),price=p.at(-1),ma7=avg(p.slice(-7)),ma25=avg(p.slice(-25)),r=rsi(p);
   let bias=price>ma7&&ma7>ma25?'BULLISH 📈':price<ma7&&ma7<ma25?'BEARISH 📉':'NEUTRAL ➡️';
-  box.textContent=`📊 ${coin.symbol.toUpperCase()}/USDT ANALYSIS\n\n💰 Farashi: $${price.toLocaleString()}\n24h: ${coin.market_data.price_change_percentage_24h.toFixed(2)}%\n\n🔧 TECHNICAL\nTrend: ${bias}\nMA7: $${ma7.toFixed(4)}\nMA25: $${ma25.toFixed(4)}\nRSI: ${r.toFixed(1)}\n\n🏦 FUNDAMENTAL\nMarket Cap: $${coin.market_data.market_cap.usd.toLocaleString()}\nVolume 24h: $${coin.market_data.total_volume.usd.toLocaleString()}\nRank: #${coin.market_cap_rank}\n\n⚠️ Wannan analysis ne, ba tabbacin riba ba.`;
- }catch(e){box.textContent='Network/API ta ki. Ka sake gwadawa.'}
+  span.textContent=`📊 ${c.symbol.toUpperCase()}/USDT ANALYSIS\n\n💰 $${price.toLocaleString()} (${c.market_data.price_change_percentage_24h.toFixed(2)}% 24h)\n\n🔧 TECHNICAL\nTrend: ${bias}\nMA7: $${ma7.toFixed(4)}\nMA25: $${ma25.toFixed(4)}\nRSI: ${r.toFixed(1)} ${r>70?'Overbought':r<30?'Oversold':'Normal'}\n\n🏦 FUNDAMENTAL\nMarket Cap: $${c.market_data.market_cap.usd.toLocaleString()}\nVolume: $${c.market_data.total_volume.usd.toLocaleString()}\nRank: #${c.market_cap_rank}\n\n⚠️ Analysis ne, ba tabbacin riba ba.`;
+ }catch(e){span.textContent='API ta ki, ka sake gwadawa.'}
+ scrollTo(0,document.body.scrollHeight);
 }
-async function send(){
- let q=document.getElementById('q'),t=q.value.trim(); if(!t)return;
- add(t,'me'); q.value='';
- if(/analysis|btc|eth|sui|sol|xrp|forex|trade|long|short/i.test(t)) return analysis();
- add('Na ji tambayarka: "'+t+'"\n\nA wannan version din, analysis na crypto/forex da hoto ne suke aiki. Don in amsa kowace tambaya kamar ChatGPT, sai mun hada AI API a mataki na gaba.');
+
+async function askAI(t){
+ statusEl.textContent='typing...';let box=add('...'),span=box.querySelector('span');
+ try{
+  let prompt=`Kai MYKATI AI ne, mataimakin Ibrahim. Ka amsa da Hausa mai sauki, a takaice amma da amfani. Idan tambayar trading ce ka yi technical da fundamental, kada ka yi alkawarin riba. Tambaya: ${t}`;
+  let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt));
+  span.textContent=await res.text();
+ }catch(e){span.textContent='Network ta ki, ka sake tambaya.'}
+ statusEl.textContent='online';scrollTo(0,document.body.scrollHeight);
 }
+
+function makeImage(t){
+ let p=t.replace(/turomin|turo min|hoton|hoto|kirkiro|yi min/gi,'').trim()||'beautiful cat';
+ add('Ga hotonka 🎨','ai',`https://image.pollinations.ai/prompt/${encodeURIComponent(p)}?width=1024&height=1024&nologo=true`);
+}
+
+async function handle(t){
+ if(/hoto|picture|image|zane/i.test(t)&&/turo|kirkiro|yi|kawo/i.test(t))return makeImage(t);
+ if(/analysis|btc|bitcoin.*(faduwa|tashi|farashi)|eth|sui|sol|xrp|forex|long|short/i.test(t)&&!/menene|koyamin/i.test(t))return analysis();
+ return askAI(t);
+}
+function quick(t){add(t,'me');handle(t)}
+function send(){let q=document.getElementById('q'),t=q.value.trim();if(!t)return;add(t,'me');q.value='';handle(t)}
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key=='Enter')send()});
 </script></body></html>
