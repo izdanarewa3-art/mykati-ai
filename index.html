@@ -1,69 +1,81 @@
 <!DOCTYPE html><html lang="ha"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MYKATI AI</title><link rel="icon" href="logo.png">
+<title>MYKATI</title><link rel="icon" href="logo.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f4f4f5;color:#111}
-.page{display:none;padding-bottom:92px}.page.on{display:block}
-.top{display:flex;justify-content:space-between;align-items:center;padding:18px}
-.top h1{margin:0;color:#229ed9;font-size:32px}.dots{font-size:26px}
-.stories{display:flex;gap:18px;padding:0 18px}.story{text-align:center;font-size:13px}
-.ring{width:72px;height:72px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#229ed9,#a855f7)}
-.ring img,.ring div{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#17212b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}
-.search{margin:18px;background:#e9e9eb;border-radius:28px;padding:15px;color:#777}
-.chatitem{display:flex;gap:14px;padding:13px 18px;background:#fff;cursor:pointer}
-.av{width:60px;height:60px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:20px;overflow:hidden}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,Arial;background:#fff;color:#000}
+.page{display:none;padding-bottom:96px}.page.on{display:block}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px}
+.top h1{margin:0;color:#229ed9;font-size:34px;letter-spacing:.5px}
+.dots{font-size:28px;font-weight:bold}
+.stories{display:flex;gap:16px;padding:8px 18px 4px;overflow-x:auto}
+.story{text-align:center;font-size:13px;min-width:74px}
+.ring{width:74px;height:74px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#2aabee,#a855f7,#f59e0b);margin:auto}
+.ring img,.ring div{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#7c3aed;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;border:2px solid #fff}
+.plus{position:relative}.plus:after{content:"+";position:absolute;right:2px;bottom:18px;background:#229ed9;color:#fff;width:24px;height:24px;border-radius:50%;border:2px solid #fff;font-size:18px;line-height:22px}
+.search{margin:14px 16px;background:#f0f0f2;border-radius:28px;padding:14px 16px;color:#8e8e93;font-size:17px}
+.chat{display:flex;gap:13px;padding:11px 16px;align-items:center;cursor:pointer;background:#fff}
+.chat:active{background:#f2f2f7}
+.av{width:62px;height:62px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:21px;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover}
-.chatitem b{font-size:18px}.chatitem p{margin:5px 0;color:#777;white-space:nowrap;overflow:hidden}
-.meta{margin-left:auto;text-align:right;color:#777;font-size:13px}
-.badge{background:#229ed9;color:#fff;border-radius:50%;padding:3px 8px;display:inline-block;margin-top:6px}
-.fab{position:fixed;right:18px;bottom:104px;width:62px;height:62px;border-radius:50%;border:0;background:#229ed9;color:#fff;font-size:30px}
-nav{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border-radius:34px;display:flex;justify-content:space-around;padding:10px;box-shadow:0 4px 20px #0002;z-index:9}
-nav button{border:0;background:none;font-size:14px}nav button.on{color:#229ed9;font-weight:bold}
-nav span{display:block;font-size:24px}
-.card{background:#fff;border-radius:20px;margin:16px;padding:8px}
-.set{display:flex;gap:14px;padding:14px}.set i{width:42px;height:42px;border-radius:12px;background:#229ed9;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
-.set p{margin:3px 0;color:#777}.center{text-align:center;padding:26px}
-.center .av{width:110px;height:110px;margin:auto;font-size:42px}
-#chatPage{padding:0}.chead{position:fixed;top:0;left:0;right:0;height:64px;background:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px;z-index:5}
+.mid{flex:1;min-width:0;border-bottom:1px solid #eee;padding-bottom:11px}
+.mid b{font-size:18px}.ver{color:#229ed9}
+.mid p{margin:4px 0 0;color:#8e8e93;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mid p span{color:#000}
+.meta{text-align:right;color:#8e8e93;font-size:14px;align-self:flex-start;padding-top:4px}
+.badge{background:#229ed9;color:#fff;border-radius:14px;padding:2px 8px;display:inline-block;margin-top:7px;font-weight:bold}
+.grey{background:#c7c7cc}.pin{margin-top:7px}
+.fab{position:fixed;right:18px;bottom:108px;width:60px;height:60px;border-radius:50%;border:0;background:#229ed9;color:#fff;font-size:28px;box-shadow:0 4px 14px #0003;z-index:8}
+nav{position:fixed;left:14px;right:14px;bottom:14px;background:#f7f7f8;border-radius:36px;display:flex;justify-content:space-around;padding:9px 4px;box-shadow:0 2px 18px #0002;z-index:9}
+nav button{border:0;background:none;font-size:13px;color:#000;padding:4px 14px;border-radius:24px}
+nav button.on{color:#229ed9;background:#e8e8ea;font-weight:bold}
+nav span{display:block;font-size:25px;line-height:1.1}
+.center{text-align:center;padding:28px}.center .av{width:112px;height:112px;margin:auto;font-size:42px}
+.card{background:#f7f7f8;border-radius:18px;margin:16px;overflow:hidden}
+.set{display:flex;gap:14px;padding:14px;align-items:center;background:#fff;border-bottom:1px solid #eee}
+.set i{width:42px;height:42px;border-radius:11px;background:#229ed9;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
+.set p{margin:3px 0;color:#8e8e93}
+.chead{position:fixed;top:0;left:0;right:0;height:64px;background:#f7f7f8;display:flex;align-items:center;gap:11px;padding:8px 13px;z-index:5;border-bottom:1px solid #ddd}
 .chead .av{width:46px;height:46px}.chead small{color:#229ed9}
-#msgs{padding:80px 10px 122px;min-height:100vh;background:#dfe8dd}
+#msgs{padding:80px 10px 124px;min-height:100vh;background:#dfe8dd}
 .row{display:flex;margin:6px 0}.row.me{justify-content:flex-end}
-.msg{max-width:82%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;line-height:1.5;background:#fff}
+.msg{max-width:82%;padding:9px 12px;border-radius:16px;white-space:pre-wrap;line-height:1.5;background:#fff}
 .me .msg{background:#effdde}.time{display:block;text-align:right;font-size:11px;color:#7a9a6d}
 .msg img{max-width:100%;border-radius:10px}
-.quick{position:fixed;bottom:64px;left:0;right:0;display:flex;gap:8px;padding:8px;overflow:auto}
-.quick button{background:#fff;border:0;border-radius:20px;padding:8px 14px;white-space:nowrap}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;align-items:center;gap:8px;padding:9px;z-index:6}
-.bar input[type=text]{flex:1;border:0;outline:0;font-size:16px}
+.quick{position:fixed;bottom:66px;left:0;right:0;display:flex;gap:8px;padding:8px;overflow:auto}
+.quick button{background:#fff;border:0;border-radius:20px;padding:8px 14px;white-space:nowrap;box-shadow:0 1px 6px #0002}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#f7f7f8;display:flex;align-items:center;gap:9px;padding:9px;z-index:6}
+.bar input[type=text]{flex:1;border:1px solid #ddd;border-radius:22px;padding:11px 14px;outline:0;font-size:16px}
 .send{width:46px;height:46px;border-radius:50%;border:0;background:#229ed9;color:#fff;font-size:20px}
-label{font-size:24px}
 </style></head><body>
 
 <section id="chats" class="page on">
 <div class="top"><h1>MYKATI</h1><div class="dots">⋮</div></div>
-<div class="stories">
-<div class="story"><div class="ring"><div>IB</div></div>My Story</div>
-<div class="story"><div class="ring"><img src="logo.png"></div>MYKATI AI</div>
-</div>
-<div class="search">🔍 Search Chats</div>
-<div id="list"></div><button class="fab" onclick="openChat('MYKATI AI')">✎</button>
+<div class="stories" id="stories"></div>
+<div class="search">🔍&nbsp; Search Chats</div>
+<div id="list"></div>
+<button class="fab" onclick="openChat('MYKATI AI')">✎</button>
 </section>
 
-<section id="contacts" class="page"><div class="top"><h1>Contacts</h1></div><div id="clist"></div></section>
+<section id="contacts" class="page"><div class="top"><h1>Contacts</h1><div class="dots">+</div></div>
+<div class="search">🔍&nbsp; Search</div><div id="clist"></div></section>
 
 <section id="settings" class="page">
-<div class="center"><div class="av" style="background:#7c3aed">IB</div><h2>Ibrahim Dahiru Zubairu</h2><p>@mykati</p></div>
-<div class="card" id="setlist"></div>
-</section>
+<div class="center"><div class="av" style="background:#7c3aed">IB</div>
+<h2>Ibrahim Dahiru Zubairu</h2><p style="color:#229ed9">@mykati</p></div>
+<div class="card" id="setlist"></div></section>
 
 <section id="profile" class="page">
-<div class="center"><div class="av"><img src="logo.png"></div><h2>MYKATI AI</h2><p>Artificial Intelligence<br>Crypto • Forex • Hoto • Ilimi</p></div>
-<div class="card"><div class="set"><i>ℹ️</i><div><b>About</b><p>MYKATI AI version 3</p></div></div></div>
+<div class="center"><div class="av"><img src="logo.png"></div>
+<h2>MYKATI AI <span style="color:#229ed9">✔</span></h2>
+<p>Artificial Intelligence<br>Crypto • Forex • Hoto • Ilimi</p></div>
+<div class="card"><div class="set"><i>ℹ️</i><div><b>About</b><p>MYKATI AI version 5</p></div></div></div>
 </section>
 
 <section id="chatPage" class="page">
-<div class="chead"><button onclick="show('chats')" style="border:0;background:none;font-size:24px">←</button>
-<div class="av"><img src="logo.png"></div><div><b id="ctitle">MYKATI AI</b><br><small id="status">online</small></div>
+<div class="chead"><button onclick="show('chats')" style="border:0;background:none;font-size:26px;color:#229ed9">‹</button>
+<div class="av"><img src="logo.png"></div>
+<div><b id="ctitle">MYKATI AI</b><br><small id="status">online</small></div>
 <select id="market" style="margin-left:auto"><option value="bitcoin">BTC</option><option value="ethereum">ETH</option>
 <option value="sui">SUI</option><option value="solana">SOL</option><option value="ripple">XRP</option>
 <option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option></select></div>
@@ -72,8 +84,8 @@ label{font-size:24px}
 <button onclick="quick('turomin hoton cat')">🖼️ Hoto</button>
 <button onclick="quick('menene bitcoin')">₿ Bitcoin</button>
 <button onclick="quick('kawo labaran duniya')">🌍 Labarai</button></div>
-<div class="bar"><label>📎<input id="pic" type="file" accept="image/*" hidden></label>
-<input id="q" placeholder="Message"><button class="send" onclick="send()">➤</button></div>
+<div class="bar"><label style="font-size:24px">📎<input id="pic" type="file" accept="image/*" hidden></label>
+<input id="q" type="text" placeholder="Message"><button class="send" onclick="send()">➤</button></div>
 </section>
 
 <nav id="nav">
@@ -84,19 +96,30 @@ label{font-size:24px}
 </nav>
 
 <script>
+stories.innerHTML=`
+<div class="story plus"><div class="ring"><div>IB</div></div>My Story</div>
+<div class="story"><div class="ring"><img src="logo.png"></div>MYKATI AI</div>
+<div class="story"><div class="ring"><div style="background:#f7931a">₿</div></div>Crypto</div>
+<div class="story"><div class="ring"><div style="background:#22c55e">FX</div></div>Forex</div>
+<div class="story"><div class="ring"><div style="background:#a855f7">🖼️</div></div>Image AI</div>`;
+
 const items=[
-['MYKATI AI','Tambaye ni komai da Hausa','now','1','#229ed9','logo'],
-['Crypto Analysis','BTC, ETH, SUI technical + fundamental','now','2','#f7931a','₿'],
-['Forex Analysis','EUR/USD, GBP/USD analysis','now','','#22c55e','FX'],
-['Image AI','Turomin hoton...','now','','#a855f7','🖼️'],
-['Labaran Duniya','Abin da ke faruwa a duniya','now','','#ef4444','🌍']];
-function item(x){return `<div class="chatitem" onclick="openChat('${x[0]}')">
-<div class="av" style="background:${x[4]}">${x[5]=='logo'?'<img src="logo.png">':x[5]}</div>
-<div><b>${x[0]}</b><p>${x[1]}</p></div>
-<div class="meta">${x[2]}<br>${x[3]?`<span class="badge">${x[3]}</span>`:''}</div></div>`}
-list.innerHTML=items.map(item).join('');clist.innerHTML=items.map(item).join('');
+['MYKATI AI','✔','Tambaye ni komai da Hausa','now','1','#229ed9','logo'],
+['Saved Messages','','Ajiye sakonni a nan','now','','#229ed9','🔖'],
+['Crypto Analysis','','BTC, ETH, SUI: technical + fundamental','now','2','#f7931a','₿'],
+['Forex Analysis','','EUR/USD, GBP/USD analysis','now','','#22c55e','FX'],
+['Image AI','','Turomin hoton cat, zaki, mota...','now','','#a855f7','🖼️'],
+['Labaran Duniya','','Abin da ke faruwa a duniya yanzu','now','5','#ef4444','🌍']];
+
+function item(x){return `<div class="chat" onclick="openChat('${x[0]}')">
+<div class="av" style="background:${x[5]}">${x[6]=='logo'?'<img src="logo.png">':x[6]}</div>
+<div class="mid"><b>${x[0]}</b> <span class="ver">${x[1]}</span><p>${x[2]}</p></div>
+<div class="meta">✓✓ ${x[3]}<br>${x[4]?`<span class="badge">${x[4]}</span>`:'<div class="pin">📌</div>'}</div></div>`}
+list.innerHTML=items.map(item).join('');
+clist.innerHTML=items.map(item).join('');
+
 setlist.innerHTML=[['👤','Account','Number, Username, Bio'],['💬','Chat Settings','Wallpaper, Night Mode'],
-['🔑','Privacy & Security','Last Seen, Devices'],['🔔','Notifications','Sounds, Badges'],
+['🔑','Privacy and Security','Last Seen, Devices'],['🔔','Notifications and Sounds','Badges, Tones'],
 ['💾','Data and Storage','Media download'],['📁','Chat Folders','Sort chats'],['💻','Devices','Connected devices']]
 .map(x=>`<div class="set"><i>${x[0]}</i><div><b>${x[1]}</b><p>${x[2]}</p></div></div>`).join('');
 
