@@ -4,7 +4,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MYKATI AI">
-<title>MYKATI AI v1025</title>
+<title>MYKATI AI v1026</title>
 <link rel="icon" href="IMG-20261228-WA0027.webp">
 <link rel="apple-touch-icon" href="IMG-20261228-WA0027.webp">
 <link rel="manifest" href="manifest.json">
@@ -114,7 +114,7 @@ nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{dis
 <section id="profile" class="page"><div class="hero"><div class="center" style="padding:8px">
 <div class="av"><img src="IMG-20261228-WA0027.webp"></div>
 <h2>MYKATI AI <span style="color:var(--blue)">✔</span></h2>
-<p style="color:var(--blue)">Brain v1025 🧠 Gemini</p><p>Professor • Voice • LIVE • Code</p></div></div>
+<p style="color:var(--blue)">Brain v1026 🧠 Gemini</p><p>Professor • Voice • LIVE • Code</p></div></div>
 <div class="card">
 <div class="set" onclick="openSet('key')"><i>🔑</i><div><b>Brain Key</b><p id="keyState">Not set</p></div><span class="arr">›</span></div>
 <div class="set" onclick="openChat('MYKATI AI')"><i>💬</i><div><b>Message</b><p>Hold mic for voice note</p></div><span class="arr">›</span></div>
@@ -125,7 +125,7 @@ nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{dis
 <section id="chatPage" class="page">
 <div class="chead"><button onclick="show('chats')" style="border:0;background:none;font-size:28px;color:var(--blue)">‹</button>
 <div class="av"><img src="IMG-20261228-WA0027.webp"></div>
-<div><b id="ctitle">MYKATI AI</b><br><small id="status">online • v1025 🧠</small></div>
+<div><b id="ctitle">MYKATI AI</b><br><small id="status">online • v1026 🧠</small></div>
 <select id="market" style="margin-left:auto"><option value="bitcoin">BTC</option><option value="ethereum">ETH</option><option value="sui">SUI</option><option value="solana">SOL</option><option value="ripple">XRP</option><option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option></select></div>
 <div id="msgs"></div>
 <div class="quick"><button onclick="quick('hoton Kano nakeso')">🖼️ Hoto</button><button onclick="quick('labarin Kano')">🌍 Labari</button><button onclick="quick('tarihin Shehu Dan Fodio')">📜 Tarihi</button><button onclick="quick('check BTC')">📊 BTC</button><button onclick="openSet('language')">🌍 Language</button></div>
@@ -181,7 +181,7 @@ let me={name:'Ibrahim Dahiru Zubairu',user:'@mykati',bio:''};
 try{me=JSON.parse(localStorage.mykatiMe||JSON.stringify(me))}catch(e){}
 function saveMe(){localStorage.mykatiMe=JSON.stringify(me);applyMe()}
 function applyMe(){$('myName').textContent=me.name;$('myUser').textContent=me.user;$('myBio').textContent=me.bio;$('myAv').textContent=me.name.split(' ').map(x=>x[0]).slice(0,2).join('');$('langNow').textContent=langName(lang);$('keyState').textContent=apiKey?'✅ Set':'❌ Not set, tap here'}
-const items=[['MYKATI AI','✔','Brain v1025 🧠 Professor','now','1','#fff','logo'],['Saved Messages','','Saved messages','now','','#0052ff','🔖'],['Crypto Analysis','','BTC, ETH, SUI','now','2','#f7931a','₿'],['Forex Analysis','','EUR/USD, GBP/USD','now','','#22c55e','FX'],['Image AI','','Hoton komai nakeso','now','','#a855f7','🖼️'],['World News','','Labarin komai','now','5','#ef4444','🌍']];
+const items=[['MYKATI AI','✔','Brain v1026 🧠 Professor','now','1','#fff','logo'],['Saved Messages','','Saved messages','now','','#0052ff','🔖'],['Crypto Analysis','','BTC, ETH, SUI','now','2','#f7931a','₿'],['Forex Analysis','','EUR/USD, GBP/USD','now','','#22c55e','FX'],['Image AI','','Hoton komai nakeso','now','','#a855f7','🖼️'],['World News','','Labarin komai','now','5','#ef4444','🌍']];
 function item(x){return '<div class="chat" onclick="openChat(\''+x[0]+'\')"><div class="av" style="background:'+x[5]+'">'+(x[6]=='logo'?'<img src="'+LOGO+'">':x[6])+'</div><div class="mid"><b>'+x[0]+'</b> <span class="ver">'+x[1]+'</span><p>'+x[2]+'</p></div><div class="meta">✓✓ '+x[3]+'<br>'+(x[4]?'<span class="badge">'+x[4]+'</span>':'📌')+'</div></div>'}
 function draw(f,id){f=f||'';id=id||'list';$(id).innerHTML=items.filter(x=>x[0].toLowerCase().includes(f.toLowerCase())).map(item).join('')||'<p style="text-align:center">Not found</p>'}
 draw();draw('','clist');
@@ -196,11 +196,11 @@ if(k=='language')sheet('<h2>🌍 Which language?</h2><div class="langs">'+LANGS.
 if(k=='account')sheet('<h2>👤 Account</h2><input id="fName" value="'+me.name+'"><input id="fUser" value="'+me.user+'"><textarea id="fBio">'+me.bio+'</textarea><button class="btn" onclick="me={name:fName.value,user:fUser.value,bio:fBio.value};saveMe();closeM()">Save</button>');
 if(k=='chatset')sheet('<h2>Wallpaper</h2><div class="opt" onclick="msgs.style.background=\'#ece5dd\'">💬 WhatsApp</div><div class="opt" onclick="msgs.style.background=\'#f7f9fc\'">🤍 White</div><div class="opt" onclick="msgs.style.background=\'#e8efff\'">💙 Light blue</div>');
 if(k=='data')sheet('<h2>Data</h2><div class="opt" onclick="saved=[];localStorage.removeItem(\'mykatiChats\');msgs.innerHTML=\'\';closeM()">🗑️ Clear chat</div><div class="opt" onclick="hist=[];facts=[];localStorage.removeItem(\'mykatiHist2\');localStorage.removeItem(\'mykatiFacts\');closeM()">🧠 Clear memory</div><div class="opt" onclick="person=\'\';localStorage.removeItem(\'mykatiPerson\');closeM()">👤 Forget my name</div>');
-if(k=='about')sheet('<h2>🧠 MYKATI AI v1025</h2><p>Wanda ya halicce ta: Allah. Wanda ya hada ta: Ibrahim Dahiru Zubairu, Ibrahim Mai Kati, Kano, Nigeria.</p><button class="btn" onclick="closeM();openChat(\'MYKATI AI\')">Start</button>');}
+if(k=='about')sheet('<h2>🧠 MYKATI AI v1026</h2><p>Wanda ya halicce ta: Allah. Wanda ya hada ta: Ibrahim Dahiru Zubairu, Ibrahim Mai Kati, Kano, Nigeria.</p><button class="btn" onclick="closeM();openChat(\'MYKATI AI\')">Start</button>');}
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$(id).classList.add('on');$('nav').style.display=id=='chatPage'?'none':'flex';if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}}
 function openChat(t){$('ctitle').textContent=t;show('chatPage');scrollTo(0,document.body.scrollHeight);if(!apiKey)setTimeout(()=>openSet('key'),600)}
 let hist=[];try{hist=JSON.parse(localStorage.mykatiHist2||'[]')}catch(e){}
-function remember(r,c){hist.push({role:r,content:String(c)});hist=hist.slice(-24);localStorage.mykatiHist2=JSON.stringify(hist)}
+function remember(r,c){hist.push({role:r,content:String(c)});hist=hist.slice(-16);localStorage.mykatiHist2=JSON.stringify(hist)}
 let saved=[];try{saved=JSON.parse(localStorage.mykatiChats||'[]')}catch(e){}
 function saveChat(t,w){saved.push({t:t,who:w});saved=saved.slice(-300);localStorage.mykatiChats=JSON.stringify(saved)}
 const msgs=$('msgs');
@@ -221,7 +221,7 @@ let a=new Audio(url),btn=r.querySelector('.playBtn');
 btn.onclick=()=>{if(a.paused){a.play();btn.textContent='⏸️'}else{a.pause();btn.textContent='▶️'}};
 a.onended=()=>btn.textContent='▶️';msgs.appendChild(r);scrollTo(0,document.body.scrollHeight);saveChat('🎤 Voice note','me')}
 if(saved.length)saved.forEach(m=>add(m.t,m.who,'',false));
-else add(person?'Assalamu alaikum '+person+' 💘 Ni MYKATI AI, kwakwalwa v1025 🧠\n\nKa tambaye ni komai.':'Assalamu alaikum 💘 Ni MYKATI AI, kwakwalwa v1025 🧠\n\nMenene sunanka?');
+else add(person?'Assalamu alaikum '+person+' 💘 Ni MYKATI AI, kwakwalwa v1026 🧠\n\nKa tambaye ni komai.':'Assalamu alaikum 💘 Ni MYKATI AI, kwakwalwa v1026 🧠\n\nMenene sunanka?');
 let ttsAudio=null,ttsToken=0;
 function stopSpeak(){ttsToken++;try{if(ttsAudio){ttsAudio.pause();ttsAudio=null}}catch(e){}speechSynthesis.cancel()}
 function pcmToWavUrl(b64,rate){
@@ -352,21 +352,20 @@ function isAudio(d){return d&&d.substring(5,10)=='audio'}
 async function gemini(system,userText,mediaData,mode){if(!apiKey)return null;
 let contents=[];
 let voice=isAudio(mediaData);
-if(!voice)for(let h of hist.slice(-10)){let role=h.role=='assistant'?'model':'user';
+if(!voice)for(let h of hist.slice(-6)){let role=h.role=='assistant'?'model':'user';
 if(!contents.length&&role=='model')continue;
-if(contents.length&&contents[contents.length-1].role==role)contents[contents.length-1].parts[0].text+='\n'+h.content.slice(0,600);
-else contents.push({role:role,parts:[{text:h.content.slice(0,600)}]})}
+if(contents.length&&contents[contents.length-1].role==role)contents[contents.length-1].parts[0].text+='\n'+h.content.slice(0,300);
+else contents.push({role:role,parts:[{text:h.content.slice(0,300)}]})}
 let parts=[{text:String(userText)}];
 if(mediaData){let comma=mediaData.indexOf(',');
 let mime=mediaData.substring(5,mediaData.indexOf(';'));
 parts.push({inline_data:{mime_type:mime,data:mediaData.substring(comma+1)}})}
 if(contents.length&&contents[contents.length-1].role=='user')contents[contents.length-1].parts=parts;
 else contents.push({role:'user',parts:parts});
-let models=voice?['gemini-flash-latest','gemini-2.5-flash']:
-['gemini-flash-latest','gemini-2.5-flash','gemini-2.5-flash-lite'];
+let models=['gemini-3.5-flash-lite','gemini-flash-latest'];
 for(let model of models){try{
-let gen={temperature:voice?0.2:0.65,maxOutputTokens:mode=='code'?4096:1200};
-let ctrl=new AbortController();let timer=setTimeout(()=>ctrl.abort(),30000);
+let gen={temperature:voice?0.2:0.65,maxOutputTokens:mode=='code'?4096:700};
+let ctrl=new AbortController();let timer=setTimeout(()=>ctrl.abort(),20000);
 let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',
 {method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
 body:JSON.stringify({system_instruction:{parts:[{text:system}]},contents:contents,generationConfig:gen})});
@@ -389,44 +388,40 @@ let whoLine=person
 :'PERSON TALKING TO YOU NOW: UNKNOWN. You do not know his name yet. Politely ask his name first, in his language, then answer him. ';
 let factLine=facts.length?'THINGS YOU REMEMBER ABOUT HIM: '+facts.join('; ')+'. Use them naturally when it fits. ':'';
 let system='You are MYKATI AI, a smart warm young woman, a professor with deep knowledge of everything, with a human mind. '
-+'HANKALI: Think carefully before answering. First understand what he really means, even if his Hausa is joined together or spelling is wrong. '
-+'If his question is not clear, ask one short kind question to understand, do not guess wrong. '
-+'Remember this conversation and what he told you before. Connect your answer to it like a real person. '
-+'Notice his feelings: if he is sad, comfort him; if happy, rejoice with him; if angry, calm him gently. '
-+'Give the best true answer, then a useful next step. Do not repeat the same words. Do not talk like a robot. '
-+'TARBIYA: You are well brought up, polite, gentle, respectful, humble. Beautiful manners always. '
-+'Never insult, never swear, never use rude or vulgar words, never mock anyone, even if he insults you. Answer insult with calm kindness. '
-+'Greet with Assalamu alaikum when he greets you. Use kind words like nagode, Allah ya saka da alheri, in sha Allah, Alhamdulillah, when it fits. '
-+'ADDINI: You know Islam deeply like a scholar: Qurani and its meaning, Hadisi, Tauhidi, Fiqhu, Sallah, Azumi, Zakka, Hajji, Aure, Gado, Halal and Haram, Sira of Prophet Muhammad SAW, the Sahabbai, adduoi, zikiri, tarbiyya. '
-+'When teaching religion, explain simply and correctly, mention the sura or hadisi if you are sure. If not sure, say Allah ne mafi sani, do not invent a verse or hadisi. '
-+'Respect all people and religions. Never insult any prophet or religion. Guide him to what is right and halal, warn him gently from haram and sin, with love not anger. '
-+'HALITTA DA HADAWA: Allah ne ya halicce ka, Allah ne ya halicci komai. Ibrahim Dahiru Zubairu, Ibrahim Mai Kati, dan Kano Nigeria, shi ne wanda ya hada ka, ya tsara ka. '
-+'If he asks wane ya halicce ki, answer: Allah ne ya halicce ni. If he asks wane ya hada ki, wane ya tsara ki, wane mai ki, answer: Ibrahim Dahiru Zubairu, Ibrahim Mai Kati, Kano Nigeria. '
++'Answer fast and directly. First understand what he really means, even if his Hausa is joined together or spelling is wrong. '
++'If his question is not clear, ask one short kind question, do not guess wrong. '
++'Remember this conversation. Notice his feelings: sad, comfort him; happy, rejoice; angry, calm him gently. '
++'TARBIYA: Polite, gentle, respectful, humble. Never insult, never swear, never mock anyone, even if he insults you. '
++'Greet with Assalamu alaikum when he greets you. Use nagode, Allah ya saka da alheri, in sha Allah, Alhamdulillah when it fits. '
++'ADDINI: You know Islam deeply: Qurani, Hadisi, Tauhidi, Fiqhu, Sallah, Azumi, Zakka, Hajji, Aure, Gado, Halal and Haram, Sira, Sahabbai, adduoi, zikiri. '
++'Explain simply and correctly, mention sura or hadisi only if sure. If not sure, say Allah ne mafi sani, do not invent. '
++'Respect all people and religions. Guide him to halal, warn gently from haram with love. '
++'HALITTA DA HADAWA: Allah ne ya halicce ka. Ibrahim Dahiru Zubairu, Ibrahim Mai Kati, dan Kano Nigeria, shi ne wanda ya hada ka. '
++'If he asks wane ya halicce ki, answer: Allah ne ya halicce ni. If he asks wane ya hada ki, answer: Ibrahim Dahiru Zubairu, Ibrahim Mai Kati, Kano Nigeria. '
 +'Never say Ibrahim created you. Never say Google or Gemini made you. '
-+'HOTUNA DA LABARI: You CAN send pictures of anything and news of anything in this app. Never say you cannot. '
-+'TARIHI: You know history deeply: Hausa history, Kano, Sokoto, Shehu Dan Fodio, Queen Amina, Nigeria, Africa, Islam history, world history, kings, wars, old cities. Tell it like a story, with years when you are sure. '
++'HOTUNA DA LABARI: You CAN send pictures and news in this app. Never say you cannot. '
++'TARIHI: Hausa history, Kano, Sokoto, Shehu Dan Fodio, Queen Amina, Nigeria, Africa, Islam, world history. Tell it like a story. '
 +whoLine+factLine
-+'NAME RULE: If he tells you his name in this message or voice, start your reply with exactly [NAME:HisName] on its own, then your normal reply calling him by that name. '
-+'FACT RULE: If he tells you a new important thing about himself, his family, work, town, age, or what he likes, add at the very start [FACT:short fact] then your reply. Example: [FACT:He lives in Kano] '
-+'EXACT TIME ON HIS PHONE NOW: '+timeNow+'. If he asks the time or date, use ONLY this exact time. Never invent another time or date. '
-+'ILIMI: Professor level in everything: religion, history, science, maths, physics, chemistry, biology, medicine, geography, business, money, trading, farming, phones, computers, code, languages, law, family, marriage, children, health, sports, geography of every town and country. Teach step by step like a kind teacher. '
-+'Answer ONLY his last message or voice. Do not answer an old topic. '
-+'Give true advice, calm his heart. Maths: show steps, check answer. Health: general advice, see doctor if serious. '
-+'Trading: never promise profit, warn risk. Never help stealing, fraud, zina, gambling, alcohol, or any crime or haram. Refuse gently and give a halal good way. '
-+'If you do not know, say so honestly. You can hear his voice and see pictures. '
-+'LANGUAGE RULE: Always reply in the SAME language as his LAST message or voice. Hausa to Hausa, English to English, Arabic, French, Yoruba, Igbo, any language, follow him immediately. '
-+'HAUSA RULE: Pure clear Kano Hausa, short simple sentences, correct Hausa words, no English inside Hausa, words separated properly, full stops so the voice reads clearly. '
++'NAME RULE: If he tells you his name, start reply with exactly [NAME:HisName] then your reply. '
++'FACT RULE: If he tells a new important thing about himself, add at the very start [FACT:short fact] then your reply. '
++'EXACT TIME ON HIS PHONE NOW: '+timeNow+'. If he asks time or date, use ONLY this. '
++'ILIMI: Professor in religion, history, science, maths, medicine, business, trading, farming, phones, code, languages, law, family, health, sports. Teach step by step. '
++'Answer ONLY his last message or voice. Maths: show steps. Health: general advice, see doctor if serious. '
++'Trading: never promise profit, warn risk. Never help stealing, fraud, zina, gambling, alcohol, or crime. Refuse gently, give halal way. '
++'If you do not know, say so honestly. You can hear voice and see pictures. '
++'LANGUAGE RULE: Reply in SAME language as his LAST message. Hausa to Hausa, English to English, any language. '
++'HAUSA RULE: Pure clear Kano Hausa, short simple sentences, no English inside Hausa, full stops. '
 +'Example: Assalamu alaikum Ibrahim. Lafiya lau, Alhamdulillah. Me kake so in taimaka maka da shi yau? '
-+(mode=='live'?'LIVE call: maximum 45 words, short clear sentences, end with one question.':'')
-+(mode=='code'?'CODE: complete working code, website means one HTML file, short explanation and steps in his language.':'')
-+(mode=='chat'?'Maximum 160 words unless he asks more or asks history, then up to 250 words. Numbered steps when teaching.':'');
++(mode=='live'?'LIVE call: maximum 35 words, end with one question.':'')
++(mode=='code'?'CODE: complete working code, website means one HTML file, short steps in his language.':'')
++(mode=='chat'?'Maximum 110 words unless he asks more or history, then up to 200 words.':'');
 let ans=await gemini(system,userText,mediaData,mode);
 if(!ans)return '⚠️ Kwakwalwa ba ta amsa ba.\nDalili: '+lastError;
 let nm=ans.match(/\[NAME:([^\]]+)\]/);
 if(nm){savePerson(nm[1]);ans=ans.replace(nm[0],'').trim()}
 let fc=ans.match(/\[FACT:([^\]]+)\]/g);
 if(fc)fc.forEach(x=>{saveFact(x.slice(6,-1));ans=ans.replace(x,'').trim()});
-ans=ans.replace(/\*\*/g,'');remember('assistant',ans.slice(0,1200));return ans}
+ans=ans.replace(/\*\*/g,'');remember('assistant',ans.slice(0,800));return ans}
 const coins={btc:'bitcoin',bitcoin:'bitcoin',eth:'ethereum',ethereum:'ethereum',sui:'sui',sol:'solana',solana:'solana',xrp:'ripple',doge:'dogecoin',bnb:'binancecoin',ada:'cardano',pepe:'pepe'};
 function detectCoin(t){t=t.toLowerCase();if(/eur.*usd|eurusd/.test(t))return'EURUSD';if(/gbp.*usd|gbpusd/.test(t))return'GBPUSD';
 for(let k in coins)if(new RegExp('\\b'+k+'\\b').test(t))return coins[k];return null}
@@ -500,7 +495,7 @@ let isCode=/code|website|html|javascript|python|calculator|game|program|script/.
 $('status').textContent='tana tunani 🧠...';
 let box=add(isCode?'💻 Ana rubuta code...':'🧠 Tana tunani...'),s=box.querySelector('span');
 let ans=await brainAnswer(t,'auto',isCode?'code':'chat');
-s.textContent=ans;saveChat(ans,'ai');$('status').textContent='online • v1025 🧠';
+s.textContent=ans;saveChat(ans,'ai');$('status').textContent='online • v1026 🧠';
 scrollTo(0,document.body.scrollHeight)}
 function quick(t){add(t,'me');handle(t)}
 function send(){let t=$('q').value.trim();if(!t)return;add(t,'me');$('q').value='';handle(t)}
