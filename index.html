@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ha"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MYKATI AI</title>
+<style>
+body{margin:0;background:#0b0b0f;color:#fff;font-family:Arial}
+header{padding:16px;background:#111;border-bottom:2px solid gold;display:flex;justify-content:space-between}
+header b{color:gold;font-size:22px}
+#chat{height:calc(100vh - 150px);overflow:auto;padding:14px}
+.msg{max-width:85%;padding:12px;border-radius:16px;margin:8px 0;white-space:pre-wrap;line-height:1.5}
+.me{background:gold;color:#000;margin-left:auto}
+.ai{background:#1c1c24}
+.msg img{max-width:100%;border-radius:12px}
+.bar{display:flex;gap:8px;padding:10px;background:#111;position:fixed;bottom:0;left:0;right:0}
+input[type=text]{flex:1;padding:13px;border-radius:25px;border:1px solid #333;background:#1c1c24;color:#fff}
+button{background:gold;border:0;border-radius:25px;padding:0 18px;font-weight:bold}
+label{font-size:24px;cursor:pointer;padding:8px}
+select{background:#1c1c24;color:#fff;border-radius:12px}
+</style></head><body>
+<header><b>MYKATI AI</b>
+<select id="market">
+<option value="bitcoin">BTC/USDT</option><option value="ethereum">ETH/USDT</option>
+<option value="sui">SUI/USDT</option><option value="solana">SOL/USDT</option>
+<option value="ripple">XRP/USDT</option>
+<option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option>
+<option value="USDJPY">USD/JPY</option>
+</select></header>
+<div id="chat"></div>
+<div class="bar">
+<label>📷<input id="pic" type="file" accept="image/*" hidden></label>
+<input id="q" type="text" placeholder="Tambayi MYKATI AI... misali: yi analysis">
+<button onclick="send()">➤</button>
+</div>
+<script>
+const chat=document.getElementById('chat');
+function add(t,c='ai',img=''){let d=document.createElement('div');d.className='msg '+c;
+d.innerHTML=(img?`<img src="${img}"><br>`:'')+t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+add('Sannu Ibrahim, ni ne MYKATI AI.\nKa rubuta: analysis, ko ka zabi coin/forex a sama, ko ka turo hoto.');
+document.getElementById('pic').onchange=e=>{
+ let f=e.target.files[0]; if(!f)return;
+ let r=new FileReader(); r.onload=()=>{add('Na karbi hotonka. Rubuta abin da kake so in yi masa: analysis / bayani.','me',r.result);
+ add('Na ga hoto. Don in karanta chart din da gaske, sai mun hada Vision AI API a mataki na gaba.')}; r.readAsDataURL(f);
+};
+function rsi(p){let g=0,l=0;for(let i=p.length-14;i<p.length;i++){let d=p[i]-p[i-1];d>0?g+=d:l-=d}
+return l==0?100:100-(100/(1+g/l))}
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+async function analysis(){
+ let m=document.getElementById('market').value, box=add('Ina yin analysis...');
+ try{
+  if(m.includes('USD')&&m.length==6){
+   let base=m.slice(0,3),quote=m.slice(3);
+   let j=await(await fetch(`https://api.frankfurter.app/latest?from=${base}&to=${quote}`)).json();
+   box.textContent=`📊 FOREX ${m}\nFarashi: ${j.rates[quote]}\n\nFundamental: Ka duba labaran USD, interest rate da CPI kafin trade.`;
+   return;
+  }
+  let coin=await(await fetch(`https://api.coingecko.com/api/v3/coins/${m}?localization=false&tickers=false&community_data=false&developer_data=false`)).json();
+  let chart=await(await fetch(`https://api.coingecko.com/api/v3/coins/${m}/market_chart?vs_currency=usd&days=30`)).json();
+  let p=chart.prices.map(x=>x[1]), price=p[p.length-1];
+  let ma7=avg(p.slice(-7)),ma25=avg(p.slice(-25)),r=rsi(p);
+  let bias=price>ma7&&ma7>ma25?'BULLISH 📈':price<ma7&&ma7<ma25?'BEARISH 📉':'NEUTRAL ➡️';
+  box.textContent=`📊 ${coin.symbol.toUpperCase()}/USDT ANALYSIS\n\n💰 Farashi: $${price.toLocaleString()}\n24h: ${coin.market_data.price_change_percentage_24h.toFixed(2)}%\n\n🔧 TECHNICAL\nTrend: ${bias}\nMA7: $${ma7.toFixed(4)}\nMA25: $${ma25.toFixed(4)}\nRSI: ${r.toFixed(1)}\n\n🏦 FUNDAMENTAL\nMarket Cap: $${coin.market_data.market_cap.usd.toLocaleString()}\nVolume 24h: $${coin.market_data.total_volume.usd.toLocaleString()}\nRank: #${coin.market_cap_rank}\n\n⚠️ Wannan analysis ne, ba tabbacin riba ba.`;
+ }catch(e){box.textContent='Network/API ta ki. Ka sake gwadawa.'}
+}
+async function send(){
+ let q=document.getElementById('q'),t=q.value.trim(); if(!t)return;
+ add(t,'me'); q.value='';
+ if(/analysis|btc|eth|sui|sol|xrp|forex|trade|long|short/i.test(t)) return analysis();
+ add('Na ji tambayarka: "'+t+'"\n\nA wannan version din, analysis na crypto/forex da hoto ne suke aiki. Don in amsa kowace tambaya kamar ChatGPT, sai mun hada AI API a mataki na gaba.');
+}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key=='Enter')send()});
+</script></body></html>
