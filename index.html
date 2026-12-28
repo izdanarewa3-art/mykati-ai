@@ -3,75 +3,115 @@
 <title>MYKATI AI</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--green:#063d24;--green2:#0a5c36;--gold:#d4af37;--gold2:#f3d27a;--blue:#229ed9;--bg:#f4f6f4;--card:#fff;--txt:#111;--sub:#7a7a7a}
-body.dark{--bg:#0b1f16;--card:#123324;--txt:#fff;--sub:#c9d6cd}
-body{margin:0;font-family:-apple-system,Arial;background:var(--bg);color:var(--txt)}
-.page{display:none;padding-bottom:100px}.page.on{display:block}
-.hero{background:radial-gradient(circle at 50% 0,#0e7a45,var(--green) 65%);color:#fff;padding:20px 18px 18px;border-bottom:3px solid var(--gold);border-radius:0 0 28px 28px;box-shadow:0 6px 20px #063d2455}
+:root{--bg:#04150d;--bg2:#07281a;--card:#0a3520;--card2:#0d4228;
+--gold:#d4af37;--gold2:#f3d27a;--blue:#229ed9;--txt:#ffffff;--sub:#cfe3d6}
+body{margin:0;font-family:-apple-system,Arial;color:var(--txt);
+background:radial-gradient(circle at 50% -10%,#0e6b3e,#04150d 60%);min-height:100vh}
+.page{display:none;padding-bottom:104px}.page.on{display:block}
+.hero{background:radial-gradient(circle at 50% 0,#0e7a45,#063d24 70%);
+padding:20px 18px 18px;border-bottom:3px solid var(--gold);border-radius:0 0 28px 28px;
+box-shadow:0 8px 24px #0009}
 .top{display:flex;justify-content:space-between;align-items:center}
 .top h1{margin:0;font-size:34px;letter-spacing:1px}.top h1 span{color:var(--gold2)}
-.dots{font-size:28px}
+.dots{font-size:28px;color:var(--gold2)}
 .stories{display:flex;gap:16px;padding:16px 2px 2px;overflow-x:auto}
 .story{text-align:center;font-size:13px;min-width:76px;color:#fff}
-.ring{width:74px;height:74px;border-radius:50%;padding:3px;background:linear-gradient(45deg,var(--gold),var(--blue),var(--gold2));margin:auto;box-shadow:0 0 14px #d4af3788}
-.ring img,.ring div{width:100%;height:100%;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--green2),var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;border:2px solid #fff}
-.search{margin:16px;background:var(--card);border:1.5px solid var(--gold);border-radius:28px;padding:14px 16px;color:var(--sub);font-size:17px}
-.search input{border:0;outline:0;background:none;font-size:17px;width:85%;color:var(--txt)}
-.chat{display:flex;gap:13px;padding:11px 16px;align-items:center;cursor:pointer;background:var(--card);margin:8px 12px;border-radius:20px;border:1px solid #d4af3744}
-.av{width:62px;height:62px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:21px;overflow:hidden;border:2px solid var(--gold)}
+.ring{width:74px;height:74px;border-radius:50%;padding:3px;
+background:linear-gradient(45deg,var(--gold),var(--blue),var(--gold2));margin:auto;
+box-shadow:0 0 16px #d4af3766}
+.ring img,.ring div{width:100%;height:100%;border-radius:50%;object-fit:cover;
+background:linear-gradient(135deg,#0a5c36,var(--blue));color:#fff;display:flex;
+align-items:center;justify-content:center;font-weight:bold;font-size:20px;border:2px solid #063d24}
+.search{margin:16px;background:var(--card);border:1.5px solid var(--gold);
+border-radius:28px;padding:14px 16px;color:var(--gold2);box-shadow:0 0 12px #d4af3733}
+.search input{border:0;outline:0;background:none;font-size:17px;width:85%;color:#fff}
+.search input::placeholder{color:#9fc3ad}
+.chat{display:flex;gap:13px;padding:12px 16px;align-items:center;cursor:pointer;
+background:linear-gradient(135deg,var(--card2),var(--card));margin:9px 12px;
+border-radius:20px;border:1.5px solid #d4af3755;box-shadow:0 4px 14px #0007}
+.chat:active{border-color:var(--gold)}
+.av{width:62px;height:62px;border-radius:50%;flex:none;display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:bold;font-size:21px;overflow:hidden;
+border:2px solid var(--gold);box-shadow:0 0 12px #d4af3755}
 .av img{width:100%;height:100%;object-fit:cover}
-.mid{flex:1;min-width:0}.mid b{font-size:18px}.ver{color:var(--blue)}
+.mid{flex:1;min-width:0}.mid b{font-size:18px;color:#fff}.ver{color:var(--blue)}
 .mid p{margin:4px 0 0;color:var(--sub);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta{text-align:right;color:var(--sub);font-size:13px}
-.badge{background:linear-gradient(135deg,var(--green2),var(--blue));color:#fff;border-radius:14px;padding:2px 8px;display:inline-block;margin-top:7px;font-weight:bold}
-.fab{position:fixed;right:18px;bottom:108px;width:60px;height:60px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,var(--green2),var(--blue));color:#fff;font-size:28px;box-shadow:0 4px 14px #0004;z-index:8}
-nav{position:fixed;left:14px;right:14px;bottom:14px;background:linear-gradient(135deg,var(--green),#0a4d2e);border:1.5px solid var(--gold);border-radius:36px;display:flex;justify-content:space-around;padding:9px 4px;box-shadow:0 4px 18px #0005;z-index:9}
+.meta{text-align:right;color:var(--gold2);font-size:13px}
+.badge{background:linear-gradient(135deg,#0a5c36,var(--blue));color:#fff;border:1px solid var(--gold);
+border-radius:14px;padding:2px 8px;display:inline-block;margin-top:7px;font-weight:bold}
+.fab{position:fixed;right:18px;bottom:112px;width:60px;height:60px;border-radius:50%;
+border:2px solid var(--gold);background:linear-gradient(135deg,#0a5c36,var(--blue));
+color:#fff;font-size:28px;z-index:8;box-shadow:0 0 18px #d4af3766}
+nav{position:fixed;left:14px;right:14px;bottom:14px;
+background:linear-gradient(135deg,#063d24,#0a4d2e);border:1.5px solid var(--gold);
+border-radius:36px;display:flex;justify-content:space-around;padding:9px 4px;z-index:9;
+box-shadow:0 0 20px #000a}
 nav button{border:0;background:none;font-size:13px;color:#fff;padding:4px 13px;border-radius:24px}
-nav button.on{color:var(--gold2);background:#ffffff22;font-weight:bold}
+nav button.on{color:var(--gold2);background:#d4af3722;font-weight:bold}
 nav span{display:block;font-size:25px}
-.center{text-align:center;padding:26px}.center .av{width:116px;height:116px;margin:auto;font-size:44px;box-shadow:0 0 24px #d4af3799}
-.card{background:var(--card);border-radius:22px;margin:16px;overflow:hidden;border:1.5px solid var(--gold)}
+.center{text-align:center;padding:26px}
+.center .av{width:116px;height:116px;margin:auto;font-size:44px;box-shadow:0 0 26px #d4af3799}
+.card{background:linear-gradient(135deg,var(--card2),var(--card));border-radius:22px;
+margin:16px;overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 6px 18px #0008}
 .set{display:flex;gap:14px;padding:15px;align-items:center;border-bottom:1px solid #d4af3733;cursor:pointer}
-.set i{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--green2),var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;border:1px solid var(--gold)}
+.set i{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#0a5c36,var(--blue));
+color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;
+font-size:20px;border:1px solid var(--gold)}
 .set p{margin:3px 0;color:var(--sub)}.set .arr{margin-left:auto;color:var(--gold);font-size:22px}
-.chead{position:fixed;top:0;left:0;right:0;height:66px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;display:flex;align-items:center;gap:11px;padding:8px 13px;z-index:5;border-bottom:2px solid var(--gold)}
+.chead{position:fixed;top:0;left:0;right:0;height:66px;
+background:linear-gradient(135deg,#063d24,#0a5c36);color:#fff;display:flex;
+align-items:center;gap:11px;padding:8px 13px;z-index:5;border-bottom:2px solid var(--gold)}
 .chead .av{width:46px;height:46px}.chead small{color:var(--gold2)}
-#msgs{padding:82px 10px 126px;min-height:100vh;background:linear-gradient(#e7f0e9,#dfe8dd)}
-body.dark #msgs{background:#0b1f16}
-.row{display:flex;margin:6px 0}.row.me{justify-content:flex-end}
-.msg{max-width:84%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;line-height:1.55;background:#fff;color:#111;box-shadow:0 1px 4px #0002}
-.me .msg{background:#dff3d8;border:1px solid var(--gold)}
-.time{display:block;text-align:right;font-size:11px;color:#7a9a6d}
-.msg img{max-width:100%;border-radius:10px}
-.quick{position:fixed;bottom:68px;left:0;right:0;display:flex;gap:8px;padding:8px;overflow:auto}
-.quick button{background:#fff;border:1.5px solid var(--gold);border-radius:20px;padding:8px 14px;white-space:nowrap}
-.bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);display:flex;align-items:center;gap:9px;padding:9px;z-index:6}
-.bar input[type=text]{flex:1;border:1.5px solid var(--gold);border-radius:22px;padding:11px 14px;outline:0;font-size:16px;background:var(--card);color:var(--txt)}
-.send{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,var(--green2),var(--blue));color:#fff;font-size:20px}
-.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:flex-end}
+.chead select{background:var(--card);color:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:6px}
+#msgs{padding:82px 10px 130px;min-height:100vh;
+background:radial-gradient(circle at 50% 0,#0a452a,#04150d 70%)}
+.row{display:flex;margin:7px 0}.row.me{justify-content:flex-end}
+.msg{max-width:84%;padding:11px 14px;border-radius:16px;white-space:pre-wrap;line-height:1.55;
+background:linear-gradient(135deg,#0d4228,#0a3520);color:#fff;
+border:1px solid #d4af3755;box-shadow:0 3px 10px #0008}
+.me .msg{background:linear-gradient(135deg,#0a5c36,#0b6b8f);border:1.5px solid var(--gold)}
+.time{display:block;text-align:right;font-size:11px;color:var(--gold2)}
+.msg img{max-width:100%;border-radius:10px;border:1.5px solid var(--gold)}
+.quick{position:fixed;bottom:70px;left:0;right:0;display:flex;gap:8px;padding:8px;overflow:auto}
+.quick button{background:var(--card);color:#fff;border:1.5px solid var(--gold);
+border-radius:20px;padding:8px 14px;white-space:nowrap}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#063d24;display:flex;
+align-items:center;gap:9px;padding:9px;z-index:6;border-top:2px solid var(--gold)}
+.bar input[type=text]{flex:1;border:1.5px solid var(--gold);border-radius:22px;
+padding:11px 14px;outline:0;font-size:16px;background:var(--card);color:#fff}
+.bar input::placeholder{color:#9fc3ad}
+.send{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);
+background:linear-gradient(135deg,#0a5c36,var(--blue));color:#fff;font-size:20px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:flex-end}
 .modal.on{display:flex}
-.sheet{background:var(--card);color:var(--txt);width:100%;border-radius:26px 26px 0 0;padding:22px;border-top:3px solid var(--gold);max-height:85vh;overflow:auto}
-.sheet input,.sheet textarea{width:100%;padding:13px;margin:7px 0;border:1.5px solid var(--gold);border-radius:14px;font-size:16px;background:var(--card);color:var(--txt)}
-.btn{width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--green2),var(--blue));color:#fff;font-size:17px;font-weight:bold;margin-top:10px}
+.sheet{background:linear-gradient(180deg,#0d4228,#07281a);color:#fff;width:100%;
+border-radius:26px 26px 0 0;padding:22px;border-top:3px solid var(--gold);
+max-height:85vh;overflow:auto}
+.sheet h2{color:var(--gold2)}
+.sheet input,.sheet textarea{width:100%;padding:13px;margin:7px 0;border:1.5px solid var(--gold);
+border-radius:14px;font-size:16px;background:var(--card);color:#fff}
+.btn{width:100%;padding:15px;border:1.5px solid var(--gold);border-radius:16px;
+background:linear-gradient(135deg,#0a5c36,var(--blue));color:#fff;font-size:17px;font-weight:bold;margin-top:10px}
 .opt{padding:15px;border-bottom:1px solid #d4af3744;cursor:pointer;font-size:17px}
 </style></head><body>
 
 <section id="chats" class="page on">
-<div class="hero"><div class="top"><h1>MYKATI <span>AI</span></h1><div class="dots" onclick="openSet('about')">⋮</div></div>
+<div class="hero"><div class="top"><h1>MYKATI <span>AI</span></h1>
+<div class="dots" onclick="openSet('about')">⋮</div></div>
 <div class="stories" id="stories"></div></div>
-<div class="search">🔍 <input id="find" placeholder="Search Chats" oninput="draw(this.value)"></div>
-<div id="list"></div>
-<button class="fab" onclick="openChat('MYKATI AI')">✎</button>
+<div class="search">🔍 <input placeholder="Search Chats" oninput="draw(this.value)"></div>
+<div id="list"></div><button class="fab" onclick="openChat('MYKATI AI')">✎</button>
 </section>
 
-<section id="contacts" class="page"><div class="hero"><div class="top"><h1>Contacts</h1><div class="dots" onclick="alert('Sabo: ka danna chat din da kake so')">+</div></div></div>
-<div class="search">🔍 <input placeholder="Search" oninput="draw(this.value,'clist')"></div><div id="clist"></div></section>
+<section id="contacts" class="page">
+<div class="hero"><div class="top"><h1>Contacts</h1><div class="dots">+</div></div></div>
+<div class="search">🔍 <input placeholder="Search" oninput="draw(this.value,'clist')"></div>
+<div id="clist"></div></section>
 
 <section id="settings" class="page">
 <div class="hero"><div class="center" style="padding:8px">
 <div class="av" style="background:linear-gradient(135deg,#7c3aed,var(--blue))" id="myAv">IB</div>
-<h2 id="myName">Ibrahim Dahiru Zubairu</h2><p style="color:var(--gold2)" id="myUser">@mykati</p>
-<p id="myBio" style="color:#e8f3ec"></p></div></div>
+<h2 id="myName"></h2><p style="color:var(--gold2)" id="myUser"></p><p id="myBio"></p></div></div>
 <div class="card" id="setlist"></div></section>
 
 <section id="profile" class="page">
@@ -82,16 +122,16 @@ body.dark #msgs{background:#0b1f16}
 <p>Crypto • Forex • Hoto • Ilimi</p></div></div>
 <div class="card">
 <div class="set" onclick="openChat('MYKATI AI')"><i>💬</i><div><b>Message</b><p>Fara hira da MYKATI AI</p></div><span class="arr">›</span></div>
-<div class="set" onclick="openSet('about')"><i>ℹ️</i><div><b>About</b><p>MYKATI AI version 6</p></div><span class="arr">›</span></div>
+<div class="set" onclick="openSet('about')"><i>ℹ️</i><div><b>About</b><p>MYKATI AI version 8</p></div><span class="arr">›</span></div>
 <div class="set" onclick="quickGo('yi analysis')"><i>📊</i><div><b>Crypto / Forex Analysis</b><p>Technical + Fundamental</p></div><span class="arr">›</span></div>
 <div class="set" onclick="quickGo('turomin hoton cat')"><i>🖼️</i><div><b>Image AI</b><p>Kirkiro hoto</p></div><span class="arr">›</span></div>
 </div></section>
 
 <section id="chatPage" class="page">
-<div class="chead"><button onclick="show('chats')" style="border:0;background:none;font-size:28px;color:#fff">‹</button>
+<div class="chead"><button onclick="show('chats')" style="border:0;background:none;font-size:28px;color:var(--gold2)">‹</button>
 <div class="av"><img src="logo.png" onerror="this.outerHTML='M'"></div>
 <div><b id="ctitle">MYKATI AI</b><br><small id="status">online</small></div>
-<select id="market" style="margin-left:auto;border-radius:10px;padding:6px">
+<select id="market" style="margin-left:auto">
 <option value="bitcoin">BTC</option><option value="ethereum">ETH</option><option value="sui">SUI</option>
 <option value="solana">SOL</option><option value="ripple">XRP</option>
 <option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option></select></div>
@@ -99,7 +139,7 @@ body.dark #msgs{background:#0b1f16}
 <div class="quick"><button onclick="quick('yi analysis')">📊 Analysis</button>
 <button onclick="quick('turomin hoton cat')">🖼️ Hoto</button>
 <button onclick="quick('menene bitcoin')">₿ Bitcoin</button>
-<button onclick="quick('kawo labaran duniya na yau')">🌍 Labarai</button></div>
+<button onclick="quick('menene forex')">💱 Forex</button></div>
 <div class="bar"><label style="font-size:24px">📎<input id="pic" type="file" accept="image/*" hidden></label>
 <input id="q" type="text" placeholder="Message"><button class="send" onclick="send()">➤</button></div>
 </section>
@@ -110,9 +150,7 @@ body.dark #msgs{background:#0b1f16}
 <button onclick="show('settings',this)"><span>⚙️</span>Settings</button>
 <button onclick="show('profile',this)"><span>🟣</span>Profile</button>
 </nav>
-
-<div class="modal" id="modal" onclick="if(event.target==this)closeM()">
-<div class="sheet" id="sheet"></div></div>
+<div class="modal" id="modal" onclick="if(event.target==this)closeM()"><div class="sheet" id="sheet"></div></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -120,7 +158,6 @@ let me=JSON.parse(localStorage.mykatiMe||'{"name":"Ibrahim Dahiru Zubairu","user
 function saveMe(){localStorage.mykatiMe=JSON.stringify(me);applyMe()}
 function applyMe(){$('myName').textContent=me.name;$('myUser').textContent=me.user;$('myBio').textContent=me.bio;
 $('myAv').textContent=me.name.split(' ').map(x=>x[0]).slice(0,2).join('')}
-if(localStorage.mykatiDark=='1')document.body.classList.add('dark');
 
 $('stories').innerHTML=`
 <div class="story" onclick="openSet('account')"><div class="ring"><div>IB</div></div>My Story</div>
@@ -136,20 +173,16 @@ const items=[
 ['Forex Analysis','','EUR/USD, GBP/USD analysis','now','','#22c55e','FX'],
 ['Image AI','','Turomin hoton cat, zaki, mota...','now','','#a855f7','🖼️'],
 ['Labaran Duniya','','Abin da ke faruwa a duniya yanzu','now','5','#ef4444','🌍']];
-
 function item(x){return `<div class="chat" onclick="openChat('${x[0]}')">
 <div class="av" style="background:${x[5]}">${x[6]=='logo'?'<img src="logo.png" onerror="this.outerHTML=\'M\'">':x[6]}</div>
 <div class="mid"><b>${x[0]}</b> <span class="ver">${x[1]}</span><p>${x[2]}</p></div>
 <div class="meta">✓✓ ${x[3]}<br>${x[4]?`<span class="badge">${x[4]}</span>`:'📌'}</div></div>`}
-function draw(f='',id='list'){$(id).innerHTML=items.filter(x=>x[0].toLowerCase().includes(f.toLowerCase())).map(item).join('')||'<p style="text-align:center;color:#888">Ba a samu ba</p>'}
+function draw(f='',id='list'){$(id).innerHTML=items.filter(x=>x[0].toLowerCase().includes(f.toLowerCase())).map(item).join('')||'<p style="text-align:center">Ba a samu ba</p>'}
 draw();draw('','clist');
 
-const sets=[['account','👤','Account','Number, Username, Bio'],
-['chatset','💬','Chat Settings','Wallpaper, Night Mode'],
-['privacy','🔑','Privacy & Security','Last Seen, Devices'],
-['notif','🔔','Notifications','Sounds, Badges'],
-['data','💾','Data and Storage','Media download'],
-['folders','📁','Chat Folders','Sort chats'],
+const sets=[['account','👤','Account','Number, Username, Bio'],['chatset','💬','Chat Settings','Wallpaper'],
+['privacy','🔑','Privacy & Security','Last Seen, Devices'],['notif','🔔','Notifications','Sounds, Badges'],
+['data','💾','Data and Storage','Media download'],['folders','📁','Chat Folders','Sort chats'],
 ['devices','💻','Devices','Connected devices']];
 $('setlist').innerHTML=sets.map(x=>`<div class="set" onclick="openSet('${x[0]}')">
 <i>${x[1]}</i><div><b>${x[2]}</b><p>${x[3]}</p></div><span class="arr">›</span></div>`).join('');
@@ -157,34 +190,26 @@ $('setlist').innerHTML=sets.map(x=>`<div class="set" onclick="openSet('${x[0]}')
 function closeM(){$('modal').classList.remove('on')}
 function sheet(h){$('sheet').innerHTML=h;$('modal').classList.add('on')}
 function openSet(k){
-if(k=='account')sheet(`<h2>Account</h2>
-<label>Suna</label><input id="fName" value="${me.name}">
-<label>Username</label><input id="fUser" value="${me.user}">
-<label>Bio</label><textarea id="fBio">${me.bio}</textarea>
+if(k=='account')sheet(`<h2>Account</h2><label>Suna</label><input id="fName" value="${me.name}">
+<label>Username</label><input id="fUser" value="${me.user}"><label>Bio</label><textarea id="fBio">${me.bio}</textarea>
 <button class="btn" onclick="me={name:fName.value,user:fUser.value,bio:fBio.value};saveMe();closeM();alert('An ajiye ✅')">Ajiye</button>`);
 if(k=='chatset')sheet(`<h2>Chat Settings</h2>
-<div class="opt" onclick="document.body.classList.toggle('dark');localStorage.mykatiDark=document.body.classList.contains('dark')?'1':'0'">🌙 Night Mode: danna don kunna / kashe</div>
-<div class="opt" onclick="msgs.style.background='#e7f0e9'">🟢 Wallpaper kore</div>
-<div class="opt" onclick="msgs.style.background='#dbeafe'">🔵 Wallpaper shudi</div>
-<div class="opt" onclick="msgs.style.background='#fef3c7'">🟡 Wallpaper zinare</div>`);
-if(k=='privacy')sheet(`<h2>Privacy & Security</h2>
-<div class="opt" onclick="alert('Last Seen: online')">👁️ Last Seen: online</div>
-<div class="opt" onclick="alert('Profile Photo: kowa zai gani')">🖼️ Profile Photo</div>
-<div class="opt" onclick="if(confirm('Ka tabbata?')){localStorage.clear();alert('An goge bayanan app din')}">🗑️ Goge bayanan app</div>`);
+<div class="opt" onclick="msgs.style.background='radial-gradient(circle at 50% 0,#0a452a,#04150d 70%)'">🟢 Wallpaper kore mai duhu</div>
+<div class="opt" onclick="msgs.style.background='radial-gradient(circle at 50% 0,#0b3a5c,#04101d 70%)'">🔵 Wallpaper shudi mai duhu</div>
+<div class="opt" onclick="msgs.style.background='radial-gradient(circle at 50% 0,#5c4a0b,#171204 70%)'">🟡 Wallpaper zinare mai duhu</div>`);
+if(k=='privacy')sheet(`<h2>Privacy & Security</h2><div class="opt">👁️ Last Seen: online</div>
+<div class="opt" onclick="if(confirm('Ka tabbata?')){localStorage.clear();alert('An goge')}">🗑️ Goge bayanan app</div>`);
 if(k=='notif')sheet(`<h2>Notifications</h2>
 <div class="opt" onclick="Notification.requestPermission().then(p=>alert('Notification: '+p))">🔔 Kunna Notifications</div>
-<div class="opt" onclick="alert('Sauti: kunna ✅')">🔊 Sounds</div>
-<div class="opt" onclick="alert('Badges: kunna ✅')">🏷️ Badges</div>`);
+<div class="opt">🔊 Sounds: kunna ✅</div>`);
 if(k=='data')sheet(`<h2>Data and Storage</h2>
-<div class="opt">💾 Girman chats: ${Math.round((localStorage.mykatiChat||'').length/1024)} KB</div>
-<div class="opt" onclick="msgs.innerHTML='';localStorage.removeItem('mykatiChat');closeM();alert('An goge chat ✅')">🗑️ Goge chat din</div>`);
+<div class="opt" onclick="msgs.innerHTML='';closeM();alert('An goge chat ✅')">🗑️ Goge chat din</div>`);
 if(k=='folders')sheet(`<h2>Chat Folders</h2>
 <div class="opt" onclick="closeM();show('chats');draw('')">💬 Duk chats</div>
 <div class="opt" onclick="closeM();show('chats');draw('Analysis')">📊 Trading kawai</div>
 <div class="opt" onclick="closeM();show('chats');draw('AI')">🤖 AI kawai</div>`);
-if(k=='devices')sheet(`<h2>Devices</h2><div class="opt">📱 Wannan wayar: ${navigator.userAgent.slice(0,60)}...</div>
-<div class="opt">✅ An hada: yanzu</div>`);
-if(k=='about')sheet(`<h2>MYKATI AI</h2><p>Version 6<br><br>Artificial Intelligence da Hausa.<br>Crypto • Forex • Hoto • Ilimi • Labarai</p>
+if(k=='devices')sheet(`<h2>Devices</h2><div class="opt">📱 Wannan wayar ✅</div>`);
+if(k=='about')sheet(`<h2>MYKATI AI</h2><p>Version 8<br>Artificial Intelligence da Hausa.<br>Crypto • Forex • Hoto • Ilimi</p>
 <button class="btn" onclick="closeM();openChat('MYKATI AI')">Fara hira</button>`);
 }
 
@@ -194,50 +219,67 @@ if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('o
 function openChat(t){$('ctitle').textContent=t;show('chatPage')}
 function quickGo(t){openChat('MYKATI AI');quick(t)}
 
-const msgs=$('msgs');let history=[];
+const msgs=$('msgs');
 const now=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 function add(t,who='ai',img=''){let r=document.createElement('div');r.className='row '+who;
 r.innerHTML=`<div class="msg">${img?`<img src="${img}"><br>`:''}<span></span><span class="time">${now()} ${who=='me'?'✓✓':''}</span></div>`;
 r.querySelector('span').textContent=t;msgs.appendChild(r);scrollTo(0,document.body.scrollHeight);return r}
-add('Sannu Ibrahim 👋 Ni ne MYKATI AI.\nKa tambaye ni komai da Hausa: trading, labarai, ilimi, ko "turomin hoton cat".');
+add('Sannu Ibrahim 👋 Ni ne MYKATI AI.\nKa tambaye ni: "menene bitcoin", "menene forex", "yi analysis", ko "turomin hoton cat".');
 
 $('pic').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();
 r.onload=()=>{add('Na turo hoto','me',r.result);
-add('Na karbi hotonka Ibrahim ✅\nMe kake so in yi da shi?\n1. Analysis na chart\n2. Bayani a kan hoton\nKa rubuta lambar da kake so.')};r.readAsDataURL(f)};
+add('Na karbi hotonka Ibrahim ✅\nKa rubuta "yi analysis" ko tambayarka.')};r.readAsDataURL(f)};
+
+const kb=[
+[/bitcoin|btc/i,`₿ BITCOIN (BTC)\n\nBitcoin kudin intanet ne na farko, an kirkiro shi a 2009. Ba gwamnati ba ce ke sarrafa shi, blockchain ne.\n\n1. Jimillarsa miliyan 21 ne kawai.\n2. Ana ajiye shi a wallet, ana saye a Binance ko Bybit.\n3. Farashinsa yana hawa da sauka sosai, yana da hadari.\n4. Halving duk shekara 4.\n\nKa rubuta "yi analysis" in nuna maka farashinsa na yanzu.`],
+[/forex|eur|gbp/i,`💱 FOREX\n\nKasuwar musayar kudin kasashe ce, kamar EUR/USD da GBP/USD. Ita ce mafi girma a duniya.\n\nBuy idan farashi zai tashi, sell idan zai sauka.\nAbubuwan da ke motsa ta: CPI, interest rate, NFP.\n\nKa zabi EUR/USD a sama, ka rubuta "yi analysis".`],
+[/ethereum|eth/i,`Ξ ETHEREUM (ETH)\n\nNa biyu ne bayan Bitcoin. Dandamali ne na apps, NFT, da smart contract.\n\nKa zabi ETH a sama, ka rubuta "yi analysis".`],
+[/sui/i,`💧 SUI\n\nBlockchain ne mai sauri na apps da games.\nKa zabi SUI a sama, ka rubuta "yi analysis".`],
+[/wallet/i,`👛 WALLET\n\nWurin ajiye crypto ne: Trust Wallet, Phantom.\n\nMuhimmi: kada ka ba kowa seed phrase dinka, ko ni.`],
+[/binance|bybit|exchange/i,`🏦 EXCHANGE\n\nKasuwa ce ta saye da sayar da crypto, kamar Binance da Bybit. Ka yi KYC, ka saka kudi ta P2P.\n\nKa yi amfani da official app kawai.`],
+[/rsi/i,`📈 RSI\n\nSama da 70: overbought, zai iya sauka.\nKasa da 30: oversold, zai iya tashi.\n50: na tsakiya.`],
+[/support|resistance/i,`🧱 SUPPORT DA RESISTANCE\n\nSupport kamar bene ne, resistance kamar rufi ne.\nIdan ya karya resistance da volume, zai iya hawa.`],
+[/labar/i,`🌍 LABARAI\n\nBa ni da labaran yau kai tsaye, don kada in kirkiro karya.\nKa rubuta "yi analysis" in kawo halin kasuwa na yanzu.`],
+[/sannu|assalam|hello/i,`Wa alaikumus salam Ibrahim 👋\nLafiya lau? Ka tambaye ni: menene bitcoin, yi analysis, ko turomin hoton cat.`],
+[/waye kai|kai waye|sunanka/i,`Ni ne MYKATI AI 🤖\nMataimakin Ibrahim Dahiru Zubairu.\nCrypto, forex, hoto, ilimi da Hausa.`],
+[/godiya|na gode/i,`Ba komai Ibrahim 🙏 Allah ya sa a dace.`]
+];
 
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 function rsi(p){let g=0,l=0;for(let i=p.length-14;i<p.length;i++){let d=p[i]-p[i-1];d>0?g+=d:l-=d}return l==0?100:100-(100/(1+g/l))}
 async function analysis(){let m=$('market').value,box=add('Ina yin analysis, jira kadan...'),s=box.querySelector('span');
 try{if(m.length==6){let j=await(await fetch(`https://api.frankfurter.app/latest?from=${m.slice(0,3)}&to=${m.slice(3)}`)).json();
-s.textContent=`📊 FOREX ${m.slice(0,3)}/${m.slice(3)}\n💰 Farashi: ${j.rates[m.slice(3)]}\n\n🏦 FUNDAMENTAL\nKa duba labaran USD: CPI, interest rate, NFP. Su ne ke motsa EUR/USD da GBP/USD sosai.\n\n⚠️ Ba tabbacin riba ba.`;return}
+s.textContent=`📊 FOREX ${m.slice(0,3)}/${m.slice(3)}\n💰 Farashi: ${j.rates[m.slice(3)]}\n\n🏦 Ka duba CPI, interest rate, NFP.\n⚠️ Ba tabbacin riba ba.`;return}
 let c=await(await fetch(`https://api.coingecko.com/api/v3/coins/${m}?localization=false&tickers=false&community_data=false&developer_data=false`)).json();
 let ch=await(await fetch(`https://api.coingecko.com/api/v3/coins/${m}/market_chart?vs_currency=usd&days=30`)).json();
 let p=ch.prices.map(x=>x[1]),price=p.at(-1),ma7=avg(p.slice(-7)),ma25=avg(p.slice(-25)),r=rsi(p);
 let bias=price>ma7&&ma7>ma25?'BULLISH 📈 (hawa)':price<ma7&&ma7<ma25?'BEARISH 📉 (sauka)':'NEUTRAL ➡️ (jira)';
-s.textContent=`📊 ${c.symbol.toUpperCase()}/USDT\n💰 $${price.toLocaleString()} (${c.market_data.price_change_percentage_24h.toFixed(2)}% a 24h)\n\n🔧 TECHNICAL\nTrend: ${bias}\nMA7: $${ma7.toFixed(4)}\nMA25: $${ma25.toFixed(4)}\nRSI: ${r.toFixed(1)} ${r>70?'(overbought, yi hankali)':r<30?'(oversold)':'(na tsakiya)'}\n\n🏦 FUNDAMENTAL\nMarket Cap: $${c.market_data.market_cap.usd.toLocaleString()}\nVolume 24h: $${c.market_data.total_volume.usd.toLocaleString()}\nRank: #${c.market_cap_rank}\n\n⚠️ Wannan analysis ne, ba tabbacin riba ba. Ka yi amfani da stop loss.`;
-}catch(e){s.textContent='Network/API ta ki aiki yanzu, sake gwadawa bayan minti daya.'}
+s.textContent=`📊 ${c.symbol.toUpperCase()}/USDT\n💰 $${price.toLocaleString()} (${c.market_data.price_change_percentage_24h.toFixed(2)}% a 24h)\n\n🔧 TECHNICAL\nTrend: ${bias}\nMA7: $${ma7.toFixed(4)}\nMA25: $${ma25.toFixed(4)}\nRSI: ${r.toFixed(1)}\n\n🏦 FUNDAMENTAL\nMarket Cap: $${c.market_data.market_cap.usd.toLocaleString()}\nVolume: $${c.market_data.total_volume.usd.toLocaleString()}\nRank: #${c.market_cap_rank}\n\n⚠️ Ba tabbacin riba ba. Ka yi stop loss.`;
+}catch(e){s.textContent='Network/API ta ki yanzu, sake gwadawa.'}
 scrollTo(0,document.body.scrollHeight)}
 
+async function translateHa(text){
+let parts=text.match(/[^.!?\n]+[.!?]?/g)||[text],out=[];
+for(let p of parts){p=p.trim();if(!p)continue;
+try{let j=await(await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(p.slice(0,450))+'&langpair=en|ha')).json();
+out.push(j.responseData.translatedText)}catch(e){out.push(p)}}
+return out.join(' ')}
+
 async function askAI(t){$('status').textContent='typing...';let box=add('Ina tunani...'),s=box.querySelector('span');
-history.push({role:'user',content:t});
-let sys='Kai MYKATI AI ne, mataimakin Ibrahim Dahiru Zubairu. Ka amsa DA HAUSA mai sauki da daidai, a takaice amma da amfani. Idan tambayar labarai ce, ka ce ba ka da labaran yau kai tsaye, ka ba da bayani na gaba daya. Kada ka kirkiro karya. Ka yi amfani da misalai.';
-try{
-let r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},
-body:JSON.stringify({model:'openai',messages:[{role:'system',content:sys},...history.slice(-8)]})});
-let j=await r.json();let ans=j.choices[0].message.content;
-s.textContent=ans;history.push({role:'assistant',content:ans});
-}catch(e){
-try{s.textContent=await(await fetch('https://text.pollinations.ai/'+encodeURIComponent(sys+' Tambaya: '+t)+'?model=openai')).text()}
-catch(e2){s.textContent='Network ta ki Ibrahim, sake tambaya.'}}
+try{let prompt='Answer in simple clear English, short, maximum 120 words. Question (may be in Hausa): '+t;
+let en=await(await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai')).text();
+s.textContent=await translateHa(en.replace(/\*\*/g,''));
+}catch(e){s.textContent='Network ta ki, sake tambaya. Ko: menene bitcoin, yi analysis.'}
 $('status').textContent='online';scrollTo(0,document.body.scrollHeight)}
 
 function handle(t){
-if(/hoto|picture|image/i.test(t)&&/turo|kirkiro|yi|kawo|zama/i.test(t)){
+if(/hoto|picture|image/i.test(t)&&/turo|kirkiro|yi|kawo/i.test(t)){
 let p=t.replace(/turomin|turo min|hoton|hoto|kirkiro|yi min/gi,'').trim()||'cat';
 add('Ina kirkiro hotonka, jira kadan 🎨');
 return setTimeout(()=>add('Ga hotonka 🎨','ai',
 `https://image.pollinations.ai/prompt/${encodeURIComponent(p+', high quality')}?width=1024&height=1024&nologo=true&seed=${Date.now()}`),800)}
 if(/analysis|long|short|signal/i.test(t))return analysis();
+for(let [re,ans] of kb)if(re.test(t))return add(ans);
 askAI(t)}
 function quick(t){add(t,'me');handle(t)}
 function send(){let t=$('q').value.trim();if(!t)return;add(t,'me');$('q').value='';handle(t)}
