@@ -4,7 +4,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MYKATI AI">
-<title>MYKATI AI v1024</title>
+<title>MYKATI AI v1025</title>
 <link rel="icon" href="IMG-20261228-WA0027.webp">
 <link rel="apple-touch-icon" href="IMG-20261228-WA0027.webp">
 <link rel="manifest" href="manifest.json">
@@ -114,7 +114,7 @@ nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{dis
 <section id="profile" class="page"><div class="hero"><div class="center" style="padding:8px">
 <div class="av"><img src="IMG-20261228-WA0027.webp"></div>
 <h2>MYKATI AI <span style="color:var(--blue)">✔</span></h2>
-<p style="color:var(--blue)">Brain v1024 🧠 Gemini</p><p>Professor • Voice • LIVE • Code</p></div></div>
+<p style="color:var(--blue)">Brain v1025 🧠 Gemini</p><p>Professor • Voice • LIVE • Code</p></div></div>
 <div class="card">
 <div class="set" onclick="openSet('key')"><i>🔑</i><div><b>Brain Key</b><p id="keyState">Not set</p></div><span class="arr">›</span></div>
 <div class="set" onclick="openChat('MYKATI AI')"><i>💬</i><div><b>Message</b><p>Hold mic for voice note</p></div><span class="arr">›</span></div>
@@ -125,7 +125,7 @@ nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{dis
 <section id="chatPage" class="page">
 <div class="chead"><button onclick="show('chats')" style="border:0;background:none;font-size:28px;color:var(--blue)">‹</button>
 <div class="av"><img src="IMG-20261228-WA0027.webp"></div>
-<div><b id="ctitle">MYKATI AI</b><br><small id="status">online • v1024 🧠</small></div>
+<div><b id="ctitle">MYKATI AI</b><br><small id="status">online • v1025 🧠</small></div>
 <select id="market" style="margin-left:auto"><option value="bitcoin">BTC</option><option value="ethereum">ETH</option><option value="sui">SUI</option><option value="solana">SOL</option><option value="ripple">XRP</option><option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option></select></div>
 <div id="msgs"></div>
 <div class="quick"><button onclick="quick('hoton Kano nakeso')">🖼️ Hoto</button><button onclick="quick('labarin Kano')">🌍 Labari</button><button onclick="quick('tarihin Shehu Dan Fodio')">📜 Tarihi</button><button onclick="quick('check BTC')">📊 BTC</button><button onclick="openSet('language')">🌍 Language</button></div>
@@ -181,7 +181,7 @@ let me={name:'Ibrahim Dahiru Zubairu',user:'@mykati',bio:''};
 try{me=JSON.parse(localStorage.mykatiMe||JSON.stringify(me))}catch(e){}
 function saveMe(){localStorage.mykatiMe=JSON.stringify(me);applyMe()}
 function applyMe(){$('myName').textContent=me.name;$('myUser').textContent=me.user;$('myBio').textContent=me.bio;$('myAv').textContent=me.name.split(' ').map(x=>x[0]).slice(0,2).join('');$('langNow').textContent=langName(lang);$('keyState').textContent=apiKey?'✅ Set':'❌ Not set, tap here'}
-const items=[['MYKATI AI','✔','Brain v1024 🧠 Professor','now','1','#fff','logo'],['Saved Messages','','Saved messages','now','','#0052ff','🔖'],['Crypto Analysis','','BTC, ETH, SUI','now','2','#f7931a','₿'],['Forex Analysis','','EUR/USD, GBP/USD','now','','#22c55e','FX'],['Image AI','','Hoton komai nakeso','now','','#a855f7','🖼️'],['World News','','Labarin komai','now','5','#ef4444','🌍']];
+const items=[['MYKATI AI','✔','Brain v1025 🧠 Professor','now','1','#fff','logo'],['Saved Messages','','Saved messages','now','','#0052ff','🔖'],['Crypto Analysis','','BTC, ETH, SUI','now','2','#f7931a','₿'],['Forex Analysis','','EUR/USD, GBP/USD','now','','#22c55e','FX'],['Image AI','','Hoton komai nakeso','now','','#a855f7','🖼️'],['World News','','Labarin komai','now','5','#ef4444','🌍']];
 function item(x){return '<div class="chat" onclick="openChat(\''+x[0]+'\')"><div class="av" style="background:'+x[5]+'">'+(x[6]=='logo'?'<img src="'+LOGO+'">':x[6])+'</div><div class="mid"><b>'+x[0]+'</b> <span class="ver">'+x[1]+'</span><p>'+x[2]+'</p></div><div class="meta">✓✓ '+x[3]+'<br>'+(x[4]?'<span class="badge">'+x[4]+'</span>':'📌')+'</div></div>'}
 function draw(f,id){f=f||'';id=id||'list';$(id).innerHTML=items.filter(x=>x[0].toLowerCase().includes(f.toLowerCase())).map(item).join('')||'<p style="text-align:center">Not found</p>'}
 draw();draw('','clist');
@@ -196,7 +196,7 @@ if(k=='language')sheet('<h2>🌍 Which language?</h2><div class="langs">'+LANGS.
 if(k=='account')sheet('<h2>👤 Account</h2><input id="fName" value="'+me.name+'"><input id="fUser" value="'+me.user+'"><textarea id="fBio">'+me.bio+'</textarea><button class="btn" onclick="me={name:fName.value,user:fUser.value,bio:fBio.value};saveMe();closeM()">Save</button>');
 if(k=='chatset')sheet('<h2>Wallpaper</h2><div class="opt" onclick="msgs.style.background=\'#ece5dd\'">💬 WhatsApp</div><div class="opt" onclick="msgs.style.background=\'#f7f9fc\'">🤍 White</div><div class="opt" onclick="msgs.style.background=\'#e8efff\'">💙 Light blue</div>');
 if(k=='data')sheet('<h2>Data</h2><div class="opt" onclick="saved=[];localStorage.removeItem(\'mykatiChats\');msgs.innerHTML=\'\';closeM()">🗑️ Clear chat</div><div class="opt" onclick="hist=[];facts=[];localStorage.removeItem(\'mykatiHist2\');localStorage.removeItem(\'mykatiFacts\');closeM()">🧠 Clear memory</div><div class="opt" onclick="person=\'\';localStorage.removeItem(\'mykatiPerson\');closeM()">👤 Forget my name</div>');
-if(k=='about')sheet('<h2>🧠 MYKATI AI v1024</h2><p>Wanda ya halicce ta: Allah. Wanda ya hada ta: Ibrahim Dahiru Zubairu, Ibrahim Mai Kati, Kano, Nigeria.</p><button class="btn" onclick="closeM();openChat(\'MYKATI AI\')">Start</button>');}
+if(k=='about')sheet('<h2>🧠 MYKATI AI v1025</h2><p>Wanda ya halicce ta: Allah. Wanda ya hada ta: Ibrahim Dahiru Zubairu, Ibrahim Mai Kati, Kano, Nigeria.</p><button class="btn" onclick="closeM();openChat(\'MYKATI AI\')">Start</button>');}
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$(id).classList.add('on');$('nav').style.display=id=='chatPage'?'none':'flex';if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}}
 function openChat(t){$('ctitle').textContent=t;show('chatPage');scrollTo(0,document.body.scrollHeight);if(!apiKey)setTimeout(()=>openSet('key'),600)}
 let hist=[];try{hist=JSON.parse(localStorage.mykatiHist2||'[]')}catch(e){}
@@ -221,7 +221,7 @@ let a=new Audio(url),btn=r.querySelector('.playBtn');
 btn.onclick=()=>{if(a.paused){a.play();btn.textContent='⏸️'}else{a.pause();btn.textContent='▶️'}};
 a.onended=()=>btn.textContent='▶️';msgs.appendChild(r);scrollTo(0,document.body.scrollHeight);saveChat('🎤 Voice note','me')}
 if(saved.length)saved.forEach(m=>add(m.t,m.who,'',false));
-else add(person?'Assalamu alaikum '+person+' 💘 Ni MYKATI AI, kwakwalwa v1024 🧠\n\nKa tambaye ni komai.':'Assalamu alaikum 💘 Ni MYKATI AI, kwakwalwa v1024 🧠\n\nMenene sunanka?');
+else add(person?'Assalamu alaikum '+person+' 💘 Ni MYKATI AI, kwakwalwa v1025 🧠\n\nKa tambaye ni komai.':'Assalamu alaikum 💘 Ni MYKATI AI, kwakwalwa v1025 🧠\n\nMenene sunanka?');
 let ttsAudio=null,ttsToken=0;
 function stopSpeak(){ttsToken++;try{if(ttsAudio){ttsAudio.pause();ttsAudio=null}}catch(e){}speechSynthesis.cancel()}
 function pcmToWavUrl(b64,rate){
@@ -241,7 +241,7 @@ if(!apiKey)return null;
 let style=l=='ha'
 ?'Say this in clear, slow, natural Kano Hausa, like a Hausa woman from Kano Nigeria. Pronounce every Hausa word correctly and clearly. Do not use English accent. Say only this: '
 :'Say this warmly and clearly in the same language as the text. Say only this: ';
-let models=['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts','gemini-2.5-pro-preview-tts'];
+let models=['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];
 for(let model of models){try{
 let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',
 {method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
@@ -362,12 +362,15 @@ let mime=mediaData.substring(5,mediaData.indexOf(';'));
 parts.push({inline_data:{mime_type:mime,data:mediaData.substring(comma+1)}})}
 if(contents.length&&contents[contents.length-1].role=='user')contents[contents.length-1].parts=parts;
 else contents.push({role:'user',parts:parts});
-let models=['gemini-3.8-flash','gemini-flash-latest','gemini-3.5-flash','gemini-2.5-flash','gemini-2.5-flash-lite','gemini-flash-lite-latest','gemini-2.0-flash'];
+let models=voice?['gemini-flash-latest','gemini-2.5-flash']:
+['gemini-flash-latest','gemini-2.5-flash','gemini-2.5-flash-lite'];
 for(let model of models){try{
 let gen={temperature:voice?0.2:0.65,maxOutputTokens:mode=='code'?4096:1200};
+let ctrl=new AbortController();let timer=setTimeout(()=>ctrl.abort(),30000);
 let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',
-{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
+{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
 body:JSON.stringify({system_instruction:{parts:[{text:system}]},contents:contents,generationConfig:gen})});
+clearTimeout(timer);
 let j=await r.json();
 let t='';
 if(j.candidates&&j.candidates[0]&&j.candidates[0].content)
@@ -465,7 +468,8 @@ scrollTo(0,document.body.scrollHeight)}
 async function makeImage(t,explain){
 let box=add('🎨 Ana kirkiro hotonka...'),s=box.querySelector('span');
 let p=await tr(t,'ha','en');
-p=p.replace(/send me|create|make|draw|show me|i want|i need|history of|a picture of|pictures of|picture|pictures|image|images|photo|photos/gi,'').trim()||'beautiful scene';
+p=p.replace(/send me|create|make|draw|show me|i want|i need|give me|history of|a picture of|pictures of|picture|pictures|image|images|photo|photos|bani|hotuna|hotunan|hoton|hoto|nakeso|tarihin|tarihi/gi,'').replace(/[^a-zA-Z0-9 ]/g,'').trim()||'beautiful city';
+p='A beautiful clear photo of '+p;
 let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(p+', high quality, detailed, realistic')+'?width=1024&height=1024&nologo=true&seed='+Date.now();
 let img=new Image();
 img.onload=async()=>{box.querySelector('.msg').insertBefore(img,box.querySelector('.msg').firstChild);
@@ -496,7 +500,7 @@ let isCode=/code|website|html|javascript|python|calculator|game|program|script/.
 $('status').textContent='tana tunani 🧠...';
 let box=add(isCode?'💻 Ana rubuta code...':'🧠 Tana tunani...'),s=box.querySelector('span');
 let ans=await brainAnswer(t,'auto',isCode?'code':'chat');
-s.textContent=ans;saveChat(ans,'ai');$('status').textContent='online • v1024 🧠';
+s.textContent=ans;saveChat(ans,'ai');$('status').textContent='online • v1025 🧠';
 scrollTo(0,document.body.scrollHeight)}
 function quick(t){add(t,'me');handle(t)}
 function send(){let t=$('q').value.trim();if(!t)return;add(t,'me');$('q').value='';handle(t)}
