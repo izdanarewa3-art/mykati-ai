@@ -1,8 +1,16 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MYKATI AI v1014</title><link rel="icon" href="logo.png">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MYKATI AI">
+<title>MYKATI AI v1015</title>
+<link rel="icon" href="IMG-20261228-WA0027.webp">
+<link rel="apple-touch-icon" href="IMG-20261228-WA0027.webp">
+<link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;max-width:100%}
 :root{--card:#f2f5f9;--gold:#d4af37;--gold2:#b8860b;--blue:#0052ff;--sub:#6b7280}
 body{margin:0;font-family:-apple-system,Arial;color:#111;min-height:100vh;background:#fff}
 .page{display:none;padding-bottom:104px}.page.on{display:block}
@@ -16,7 +24,7 @@ body{margin:0;font-family:-apple-system,Arial;color:#111;min-height:100vh;backgr
 .search{margin:16px;background:var(--card);border:1.5px solid var(--gold);border-radius:28px;padding:14px 16px}
 .search input{border:0;outline:0;background:none;font-size:17px;width:85%}
 .chat{display:flex;gap:13px;padding:12px 16px;align-items:center;cursor:pointer;background:#fff;margin:9px 12px;border-radius:20px;border:1.5px solid #e5e7eb;box-shadow:0 3px 12px #0001}
-.av{width:62px;height:62px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:21px;overflow:hidden;border:2px solid var(--gold);background:var(--blue)}
+.av{width:62px;height:62px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:21px;overflow:hidden;border:2px solid var(--gold);background:#000}
 .av img{width:100%;height:100%;object-fit:cover}
 .mid{flex:1;min-width:0}.mid b{font-size:18px}.ver{color:var(--blue)}
 .mid p{margin:4px 0 0;color:var(--sub);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -48,11 +56,11 @@ nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{dis
 .langs button{background:var(--blue);color:#fff;border:1.5px solid var(--gold);border-radius:20px;padding:9px 14px;font-size:15px}
 .quick{position:fixed;bottom:70px;left:0;right:0;display:flex;gap:8px;padding:8px;overflow:auto}
 .quick button{background:#fff;border:1.5px solid var(--gold);border-radius:20px;padding:8px 14px;white-space:nowrap}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;align-items:center;gap:7px;padding:9px;z-index:6;border-top:2px solid var(--gold)}
-.bar input[type=text]{flex:1;border:1.5px solid var(--gold);border-radius:22px;padding:11px 14px;outline:0;font-size:16px;background:var(--card);min-width:0}
-.iconbtn{width:46px;height:46px;flex:none;border-radius:50%;border:1.5px solid var(--gold);background:var(--card);font-size:19px;touch-action:none}
-.livebtn{flex:none;height:46px;padding:0 14px;border-radius:24px;border:2px solid var(--gold);background:linear-gradient(135deg,#dc2626,#ec4899);color:#fff;font-weight:bold}
-.send{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--gold);background:var(--blue);color:#fff;font-size:20px}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;align-items:center;gap:6px;padding:9px;z-index:6;border-top:2px solid var(--gold)}
+.bar input[type=text]{flex:1;border:1.5px solid var(--gold);border-radius:22px;padding:11px 12px;outline:0;font-size:16px;background:var(--card);min-width:0}
+.iconbtn{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--gold);background:var(--card);font-size:19px;touch-action:none}
+.livebtn{flex:none;height:44px;padding:0 11px;border-radius:24px;border:2px solid var(--gold);background:linear-gradient(135deg,#dc2626,#ec4899);color:#fff;font-weight:bold;font-size:14px}
+.send{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--gold);background:var(--blue);color:#fff;font-size:20px}
 #recBar{display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:40;background:#fff;border-radius:34px;padding:14px 18px;align-items:center;gap:14px;box-shadow:0 6px 24px #0003;border:1.5px solid var(--gold)}
 #recBar.on{display:flex}#recDot{color:#dc2626;font-size:22px;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.3}}#recTime{font-size:19px;font-weight:bold;min-width:52px}
@@ -68,25 +76,26 @@ nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{dis
 .sheet input,.sheet textarea{width:100%;padding:13px;margin:7px 0;border:1.5px solid var(--gold);border-radius:14px;font-size:16px;background:var(--card)}
 .btn{width:100%;padding:15px;border:1.5px solid var(--gold);border-radius:16px;background:var(--blue);color:#fff;font-size:17px;font-weight:bold;margin-top:10px}
 .opt{padding:15px;border-bottom:1px solid #eef0f3;cursor:pointer;font-size:17px}
-#livePage{display:none;position:fixed;inset:0;z-index:30;flex-direction:column;background:#fff}#livePage.on{display:flex}
-.callTop{text-align:center;padding:26px 16px 6px}
+#livePage{display:none;position:fixed;inset:0;width:100%;z-index:30;flex-direction:column;background:#fff;overflow:hidden}
+#livePage.on{display:flex}
+.callTop{text-align:center;padding:14px 12px 4px;flex:none}
 .liveTag{display:inline-block;background:#dc2626;color:#fff;padding:5px 16px;border-radius:20px;font-weight:bold;animation:blink 1s infinite}
-.liveAv{width:150px;height:150px;border-radius:50%;margin:18px auto 10px;overflow:hidden;border:4px solid var(--gold);background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:bold;color:#fff}
+.liveAv{width:104px;height:104px;border-radius:50%;margin:10px auto 6px;overflow:hidden;border:4px solid var(--gold);background:#000;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:bold;color:#fff}
 .liveAv img{width:100%;height:100%;object-fit:cover}
 .liveAv.talking{animation:pulse .45s infinite alternate;box-shadow:0 0 45px #0052ff88}
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.07)}}
-#liveStatus{color:var(--blue)}
-#liveText{flex:1;overflow:auto;margin:14px;background:var(--card);border:1.5px solid var(--gold);border-radius:20px;padding:16px;font-size:18px;line-height:1.65;white-space:pre-wrap}
-.callBar{display:flex;gap:8px;align-items:center;padding:12px;border-top:2px solid var(--gold)}
-.callBar input{flex:1;border:1.5px solid var(--gold);border-radius:24px;padding:13px 15px;font-size:16px;background:var(--card);min-width:0;outline:0}
-.callBtn{width:54px;height:54px;flex:none;border-radius:50%;border:2px solid var(--gold);background:var(--blue);color:#fff;font-size:22px}
+#liveStatus{color:var(--blue);font-size:15px;padding:0 10px}
+#liveText{flex:1;min-height:0;overflow:auto;margin:10px;background:var(--card);border:1.5px solid var(--gold);border-radius:20px;padding:14px;font-size:17px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.callBar{display:flex;gap:6px;align-items:center;padding:10px;background:#fff;border-top:2px solid var(--gold);flex:none;width:100%}
+.callBar input{flex:1;min-width:0;border:1.5px solid var(--gold);border-radius:24px;padding:12px;font-size:16px;background:var(--card);outline:0}
+.callBtn{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--gold);background:var(--blue);color:#fff;font-size:20px}
 .callBtn.rec{background:#dc2626}.endLive{background:#dc2626}
 </style></head><body>
 <section id="chats" class="page on">
 <div class="hero"><div class="top"><h1>MYKATI <span>AI</span></h1><div class="dots" onclick="openSet('about')">⋮</div></div>
 <div class="stories">
 <div class="story" onclick="openSet('account')"><div class="ring"><div>IB</div></div>My Story</div>
-<div class="story" onclick="openChat('MYKATI AI')"><div class="ring"><img src="logo.png" onerror="this.outerHTML='<div>M</div>'"></div>MYKATI AI</div>
+<div class="story" onclick="openChat('MYKATI AI')"><div class="ring"><img src="IMG-20261228-WA0027.webp"></div>MYKATI AI</div>
 <div class="story" onclick="chooseLiveLang()"><div class="ring"><div style="background:#dc2626">🔴</div></div>LIVE</div>
 <div class="story" onclick="openChat('Crypto Analysis')"><div class="ring"><div style="background:#f7931a">₿</div></div>Crypto</div>
 <div class="story" onclick="openChat('Forex Analysis')"><div class="ring"><div style="background:#22c55e">FX</div></div>Forex</div>
@@ -101,24 +110,25 @@ nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{dis
 <p style="color:var(--blue)" id="myUser">@mykati</p><p id="myBio"></p></div></div>
 <div class="card" id="setlist"></div></section>
 <section id="profile" class="page"><div class="hero"><div class="center" style="padding:8px">
-<div class="av"><img src="logo.png" onerror="this.outerHTML='M'"></div>
+<div class="av"><img src="IMG-20261228-WA0027.webp"></div>
 <h2>MYKATI AI <span style="color:var(--blue)">✔</span></h2>
-<p style="color:var(--blue)">Brain v1014 🧠 Gemini</p><p>Professor • Voice • LIVE • Code</p></div></div>
+<p style="color:var(--blue)">Brain v1015 🧠 Gemini</p><p>Professor • Voice • LIVE • Code</p></div></div>
 <div class="card">
 <div class="set" onclick="openSet('key')"><i>🔑</i><div><b>Brain Key</b><p id="keyState">Not set</p></div><span class="arr">›</span></div>
 <div class="set" onclick="openChat('MYKATI AI')"><i>💬</i><div><b>Message</b><p>Hold mic for voice note</p></div><span class="arr">›</span></div>
 <div class="set" onclick="chooseLiveLang()"><i>📞</i><div><b>LIVE Call</b><p>Talk with her live</p></div><span class="arr">›</span></div>
+<div class="set" onclick="installApp()"><i>📱</i><div><b>Download App</b><p>Install on home screen</p></div><span class="arr">›</span></div>
 <div class="set" onclick="openSet('language')"><i>🌍</i><div><b>Language</b><p id="langNow">Hausa</p></div><span class="arr">›</span></div>
 </div></section>
 <section id="chatPage" class="page">
 <div class="chead"><button onclick="show('chats')" style="border:0;background:none;font-size:28px;color:var(--blue)">‹</button>
-<div class="av"><img src="logo.png" onerror="this.outerHTML='M'"></div>
-<div><b id="ctitle">MYKATI AI</b><br><small id="status">online • v1014 🧠</small></div>
+<div class="av"><img src="IMG-20261228-WA0027.webp"></div>
+<div><b id="ctitle">MYKATI AI</b><br><small id="status">online • v1015 🧠</small></div>
 <select id="market" style="margin-left:auto"><option value="bitcoin">BTC</option><option value="ethereum">ETH</option><option value="sui">SUI</option><option value="solana">SOL</option><option value="ripple">XRP</option><option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option></select></div>
 <div id="msgs"></div>
 <div class="quick"><button onclick="quick('check BTC')">📊 BTC</button><button onclick="quick('write code for a calculator')">💻 Code</button><button onclick="openSet('language')">🌍 Language</button><button onclick="quick('news')">🌍 News</button><button onclick="quick('send me a picture of a cat')">🖼️ Image</button></div>
 <div class="bar"><label style="font-size:22px">📎<input id="pic" type="file" accept="image/*" hidden></label>
-<button class="iconbtn" id="micBtn">🎤</button><input id="q" type="text" placeholder="Ask me anything...">
+<button class="iconbtn" id="micBtn">🎤</button><input id="q" type="text" placeholder="Ask me...">
 <button class="livebtn" onclick="chooseLiveLang()">🔴 LIVE</button><button class="send" onclick="send()">➤</button></div></section>
 <div id="lockHint">🔒<br>⌃</div>
 <div id="recBar"><span id="recDot">🎙️</span><span id="recTime">0:00</span><span id="slideCancel">‹ Slide to cancel</span><div id="recMic">🎤</div></div>
@@ -127,11 +137,11 @@ nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{dis
 <button onclick="cancelRec()" style="border:0;background:none;color:#dc2626">Cancel</button>
 <button onclick="finishRec()" style="width:52px;height:52px;border-radius:50%;border:0;background:#25d366;color:#fff;font-size:22px">➤</button></div>
 <div id="livePage"><div class="callTop"><span class="liveTag">🔴 LIVE</span>
-<div class="liveAv" id="liveAv"><img src="logo.png" onerror="this.outerHTML='M'"></div>
-<h2 style="margin:4px">MYKATI AI 💘</h2><div id="liveStatus">...</div></div>
+<div class="liveAv" id="liveAv"><img src="IMG-20261228-WA0027.webp"></div>
+<h2 style="margin:2px">MYKATI AI 💘</h2><div id="liveStatus">...</div></div>
 <div id="liveText"></div>
 <div class="callBar"><button class="callBtn" id="liveMic" onclick="liveTapMic()">🎤</button>
-<input id="liveQ" type="text" placeholder="Type here...">
+<input id="liveQ" type="text" placeholder="Type...">
 <button class="callBtn" onclick="liveSend()">➤</button>
 <button class="callBtn endLive" onclick="endLive()">📞</button></div></div>
 <nav id="nav"><button class="on" onclick="show('chats',this)"><span>💬</span>Chats</button>
@@ -141,6 +151,12 @@ nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{dis
 <div class="modal" id="modal" onclick="if(event.target==this)closeM()"><div class="sheet" id="sheet"></div></div>
 <script>
 const $=id=>document.getElementById(id);
+const LOGO='IMG-20261228-WA0027.webp';
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+async function installApp(){
+if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;return}
+sheet('<h2>📱 Download App</h2><p>1. Ka danna <b>⋮</b> a sama a browser</p><p>2. Ka danna <b>Add to Home screen</b> ko <b>Install app</b></p><p>3. Ka danna <b>Install / Add</b></p><p>Za ta fito a home screen da logo dinta, kamar app.</p>')}
 const LANGS=[['en','🇬🇧 English'],['ha','🇳🇬 Hausa'],['ar','🇸🇦 العربية'],['fr','🇫🇷 Français'],['es','🇪🇸 Español'],['pt','🇵🇹 Português'],['de','🇩🇪 Deutsch'],['it','🇮🇹 Italiano'],['ru','🇷🇺 Русский'],['zh-CN','🇨🇳 中文'],['ja','🇯🇵 日本語'],['ko','🇰🇷 한국어'],['hi','🇮🇳 हिन्दी'],['ur','🇵🇰 اردو'],['tr','🇹🇷 Türkçe'],['sw','🇰🇪 Kiswahili'],['yo','🇳🇬 Yorùbá'],['ig','🇳🇬 Igbo']];
 let lang=localStorage.mykatiLang||'ha';
 let apiKey=(localStorage.mykatiKey||'').trim();
@@ -152,22 +168,22 @@ let me={name:'Ibrahim Dahiru Zubairu',user:'@mykati',bio:''};
 try{me=JSON.parse(localStorage.mykatiMe||JSON.stringify(me))}catch(e){}
 function saveMe(){localStorage.mykatiMe=JSON.stringify(me);applyMe()}
 function applyMe(){$('myName').textContent=me.name;$('myUser').textContent=me.user;$('myBio').textContent=me.bio;$('myAv').textContent=me.name.split(' ').map(x=>x[0]).slice(0,2).join('');$('langNow').textContent=langName(lang);$('keyState').textContent=apiKey?'✅ Set':'❌ Not set, tap here'}
-const items=[['MYKATI AI','✔','Brain v1014 🧠 Professor','now','1','#0052ff','logo'],['Saved Messages','','Saved messages','now','','#0052ff','🔖'],['Crypto Analysis','','BTC, ETH, SUI','now','2','#f7931a','₿'],['Forex Analysis','','EUR/USD, GBP/USD','now','','#22c55e','FX'],['Image AI','','Send me a picture of a cat...','now','','#a855f7','🖼️'],['World News','','Latest news','now','5','#ef4444','🌍']];
-function item(x){return '<div class="chat" onclick="openChat(\''+x[0]+'\')"><div class="av" style="background:'+x[5]+'">'+(x[6]=='logo'?'<img src="logo.png" onerror="this.outerHTML=\'M\'">':x[6])+'</div><div class="mid"><b>'+x[0]+'</b> <span class="ver">'+x[1]+'</span><p>'+x[2]+'</p></div><div class="meta">✓✓ '+x[3]+'<br>'+(x[4]?'<span class="badge">'+x[4]+'</span>':'📌')+'</div></div>'}
+const items=[['MYKATI AI','✔','Brain v1015 🧠 Professor','now','1','#000','logo'],['Saved Messages','','Saved messages','now','','#0052ff','🔖'],['Crypto Analysis','','BTC, ETH, SUI','now','2','#f7931a','₿'],['Forex Analysis','','EUR/USD, GBP/USD','now','','#22c55e','FX'],['Image AI','','Send me a picture of a cat...','now','','#a855f7','🖼️'],['World News','','Latest news','now','5','#ef4444','🌍']];
+function item(x){return '<div class="chat" onclick="openChat(\''+x[0]+'\')"><div class="av" style="background:'+x[5]+'">'+(x[6]=='logo'?'<img src="'+LOGO+'">':x[6])+'</div><div class="mid"><b>'+x[0]+'</b> <span class="ver">'+x[1]+'</span><p>'+x[2]+'</p></div><div class="meta">✓✓ '+x[3]+'<br>'+(x[4]?'<span class="badge">'+x[4]+'</span>':'📌')+'</div></div>'}
 function draw(f,id){f=f||'';id=id||'list';$(id).innerHTML=items.filter(x=>x[0].toLowerCase().includes(f.toLowerCase())).map(item).join('')||'<p style="text-align:center">Not found</p>'}
 draw();draw('','clist');
-const sets=[['key','🔑','Brain Key','Gemini API key'],['language','🌍','Language','English, Hausa, Arabic...'],['account','👤','Account / Login','Name, Username, Bio'],['install','📱','Install App','Add to home screen'],['chatset','💬','Chat Settings','Wallpaper'],['data','💾','Data and Storage','Chats and memory']];
+const sets=[['key','🔑','Brain Key','Gemini API key'],['install','📱','Download App','Install on home screen'],['language','🌍','Language','English, Hausa, Arabic...'],['account','👤','Account / Login','Name, Username, Bio'],['chatset','💬','Chat Settings','Wallpaper'],['data','💾','Data and Storage','Chats and memory']];
 $('setlist').innerHTML=sets.map(x=>'<div class="set" onclick="openSet(\''+x[0]+'\')"><i>'+x[1]+'</i><div><b>'+x[2]+'</b><p>'+x[3]+'</p></div><span class="arr">›</span></div>').join('');
 function closeM(){$('modal').classList.remove('on')}
 function sheet(h){$('sheet').innerHTML=h;$('modal').classList.add('on')}
 function openSet(k){
-if(k=='key')sheet('<h2>🔑 Brain Key</h2><p>Paste your Gemini key. It stays on your phone only.</p><input id="fKey" placeholder="AIza..." value="'+apiKey+'"><button class="btn" onclick="apiKey=fKey.value.trim();localStorage.mykatiKey=apiKey;applyMe();closeM();add(\'✅ Brain key saved. Ask me anything.\')">Save Key</button>');
+if(k=='install')return installApp();
+if(k=='key')sheet('<h2>🔑 Brain Key</h2><p>Paste your Gemini key. It stays on your phone only.</p><input id="fKey" placeholder="AIza..." value="'+apiKey+'"><button class="btn" onclick="apiKey=fKey.value.trim();localStorage.mykatiKey=apiKey;applyMe();closeM();add(\'✅ Brain key saved.\')">Save Key</button>');
 if(k=='language')sheet('<h2>🌍 Which language?</h2><div class="langs">'+LANGS.map(x=>'<button onclick="setLang(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>');
 if(k=='account')sheet('<h2>👤 Account</h2><input id="fName" value="'+me.name+'"><input id="fUser" value="'+me.user+'"><textarea id="fBio">'+me.bio+'</textarea><button class="btn" onclick="me={name:fName.value,user:fUser.value,bio:fBio.value};saveMe();closeM()">Save</button>');
-if(k=='install')sheet('<h2>📱 Install</h2><p>Browser menu ⋮, Add to Home screen, Add</p>');
 if(k=='chatset')sheet('<h2>Wallpaper</h2><div class="opt" onclick="msgs.style.background=\'#f7f9fc\'">🤍 White</div><div class="opt" onclick="msgs.style.background=\'#e8efff\'">💙 Light blue</div><div class="opt" onclick="msgs.style.background=\'#fdf6e0\'">💛 Light gold</div>');
 if(k=='data')sheet('<h2>Data</h2><div class="opt" onclick="saved=[];localStorage.removeItem(\'mykatiChats\');msgs.innerHTML=\'\';closeM()">🗑️ Clear chat</div><div class="opt" onclick="hist=[];localStorage.removeItem(\'mykatiHist2\');closeM()">🧠 Clear memory</div>');
-if(k=='about')sheet('<h2>🧠 MYKATI AI v1014</h2><p>Professor brain, voice, LIVE, code, images.</p><button class="btn" onclick="closeM();openChat(\'MYKATI AI\')">Start</button>');}
+if(k=='about')sheet('<h2>🧠 MYKATI AI v1015</h2><p>Professor brain, voice, LIVE, code, images.</p><button class="btn" onclick="closeM();openChat(\'MYKATI AI\')">Start</button>');}
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$(id).classList.add('on');$('nav').style.display=id=='chatPage'?'none':'flex';if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}}
 function openChat(t){$('ctitle').textContent=t;show('chatPage');scrollTo(0,document.body.scrollHeight);if(!apiKey)setTimeout(()=>openSet('key'),600)}
 let hist=[];try{hist=JSON.parse(localStorage.mykatiHist2||'[]')}catch(e){}
@@ -192,7 +208,7 @@ let a=new Audio(url),btn=r.querySelector('.playBtn');
 btn.onclick=()=>{if(a.paused){a.play();btn.textContent='⏸️'}else{a.pause();btn.textContent='▶️'}};
 a.onended=()=>btn.textContent='▶️';msgs.appendChild(r);scrollTo(0,document.body.scrollHeight);saveChat('🎤 Voice note','me')}
 if(saved.length)saved.forEach(m=>add(m.t,m.who,'',false));
-else add('Sannu Ibrahim 💘 Ni MYKATI AI, kwakwalwa v1014 🧠\n\nKa tambaye ni komai.');
+else add('Sannu Ibrahim 💘 Ni MYKATI AI, kwakwalwa v1015 🧠\n\nKa tambaye ni komai.');
 function femaleVoice(){let vs=speechSynthesis.getVoices();let names=['Google UK English Female','Microsoft Zira','Samantha','Microsoft Aria','Microsoft Jenny','Karen','Moira','Tessa'];
 for(let n of names){let v=vs.find(x=>x.name.includes(n));if(v)return v}
 return vs.find(v=>/female|zira|samantha|aria|jenny/i.test(v.name))||vs.find(v=>v.lang.startsWith('en'))||vs[0]}
@@ -350,7 +366,7 @@ let isCode=/code|website|html|javascript|python|calculator|game|program|script/.
 $('status').textContent='tana tunani 🧠...';
 let box=add(isCode?'💻 Ana rubuta code...':'🧠 Tana tunani...'),s=box.querySelector('span');
 let ans=await brainAnswer(t,target,isCode?'code':'chat');
-s.textContent=ans;saveChat(ans,'ai');$('status').textContent='online • v1014 🧠';
+s.textContent=ans;saveChat(ans,'ai');$('status').textContent='online • v1015 🧠';
 scrollTo(0,document.body.scrollHeight)}
 function quick(t){add(t,'me');handle(t)}
 function send(){let t=$('q').value.trim();if(!t)return;add(t,'me');$('q').value='';handle(t)}
