@@ -1,132 +1,85 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#063d24">
-<title>MYKATI AI v3000000</title><link rel="icon" href="logo.png">
+<meta name="theme-color" content="#ffffff">
+<title>MYKATI AI v1003</title><link rel="icon" href="logo.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--card:#0a3520;--card2:#0d4228;--gold:#d4af37;--gold2:#f3d27a;--blue:#229ed9;--sub:#cfe3d6}
-body{margin:0;font-family:-apple-system,Arial;color:#fff;min-height:100vh;
-background:radial-gradient(circle at 50% -10%,#0e6b3e,#04150d 60%)}
+:root{--card:#f2f5f9;--gold:#d4af37;--gold2:#b8860b;--blue:#0052ff;--sub:#6b7280}
+body{margin:0;font-family:-apple-system,Arial;color:#111;min-height:100vh;background:#fff}
 .page{display:none;padding-bottom:104px}.page.on{display:block}
-.hero{background:radial-gradient(circle at 50% 0,#0e7a45,#063d24 70%);padding:20px 18px 18px;
-border-bottom:3px solid var(--gold);border-radius:0 0 28px 28px}
+.hero{background:#fff;padding:20px 18px 18px;border-bottom:3px solid var(--gold);
+border-radius:0 0 28px 28px;box-shadow:0 4px 18px #0001}
 .top{display:flex;justify-content:space-between;align-items:center}
-.top h1{margin:0;font-size:34px}.top h1 span{color:var(--gold2)}.dots{font-size:28px;color:var(--gold2)}
+.top h1{margin:0;font-size:34px}.top h1 span{color:var(--blue)}
+.dots{font-size:28px;color:var(--gold2)}
 .stories{display:flex;gap:16px;padding:16px 2px 2px;overflow-x:auto}
 .story{text-align:center;font-size:13px;min-width:76px}
 .ring{width:74px;height:74px;border-radius:50%;padding:3px;margin:auto;
-background:linear-gradient(45deg,var(--gold),var(--blue),var(--gold2))}
+background:linear-gradient(45deg,var(--gold),var(--blue),var(--gold))}
 .ring img,.ring div{width:100%;height:100%;border-radius:50%;object-fit:cover;
-background:linear-gradient(135deg,#0a5c36,var(--blue));color:#fff;display:flex;align-items:center;
-justify-content:center;font-weight:bold;font-size:20px;border:2px solid #063d24}
+background:linear-gradient(135deg,var(--blue),#4d8dff);color:#fff;display:flex;align-items:center;
+justify-content:center;font-weight:bold;font-size:20px;border:2px solid #fff}
 .search{margin:16px;background:var(--card);border:1.5px solid var(--gold);border-radius:28px;padding:14px 16px}
-.search input{border:0;outline:0;background:none;font-size:17px;width:85%;color:#fff}
+.search input{border:0;outline:0;background:none;font-size:17px;width:85%;color:#111}
 .chat{display:flex;gap:13px;padding:12px 16px;align-items:center;cursor:pointer;
-background:linear-gradient(135deg,var(--card2),var(--card));margin:9px 12px;border-radius:20px;
-border:1.5px solid #d4af3755}
+background:#fff;margin:9px 12px;border-radius:20px;border:1.5px solid #e5e7eb;box-shadow:0 3px 12px #0001}
 .av{width:62px;height:62px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
 color:#fff;font-weight:bold;font-size:21px;overflow:hidden;border:2px solid var(--gold)}
 .av img{width:100%;height:100%;object-fit:cover}
 .mid{flex:1;min-width:0}.mid b{font-size:18px}.ver{color:var(--blue)}
 .mid p{margin:4px 0 0;color:var(--sub);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{text-align:right;color:var(--gold2);font-size:13px}
-.badge{background:linear-gradient(135deg,#0a5c36,var(--blue));border:1px solid var(--gold);
+.badge{background:var(--blue);color:#fff;border:1px solid var(--gold);
 border-radius:14px;padding:2px 8px;display:inline-block;margin-top:7px;font-weight:bold}
 .fab{position:fixed;right:18px;bottom:112px;width:60px;height:60px;border-radius:50%;border:2px solid var(--gold);
-background:linear-gradient(135deg,#0a5c36,var(--blue));color:#fff;font-size:28px;z-index:8}
-nav{position:fixed;left:14px;right:14px;bottom:14px;background:linear-gradient(135deg,#063d24,#0a4d2e);
-border:1.5px solid var(--gold);border-radius:36px;display:flex;justify-content:space-around;padding:9px 4px;z-index:9}
-nav button{border:0;background:none;font-size:13px;color:#fff;padding:4px 13px;border-radius:24px}
-nav button.on{color:var(--gold2);background:#d4af3722;font-weight:bold}nav span{display:block;font-size:25px}
+background:var(--blue);color:#fff;font-size:28px;z-index:8}
+nav{position:fixed;left:14px;right:14px;bottom:14px;background:#fff;
+border:1.5px solid var(--gold);border-radius:36px;display:flex;justify-content:space-around;padding:9px 4px;z-index:9;
+box-shadow:0 6px 20px #0002}
+nav button{border:0;background:none;font-size:13px;color:#555;padding:4px 13px;border-radius:24px}
+nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{display:block;font-size:25px}
 .center{text-align:center;padding:26px}.center .av{width:116px;height:116px;margin:auto;font-size:44px}
-.card{background:linear-gradient(135deg,var(--card2),var(--card));border-radius:22px;margin:16px;
-overflow:hidden;border:1.5px solid var(--gold)}
-.set{display:flex;gap:14px;padding:15px;align-items:center;border-bottom:1px solid #d4af3733;cursor:pointer}
-.set i{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#0a5c36,var(--blue));
+.card{background:#fff;border-radius:22px;margin:16px;overflow:hidden;border:1.5px solid #e5e7eb}
+.set{display:flex;gap:14px;padding:15px;align-items:center;border-bottom:1px solid #eef0f3;cursor:pointer}
+.set i{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#4d8dff);
 display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;border:1px solid var(--gold)}
-.set p{margin:3px 0;color:var(--sub)}.set .arr{margin-left:auto;color:var(--gold);font-size:22px}
-.chead{position:fixed;top:0;left:0;right:0;height:66px;background:linear-gradient(135deg,#063d24,#0a5c36);
+.set p{margin:3px 0;color:var(--sub)}.set .arr{margin-left:auto;color:var(--gold2);font-size:22px}
+.chead{position:fixed;top:0;left:0;right:0;height:66px;background:#fff;
 display:flex;align-items:center;gap:11px;padding:8px 13px;z-index:5;border-bottom:2px solid var(--gold)}
-.chead .av{width:46px;height:46px}.chead small{color:var(--gold2)}
-.chead select{background:var(--card);color:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:6px}
-#msgs{padding:82px 10px 140px;min-height:100vh;background:radial-gradient(circle at 50% 0,#0a452a,#04150d 70%)}
+.chead .av{width:46px;height:46px}.chead small{color:var(--blue)}
+.chead select{background:var(--card);color:#111;border:1.5px solid var(--gold);border-radius:10px;padding:6px}
+#msgs{padding:82px 10px 130px;min-height:100vh;background:#f7f9fc}
 .row{display:flex;margin:7px 0}.row.me{justify-content:flex-end}
-.msg{max-width:88%;padding:11px 14px;border-radius:16px;white-space:pre-wrap;line-height:1.6;
-background:linear-gradient(135deg,#0d4228,#0a3520);border:1px solid #d4af3755;word-break:break-word}
-.me .msg{background:linear-gradient(135deg,#0a5c36,#0b6b8f);border:1.5px solid var(--gold)}
+.msg{max-width:86%;padding:11px 14px;border-radius:16px;white-space:pre-wrap;line-height:1.6;
+background:#fff;color:#111;border:1px solid #e5e7eb;box-shadow:0 2px 8px #0001}
+.me .msg{background:var(--blue);color:#fff;border:1.5px solid var(--gold)}
 .time{display:block;text-align:right;font-size:11px;color:var(--gold2)}
-.seen{color:#53bdeb;font-weight:bold}
+.me .time{color:#ffe9a8}
 .msg img{max-width:100%;border-radius:10px;border:1.5px solid var(--gold)}
-.voiceNote{display:flex;align-items:center;gap:10px;min-width:230px}
-.playBtn{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--gold);
-background:#25d366;color:#fff;font-size:19px}
-.wave{flex:1;font-size:17px;letter-spacing:2px;color:var(--gold2);overflow:hidden;white-space:nowrap}
-.copybtn{display:inline-block;margin:9px 6px 0 0;background:#0a5c36;color:var(--gold2);
-border:1.5px solid var(--gold);border-radius:16px;padding:7px 14px;font-size:14px;cursor:pointer}
 .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.langs button{background:#0a5c36;color:#fff;border:1.5px solid var(--gold);
+.langs button{background:var(--blue);color:#fff;border:1.5px solid var(--gold);
 border-radius:20px;padding:9px 14px;font-size:15px;cursor:pointer}
 .quick{position:fixed;bottom:70px;left:0;right:0;display:flex;gap:8px;padding:8px;overflow:auto}
-.quick button{background:var(--card);color:#fff;border:1.5px solid var(--gold);border-radius:20px;padding:8px 14px;white-space:nowrap}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#063d24;display:flex;align-items:center;gap:7px;
+.quick button{background:#fff;color:#111;border:1.5px solid var(--gold);border-radius:20px;padding:8px 14px;white-space:nowrap}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;align-items:center;gap:7px;
 padding:9px;z-index:6;border-top:2px solid var(--gold)}
 .bar input[type=text]{flex:1;border:1.5px solid var(--gold);border-radius:22px;padding:11px 14px;
-outline:0;font-size:16px;background:var(--card);color:#fff;min-width:0}
-.iconbtn{width:46px;height:46px;flex:none;border-radius:50%;border:1.5px solid var(--gold);
-background:var(--card);color:#fff;font-size:19px;touch-action:none}
-.livebtn{flex:none;height:46px;padding:0 14px;border-radius:24px;border:2px solid var(--gold);
-background:linear-gradient(135deg,#dc2626,#ec4899);color:#fff;font-weight:bold;font-size:15px}
+outline:0;font-size:16px;background:var(--card);color:#111;min-width:0}
+.iconbtn{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--gold);
+background:var(--card);color:#111;font-size:19px}
+.iconbtn.on{background:var(--blue);color:#fff}
 .send{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--gold);
-background:linear-gradient(135deg,#0a5c36,var(--blue));color:#fff;font-size:20px}
-#recBar{display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:40;
-background:#fff;color:#111;border-radius:34px;padding:14px 18px;align-items:center;gap:14px;
-box-shadow:0 6px 24px #000a}
-#recBar.on{display:flex}
-#recDot{color:#dc2626;font-size:22px;animation:blink 1s infinite}
-@keyframes blink{50%{opacity:.3}}
-#recTime{font-size:19px;font-weight:bold;min-width:52px}
-#slideCancel{flex:1;text-align:center;color:#666;font-size:16px}
-#recMic{width:76px;height:76px;flex:none;border-radius:50%;background:#25d366;color:#fff;
-display:flex;align-items:center;justify-content:center;font-size:34px;margin:-34px -8px -6px 0;
-box-shadow:0 6px 20px #0007;touch-action:none}
-#lockHint{display:none;position:fixed;right:26px;bottom:120px;z-index:41;background:#fff;color:#111;
-border-radius:26px;padding:12px 10px;text-align:center;font-size:20px;box-shadow:0 6px 20px #0008}
-#lockHint.on{display:block}
-#lockBar{display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:40;
-background:#fff;color:#111;border-radius:34px;padding:12px 16px;align-items:center;gap:14px}
-#lockBar.on{display:flex}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:flex-end}
+background:var(--blue);color:#fff;font-size:20px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:flex-end}
 .modal.on{display:flex}
-.sheet{background:linear-gradient(180deg,#0d4228,#07281a);width:100%;border-radius:26px 26px 0 0;
+.sheet{background:#fff;width:100%;border-radius:26px 26px 0 0;color:#111;
 padding:22px;border-top:3px solid var(--gold);max-height:85vh;overflow:auto}
-.sheet h2{color:var(--gold2)}
+.sheet h2{color:var(--blue)}
 .sheet input,.sheet textarea{width:100%;padding:13px;margin:7px 0;border:1.5px solid var(--gold);
-border-radius:14px;font-size:16px;background:var(--card);color:#fff}
+border-radius:14px;font-size:16px;background:var(--card);color:#111}
 .btn{width:100%;padding:15px;border:1.5px solid var(--gold);border-radius:16px;
-background:linear-gradient(135deg,#0a5c36,var(--blue));color:#fff;font-size:17px;font-weight:bold;margin-top:10px}
-.opt{padding:15px;border-bottom:1px solid #d4af3744;cursor:pointer;font-size:17px}
-#livePage{display:none;position:fixed;inset:0;z-index:30;flex-direction:column;
-background:linear-gradient(180deg,#075e54,#04241f 70%)}
-#livePage.on{display:flex}
-.callTop{text-align:center;padding:26px 16px 6px}
-.liveTag{display:inline-block;background:#dc2626;padding:5px 16px;border-radius:20px;
-font-weight:bold;animation:blink 1s infinite}
-.liveAv{width:150px;height:150px;border-radius:50%;margin:18px auto 10px;overflow:hidden;
-border:4px solid var(--gold);background:#0a5c36;display:flex;align-items:center;justify-content:center;
-font-size:60px;font-weight:bold}
-.liveAv img{width:100%;height:100%;object-fit:cover}
-.liveAv.talking{animation:pulse .45s infinite alternate;box-shadow:0 0 45px #25d366}
-@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.07)}}
-#liveStatus{color:#b9f6ca;font-size:16px}
-#liveText{flex:1;overflow:auto;margin:14px;background:#0006;border:1.5px solid var(--gold);
-border-radius:20px;padding:16px;font-size:18px;line-height:1.65;white-space:pre-wrap}
-.callBar{display:flex;gap:8px;align-items:center;padding:12px;background:#04241f}
-.callBar input{flex:1;border:1.5px solid var(--gold);border-radius:24px;padding:13px 15px;
-font-size:16px;background:var(--card);color:#fff;min-width:0;outline:0}
-.callBtn{width:54px;height:54px;flex:none;border-radius:50%;border:2px solid var(--gold);
-background:#0a5c36;color:#fff;font-size:22px}
-.callBtn.rec{background:#dc2626;box-shadow:0 0 20px #dc2626}
-.endLive{background:#dc2626}
+background:var(--blue);color:#fff;font-size:17px;font-weight:bold;margin-top:10px}
+.opt{padding:15px;border-bottom:1px solid #eef0f3;cursor:pointer;font-size:17px}
 </style></head><body>
 
 <section id="chats" class="page on">
@@ -150,65 +103,43 @@ background:#0a5c36;color:#fff;font-size:22px}
 <section id="settings" class="page">
 <div class="hero"><div class="center" style="padding:8px">
 <div class="av" style="background:linear-gradient(135deg,#7c3aed,var(--blue))" id="myAv">IB</div>
-<h2 id="myName">Ibrahim Dahiru Zubairu</h2><p style="color:var(--gold2)" id="myUser">@mykati</p><p id="myBio"></p></div></div>
+<h2 id="myName">Ibrahim Dahiru Zubairu</h2><p style="color:var(--blue)" id="myUser">@mykati</p><p id="myBio"></p></div></div>
 <div class="card" id="setlist"></div></section>
 
 <section id="profile" class="page">
 <div class="hero"><div class="center" style="padding:8px">
 <div class="av"><img src="logo.png" onerror="this.outerHTML='M'"></div>
 <h2>MYKATI AI <span style="color:var(--blue)">✔</span></h2>
-<p style="color:var(--gold2)">Brain v3,000,000 🧠🌍</p>
-<p>Voice notes • Live call • Songs • Code</p></div></div>
+<p style="color:var(--blue)">Brain v1003 🤍💙</p>
+<p>Crypto • Forex • Voice • Images • Knowledge</p></div></div>
 <div class="card">
-<div class="set" onclick="openChat('MYKATI AI')"><i>💬</i><div><b>Message</b><p>Hold mic for voice note</p></div><span class="arr">›</span></div>
-<div class="set" onclick="chooseLiveLang()"><i>📞</i><div><b>LIVE Call</b><p>Talk and type</p></div><span class="arr">›</span></div>
+<div class="set" onclick="openChat('MYKATI AI')"><i>💬</i><div><b>Message</b><p>Start chatting</p></div><span class="arr">›</span></div>
 <div class="set" onclick="openSet('language')"><i>🌍</i><div><b>Language</b><p id="langNow">English</p></div><span class="arr">›</span></div>
-<div class="set" onclick="quickGo('sing me a love song')"><i>🎵</i><div><b>Love Song</b><p>She sings for you</p></div><span class="arr">›</span></div>
+<div class="set" onclick="openSet('install')"><i>📱</i><div><b>Install App</b><p>Add to home screen</p></div><span class="arr">›</span></div>
+<div class="set" onclick="quickGo('check BTC')"><i>📊</i><div><b>Analysis</b><p>Technical + Fundamental</p></div><span class="arr">›</span></div>
 </div></section>
 
 <section id="chatPage" class="page">
-<div class="chead"><button onclick="show('chats')" style="border:0;background:none;font-size:28px;color:var(--gold2)">‹</button>
+<div class="chead"><button onclick="show('chats')" style="border:0;background:none;font-size:28px;color:var(--blue)">‹</button>
 <div class="av"><img src="logo.png" onerror="this.outerHTML='M'"></div>
-<div><b id="ctitle">MYKATI AI</b><br><small id="status">online • v3,000,000 🧠</small></div>
+<div><b id="ctitle">MYKATI AI</b><br><small id="status">online • v1003 🤍💙</small></div>
 <select id="market" style="margin-left:auto">
 <option value="bitcoin">BTC</option><option value="ethereum">ETH</option><option value="sui">SUI</option>
 <option value="solana">SOL</option><option value="ripple">XRP</option>
 <option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option></select></div>
 <div id="msgs"></div>
-<div class="quick"><button onclick="quick('check BTC')">📊 BTC</button>
-<button onclick="quick('sing me a love song')">🎵 Song</button>
-<button onclick="quick('write code for a calculator')">💻 Code</button>
+<div class="quick"><button onclick="quick('check BTC')">📊 Check BTC</button>
+<button onclick="quick('check EUR USD')">💱 EUR/USD</button>
+<button onclick="openSet('language')">🌍 Language</button>
 <button onclick="quick('news')">🌍 News</button>
 <button onclick="quick('send me a picture of a cat')">🖼️ Image</button></div>
 <div class="bar">
 <label style="font-size:22px">📎<input id="pic" type="file" accept="image/*" hidden></label>
-<button class="iconbtn" id="micBtn">🎤</button>
+<button class="iconbtn" id="micBtn" onclick="listen()">🎤</button>
 <input id="q" type="text" placeholder="Ask me anything...">
-<button class="livebtn" onclick="chooseLiveLang()">🔴 LIVE</button>
+<button class="iconbtn" id="voiceBtn" onclick="toggleVoice()">🔊</button>
 <button class="send" onclick="send()">➤</button></div>
 </section>
-
-<div id="lockHint">🔒<br>⌃</div>
-<div id="recBar"><span id="recDot">🎙️</span><span id="recTime">0:00</span>
-<span id="slideCancel">‹ Slide to cancel</span><div id="recMic">🎤</div></div>
-<div id="lockBar"><span style="font-size:22px">🗑️</span>
-<span id="lockTime" style="font-weight:bold;font-size:18px">0:00</span>
-<span style="flex:1;text-align:center;color:#666">Recording...</span>
-<button onclick="cancelRec()" style="border:0;background:none;font-size:17px;color:#dc2626">Cancel</button>
-<button onclick="finishRec()" style="width:52px;height:52px;border-radius:50%;border:0;
-background:#25d366;color:#fff;font-size:22px">➤</button></div>
-
-<div id="livePage">
-<div class="callTop"><span class="liveTag">🔴 LIVE</span>
-<div class="liveAv" id="liveAv"><img src="logo.png" onerror="this.outerHTML='M'"></div>
-<h2 style="margin:4px">MYKATI AI 💘</h2><div id="liveStatus">...</div></div>
-<div id="liveText"></div>
-<div class="callBar">
-<button class="callBtn" id="liveMic" onclick="liveTapMic()">🎤</button>
-<input id="liveQ" type="text" placeholder="Type here...">
-<button class="callBtn" onclick="liveSend()">➤</button>
-<button class="callBtn endLive" onclick="endLive()">📞</button>
-</div></div>
 
 <nav id="nav">
 <button class="on" onclick="show('chats',this)"><span>💬</span>Chats</button>
@@ -221,58 +152,25 @@ background:#25d366;color:#fff;font-size:22px">➤</button></div>
 <script>
 const $=id=>document.getElementById(id);
 const LANGS=[['en','🇬🇧 English'],['ha','🇳🇬 Hausa'],['ar','🇸🇦 العربية'],['fr','🇫🇷 Français'],
-['es','🇪🇸 Español'],['hi','🇮🇳 Hindi'],['ur','🇵🇰 اردو'],['tr','🇹🇷 Türkçe'],
-['sw','🇰🇪 Kiswahili'],['yo','🇳🇬 Yorùbá'],['ig','🇳🇬 Igbo']];
+['es','🇪🇸 Español'],['pt','🇵🇹 Português'],['de','🇩🇪 Deutsch'],['it','🇮🇹 Italiano'],
+['ru','🇷🇺 Русский'],['zh-CN','🇨🇳 中文'],['ja','🇯🇵 日本語'],['ko','🇰🇷 한국어'],
+['hi','🇮🇳 हिन्दी'],['ur','🇵🇰 اردو'],['tr','🇹🇷 Türkçe'],['fa','🇮🇷 فارسی'],
+['sw','🇰🇪 Kiswahili'],['yo','🇳🇬 Yorùbá'],['ig','🇳🇬 Igbo'],['am','🇪🇹 አማርኛ']];
 let lang=localStorage.mykatiLang||'en';
-const micLang=()=>lang=='ha'?'en-NG':lang;
+let voiceOn=localStorage.mykatiVoice=='1';
 function langName(c){let f=LANGS.find(x=>x[0]==c);return f?f[1]:c}
-async function setLang(c){lang=c;localStorage.mykatiLang=c;$('langNow').textContent=langName(c);closeM();
-add(await tr('Perfect, we will speak this language now. Ask me anything.','en',c))}
-
-/* ===== HAUSA BRAIN: gane Hausa ko da an rubuta ba daidai ba ===== */
-const HA_WORDS=['ina','kana','kina','yana','tana','muna','suna','so','son','inaso','ina so',
-'yaya','yaka','lafiya','sannu','nagode','na gode','wallahi','kai','toh','to','haba',
-'me','menene','menene','nawa','yaushe','ina','daga','zuwa','akan','kuma','amma','saboda',
-'domin','idan','idan','zaka','zaki','zai','zata','zamu','za','bana','baka','baya','bata',
-'ban','bai','ba','ne','ce','din','nan','wannan','wancan','kudi','kasuwa','kasuwanci',
-'soyayya','waka','rera','turo','hoto','labari','labarai','duba','faduwa','tashi','saya',
-'sayar','karfe','kwana','gobe','yau','jiya','gida','abinci','ruwa','lafiya','ciwo',
-'magani','aiki','karatu','makaranta','turanci','hausa','koyo','koya','gyara','rubuta',
-'fassara','tambaya','amsa','ji','gani','sani','fahimta','hankali','wayo','lissafi',
-'dan','yar','mace','namiji','budurwa','saurayi','aboki','uwa','uba','yaro','yarinya',
-'babba','karama','kyau','kyakkyawa','muni','sauri','hankali','gaskiya','karya','hakika',
-'Allah','annabi','sallah','azumi','addini','musulunci','kirista','coci','masallaci'];
-const HA_FIX={
-'inaso':'ina so','inason':'ina son','yaka':'yaya kake','yakake':'yaya kake',
-'lafiyakalau':'lafiya kalau','nagode':'na gode','menene':'menene','minene':'menene',
-'wanan':'wannan','wancan':'wancan','zankira':'zan kira','zantambaya':'zan tambaya',
-'katambaya':'ka tambaya','kabani':'ka ba ni','kabamu':'ka ba mu','turo min':'turo min',
-'turomin':'turo min','turoman':'turo min','yimin':'yi min','yimun':'yi min',
-'akwai':'akwai','babu':'babu','bashida':'ba shi da','bashi':'ba shi',
-'bayada':'ba ya da','tana da':'tana da','tanada':'tana da','yana da':'yana da',
-'yanada':'yana da','kanada':'kana da','kinada':'kina da','munada':'muna da',
-'sunada':'suna da','bazai':'ba zai','bazata':'ba zata','bazaka':'ba zaka',
-'dukda':'duk da','kamar':'kamar','irin':'irin','haka':'haka','sai':'sai',
-'dama':'dama','hagu':'hagu','sama':'sama','kasa':'kasa','ciki':'ciki','waje':'waje'};
-function fixHausa(t){
-let s=' '+t.toLowerCase()+' ';
-for(let k in HA_FIX)s=s.split(' '+k+' ').join(' '+HA_FIX[k]+' ');
-return s.trim()}
-function looksHausa(t){
-let words=fixHausa(t).replace(/[^a-z ]/g,'').split(/\s+/).filter(Boolean);
-if(!words.length)return false;
-let hits=words.filter(w=>HA_WORDS.includes(w)).length;
-return hits>=2||(hits>=1&&words.length<=4)}
+function setLang(c){lang=c;localStorage.mykatiLang=c;$('langNow').textContent=langName(c);closeM();
+tr('Perfect. From now on we will speak this language. Ask me anything.','en',c).then(t=>add(t))}
 
 let me=JSON.parse(localStorage.mykatiMe||'{"name":"Ibrahim Dahiru Zubairu","user":"@mykati","bio":""}');
 function saveMe(){localStorage.mykatiMe=JSON.stringify(me);applyMe()}
 function applyMe(){$('myName').textContent=me.name;$('myUser').textContent=me.user;$('myBio').textContent=me.bio;
 $('myAv').textContent=me.name.split(' ').map(x=>x[0]).slice(0,2).join('');
-$('langNow').textContent=langName(lang)}
+$('langNow').textContent=langName(lang);$('voiceBtn').classList.toggle('on',voiceOn)}
 
 const items=[
-['MYKATI AI','✔','Brain v3,000,000 🌍 All languages','now','1','#229ed9','logo'],
-['Saved Messages','','Saved messages','now','','#229ed9','🔖'],
+['MYKATI AI','✔','Brain v1003 🤍💙 Deep thinking','now','1','#0052ff','logo'],
+['Saved Messages','','Saved messages','now','','#0052ff','🔖'],
 ['Crypto Analysis','','BTC, ETH, SUI','now','2','#f7931a','₿'],
 ['Forex Analysis','','EUR/USD, GBP/USD','now','','#22c55e','FX'],
 ['Image AI','','Send me a picture of a cat...','now','','#a855f7','🖼️'],
@@ -285,10 +183,11 @@ function draw(f='',id='list'){$(id).innerHTML=items.filter(x=>x[0].toLowerCase()
 draw();draw('','clist');
 
 const sets=[['language','🌍','Language','English, Hausa, Arabic...'],
-['account','👤','Account','Name, Username, Bio'],
+['account','👤','Account / Login','Name, Username, Bio'],
 ['install','📱','Install App','Add to home screen'],
 ['chatset','💬','Chat Settings','Wallpaper'],
-['data','💾','Data','Clear chat or memory'],
+['privacy','🔑','Privacy & Security','Last Seen'],['notif','🔔','Notifications','Sounds'],
+['data','💾','Data and Storage','Chats and memory'],['folders','📁','Chat Folders','Sort chats'],
 ['devices','💻','Devices','Connected']];
 $('setlist').innerHTML=sets.map(x=>`<div class="set" onclick="openSet('${x[0]}')">
 <i>${x[1]}</i><div><b>${x[2]}</b><p>${x[3]}</p></div><span class="arr">›</span></div>`).join('');
@@ -296,206 +195,107 @@ $('setlist').innerHTML=sets.map(x=>`<div class="set" onclick="openSet('${x[0]}')
 function closeM(){$('modal').classList.remove('on')}
 function sheet(h){$('sheet').innerHTML=h;$('modal').classList.add('on')}
 function openSet(k){
-if(k=='language')sheet(`<h2>🌍 Choose language</h2>
+if(k=='language')sheet(`<h2>🌍 Which language do you want us to speak?</h2>
 <div class="langs">${LANGS.map(x=>`<button onclick="setLang('${x[0]}')">${x[1]}</button>`).join('')}</div>`);
-if(k=='account')sheet(`<h2>👤 Account</h2>
+if(k=='account')sheet(`<h2>👤 Account / Login</h2>
 <input id="fName" value="${me.name}"><input id="fUser" value="${me.user}">
 <textarea id="fBio">${me.bio}</textarea>
-<button class="btn" onclick="me={name:fName.value,user:fUser.value,bio:fBio.value};saveMe();closeM()">Save</button>`);
-if(k=='install')sheet(`<h2>📱 Install</h2><p>Browser menu ⋮ > Add to Home screen > Add</p>`);
+<button class="btn" onclick="me={name:fName.value,user:fUser.value,bio:fBio.value};saveMe();closeM();add('Welcome '+me.name+' ✅')">Save / Login</button>`);
+if(k=='install')sheet(`<h2>📱 Install MYKATI AI</h2>
+<p>1. Tap browser menu <b>⋮</b><br><br>2. Tap <b>Add to Home screen</b><br><br>3. Tap <b>Add</b></p>`);
 if(k=='chatset')sheet(`<h2>Wallpaper</h2>
-<div class="opt" onclick="msgs.style.background='radial-gradient(circle at 50% 0,#0a452a,#04150d 70%)'">🟢 Green</div>
-<div class="opt" onclick="msgs.style.background='radial-gradient(circle at 50% 0,#5c0b2e,#170410 70%)'">💗 Pink</div>
-<div class="opt" onclick="msgs.style.background='radial-gradient(circle at 50% 0,#0b3a5c,#04101d 70%)'">🔵 Blue</div>`);
+<div class="opt" onclick="msgs.style.background='#f7f9fc'">🤍 White</div>
+<div class="opt" onclick="msgs.style.background='#e8efff'">💙 Light blue</div>
+<div class="opt" onclick="msgs.style.background='#fdf6e0'">💛 Light gold</div>`);
+if(k=='privacy')sheet(`<h2>Privacy</h2><div class="opt">👁️ Last Seen: online</div>
+<div class="opt" onclick="if(confirm('Are you sure?'))localStorage.clear()">🗑️ Delete all</div>`);
+if(k=='notif')sheet(`<h2>Notifications</h2>
+<div class="opt" onclick="Notification.requestPermission().then(p=>alert(p))">🔔 Enable</div>`);
 if(k=='data')sheet(`<h2>Data</h2>
-<div class="opt" onclick="if(confirm('Delete chats?')){saved=[];localStorage.removeItem('mykatiChats');msgs.innerHTML='';closeM()}">🗑️ Clear chat</div>
+<div class="opt" onclick="msgs.innerHTML='';closeM()">🗑️ Clear chat</div>
 <div class="opt" onclick="hist=[];localStorage.removeItem('mykatiHist');closeM()">🧠 Clear memory</div>`);
+if(k=='folders')sheet(`<h2>Folders</h2>
+<div class="opt" onclick="closeM();show('chats');draw('')">💬 All</div>
+<div class="opt" onclick="closeM();show('chats');draw('Analysis')">📊 Trading</div>
+<div class="opt" onclick="closeM();show('chats');draw('AI')">🤖 AI</div>`);
 if(k=='devices')sheet(`<h2>Devices</h2><div class="opt">📱 This phone ✅</div>`);
-if(k=='about')sheet(`<h2>🧠 MYKATI AI v3,000,000</h2>
-<p>English app. Speak any language, she replies in it.
-Voice notes, live call, songs, code, analysis, news, images.</p>
-<button class="btn" onclick="closeM();openChat('MYKATI AI')">Start</button>`);
+if(k=='about')sheet(`<h2>🧠 MYKATI AI v1003</h2>
+<p>White, blue and gold. Clear female voice, deep thinking, chart photos, all languages.</p>
+<button class="btn" onclick="closeM();openChat('MYKATI AI')">Start chatting</button>`);
 }
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
 $(id).classList.add('on');$('nav').style.display=id=='chatPage'?'none':'flex';
 if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}}
-function openChat(t){$('ctitle').textContent=t;show('chatPage');scrollTo(0,document.body.scrollHeight)}
+function openChat(t){$('ctitle').textContent=t;show('chatPage')}
 function quickGo(t){openChat('MYKATI AI');quick(t)}
 
 let hist=JSON.parse(localStorage.mykatiHist||'[]');
 function remember(role,content){hist.push({role,content});
 hist=hist.slice(-20);localStorage.mykatiHist=JSON.stringify(hist)}
-let saved=JSON.parse(localStorage.mykatiChats||'[]');
-function saveChat(t,who){saved.push({t,who});saved=saved.slice(-300);
-localStorage.mykatiChats=JSON.stringify(saved)}
 
 const msgs=$('msgs');
 const now=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-function add(t,who='ai',img='',buttons='',save=true){
-let r=document.createElement('div');r.className='row '+who;
-r.innerHTML=`<div class="msg">${img?`<img src="${img}"><br>`:''}<span></span>${buttons}
-${who=='ai'?'<button class="copybtn">📋 Copy</button><button class="copybtn">🔊 Listen</button>':''}
-<span class="time">${now()} ${who=='me'?'<span class="seen">✓✓</span>':''}</span></div>`;
-r.querySelector('span').textContent=t;
-let b=r.querySelectorAll('.copybtn');
-if(b[0])b[0].onclick=()=>{navigator.clipboard.writeText(r.querySelector('span').textContent);b[0].textContent='✅ Copied'};
-if(b[1])b[1].onclick=()=>speak(r.querySelector('span').textContent,lang);
-msgs.appendChild(r);scrollTo(0,document.body.scrollHeight);
-if(save&&!img)saveChat(t,who);
-return r}
-function addVoiceNote(url,secs,transcript){
-let r=document.createElement('div');r.className='row me';
-let bars='';for(let i=0;i<22;i++)bars+='▂▅▃▇▅▂▆'[i%7];
-r.innerHTML=`<div class="msg"><div class="voiceNote">
-<button class="playBtn">▶️</button>
-<div><div class="wave">${bars}</div>
-<small>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</small></div>
-</div>${transcript?`<div style="margin-top:6px;color:#d9fdd3">🎤 ${transcript}</div>`:''}
-<span class="time">${now()} <span class="seen">✓✓</span></span></div>`;
-let audio=new Audio(url),btn=r.querySelector('.playBtn');
-btn.onclick=()=>{if(audio.paused){audio.play();btn.textContent='⏸️'}
-else{audio.pause();btn.textContent='▶️'}};
-audio.onended=()=>btn.textContent='▶️';
-msgs.appendChild(r);scrollTo(0,document.body.scrollHeight);
-saveChat('🎤 Voice note '+(transcript||''),'me');
-return r}
-if(saved.length)saved.forEach(m=>add(m.t,m.who,'','',false));
-else add('Hello Ibrahim 💘 I am MYKATI AI v3,000,000.\n\n🎤 Hold the mic for a voice note\n📞 Tap LIVE to call me\n🌍 Speak any language, I will reply in it\n\nWhich language shall we speak?',
-'ai','',`<div class="langs">${LANGS.slice(0,8).map(x=>
-`<button onclick="setLang('${x[0]}')">${x[1]}</button>`).join('')}</div>`);
+function add(t,who='ai',img='',buttons=''){let r=document.createElement('div');r.className='row '+who;
+r.innerHTML=`<div class="msg">${img?`<img src="${img}"><br>`:''}<span></span>${buttons}<span class="time">${now()} ${who=='me'?'✓✓':''}</span></div>`;
+r.querySelector('span').textContent=t;msgs.appendChild(r);scrollTo(0,document.body.scrollHeight);
+if(who=='ai'&&voiceOn)speak(t);return r}
 
-function femaleVoice(l){let vs=speechSynthesis.getVoices();
-let p=vs.filter(v=>v.lang.startsWith(l));
-return p.find(v=>/female|zira|samantha|heera/i.test(v.name))||p[0]
-||vs.find(v=>/female|zira|samantha/i.test(v.name))||vs[0]}
-function speak(text,l=lang,done){
-let finished=false;let finish=()=>{if(!finished){finished=true;done&&done()}};
-setTimeout(finish,Math.min(12000,2500+text.length*45));
-try{speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(text.replace(/[📊💰📈📉⚠️🌍🧠🎨📌🧮💻💘🔴🎵🎤📞]/g,'').slice(0,600));
-u.lang=l=='ha'?'en-NG':l;u.pitch=1.25;u.rate=0.95;
-let v=femaleVoice(u.lang.slice(0,2));if(v)u.voice=v;
-u.onend=finish;u.onerror=finish;speechSynthesis.speak(u)}catch(e){finish()}}
+add('Hello Ibrahim 👋 Brain v1003 🤍💙\nI think deeper now and I remember our conversation.\n\n🌍 Which language do you want us to speak?',
+'ai','',`<div class="langs">${LANGS.slice(0,10).map(x=>
+`<button onclick="setLang('${x[0]}')">${x[1]}</button>`).join('')}
+<button onclick="openSet('language')">🌍 More...</button></div>`);
+
+/* CLEAR FEMALE VOICE */
+function femaleVoice(){
+let vs=speechSynthesis.getVoices();
+let names=['Google UK English Female','Microsoft Zira','Samantha','Google US English',
+'Microsoft Aria','Microsoft Jenny','Heera','Karen','Moira','Tessa'];
+for(let n of names){let v=vs.find(x=>x.name.includes(n));if(v)return v}
+return vs.find(v=>/female|zira|samantha|aria|jenny/i.test(v.name))
+||vs.find(v=>v.lang.startsWith('en'))||vs[0]}
+function speak(text){
+let clean=text.replace(/[📊💰📈📉🔧🏦⚠️🌍🧠🚀🎨📌🕐🧮🤍💙]/g,'')
+.replace(/\s+/g,' ').trim().slice(0,700);
+let parts=clean.match(/[^.!?]+[.!?]?/g)||[clean];let i=0;
+speechSynthesis.cancel();
+(function next(){
+if(i>=parts.length)return;
+let u=new SpeechSynthesisUtterance(parts[i].trim());
+u.lang=lang=='ha'?'en-GB':lang;
+u.pitch=1.1;u.rate=0.88;u.volume=1;
+let v=femaleVoice();if(v)u.voice=v;
+let gone=false;let go=()=>{if(!gone){gone=true;i++;setTimeout(next,180)}};
+setTimeout(go,7000);u.onend=go;u.onerror=go;
+speechSynthesis.speak(u)})()}
 speechSynthesis.getVoices();
-function sing(text,l=lang){
-let lines=text.split('\n').filter(x=>x.trim()).slice(0,14);
-let notes=[1.1,1.3,1.5,1.3,1.2,1.4,1.6,1.4],i=0;
-speechSynthesis.cancel();
-(function next(){if(i>=lines.length)return;
-let u=new SpeechSynthesisUtterance(lines[i]);
-u.lang=l=='ha'?'en-NG':l;u.pitch=notes[i%notes.length];u.rate=0.82;
-let v=femaleVoice(u.lang.slice(0,2));if(v)u.voice=v;
-let done=false;let go=()=>{if(!done){done=true;i++;next()}};
-setTimeout(go,5000);u.onend=go;u.onerror=go;speechSynthesis.speak(u)})()}
+speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+function toggleVoice(){voiceOn=!voiceOn;localStorage.mykatiVoice=voiceOn?'1':'0';
+$('voiceBtn').classList.toggle('on',voiceOn);
+if(voiceOn)speak('Voice on. I will speak for you now.');else speechSynthesis.cancel()}
+function listen(){
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)return add('🎤 Voice typing is not supported here. Try Chrome.');
+let r=new SR();r.lang=lang=='ha'?'en-NG':lang;
+$('micBtn').classList.add('on');$('status').textContent='listening 🎤...';
+r.onresult=e=>{let t=e.results[0][0].transcript;add(t,'me');handle(t)};
+r.onend=()=>{$('micBtn').classList.remove('on');$('status').textContent='online • v1003 🤍💙'};
+r.onerror=()=>{$('micBtn').classList.remove('on');add('🎤 I did not hear you, speak slowly and try again.')};
+r.start()}
 
-/* VOICE NOTE */
-let mediaRec=null,chunks=[],recSec=0,recTimer=null,recStartX=0,recStartY=0,
-locked=false,recognition=null,transcript='',recording=false;
-async function startVoiceNote(x,y){
-if(recording)return;
+$('pic').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();
+r.onload=async()=>{add('I sent a picture','me',r.result);
+let box=add('📈 Reading your picture...'),s=box.querySelector('span');
 try{
-let stream=await navigator.mediaDevices.getUserMedia({audio:true});
-chunks=[];transcript='';locked=false;recording=true;
-recStartX=x;recStartY=y;recSec=0;
-mediaRec=new MediaRecorder(stream);
-mediaRec.ondataavailable=e=>chunks.push(e.data);
-mediaRec.start();
-$('recBar').classList.add('on');$('lockHint').classList.add('on');
-$('recTime').textContent='0:00';$('slideCancel').textContent='‹ Slide to cancel';
-recTimer=setInterval(()=>{recSec++;
-let t=Math.floor(recSec/60)+':'+String(recSec%60).padStart(2,'0');
-$('recTime').textContent=t;$('lockTime').textContent=t},1000);
-let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){recognition=new SR();recognition.lang=micLang();
-recognition.continuous=true;recognition.interimResults=true;
-recognition.onresult=e=>{transcript='';
-for(let r of e.results)transcript+=r[0].transcript};
-try{recognition.start()}catch(e){}}
-}catch(e){add('🎤 Microphone permission denied. Allow microphone in browser settings.')}
-}
-function moveVoiceNote(x,y){
-if(!recording||locked)return;
-if(recStartY-y>80){locked=true;
-$('recBar').classList.remove('on');$('lockHint').classList.remove('on');
-$('lockBar').classList.add('on');return}
-$('slideCancel').textContent=recStartX-x>90?'🗑️ Release to cancel':'‹ Slide to cancel';
-$('recMic').style.transform=`translate(${Math.min(0,x-recStartX)}px,${Math.min(0,y-recStartY)}px)`}
-function endVoiceNote(x){
-if(!recording||locked)return;
-if(recStartX-x>90)return cancelRec();
-finishRec()}
-function stopAll(){
-clearInterval(recTimer);recording=false;locked=false;
-$('recBar').classList.remove('on');$('lockHint').classList.remove('on');
-$('lockBar').classList.remove('on');$('recMic').style.transform='';
-try{recognition&&recognition.stop()}catch(e){}}
-function cancelRec(){stopAll();
-if(mediaRec&&mediaRec.state!='inactive'){mediaRec.onstop=null;mediaRec.stop();
-mediaRec.stream.getTracks().forEach(t=>t.stop())}}
-function finishRec(){
-let secs=recSec,txt=transcript;stopAll();
-if(!mediaRec)return;
-mediaRec.onstop=()=>{
-mediaRec.stream.getTracks().forEach(t=>t.stop());
-let url=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}));
-addVoiceNote(url,secs,txt);
-setTimeout(()=>{
-if(txt.trim())handle(txt);
-else add('🎤 I heard your voice but could not understand the words. Speak slowly near the mic, or type it.')
-},700)};
-try{mediaRec.stop()}catch(e){}}
-$('micBtn').addEventListener('pointerdown',e=>{e.preventDefault();startVoiceNote(e.clientX,e.clientY)});
-window.addEventListener('pointermove',e=>moveVoiceNote(e.clientX,e.clientY));
-window.addEventListener('pointerup',e=>endVoiceNote(e.clientX));
+let res=await fetch('https://text.pollinations.ai/openai',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({model:'openai',messages:[{role:'user',content:[
+{type:'text',text:'Analyse this image carefully in simple English. If it is a trading chart: pair, price, trend, support, resistance, and what to watch. If not a chart, describe it and explain.'},
+{type:'image_url',image_url:{url:r.result}}]}]})});
+let j=await res.json();let ans=j.choices[0].message.content;
+s.textContent=await tr(ans,'en',lang);remember('assistant',ans);
+}catch(err){s.textContent=await tr('I received it but could not read it now. Tell me the coin: check BTC','en',lang)}};
+r.readAsDataURL(f)};
 
-/* LIVE */
-let liveOn=false,liveLang='en',liveRec=null,liveBusy=false;
-function chooseLiveLang(){
-sheet(`<h2>📞 LIVE Call</h2><p>Which language?</p>
-<div class="langs">${LANGS.map(x=>
-`<button onclick="startLive('${x[0]}')">${x[1]}</button>`).join('')}</div>`)}
-async function startLive(l){
-liveLang=l;lang=l;localStorage.mykatiLang=l;closeM();
-liveOn=true;$('livePage').classList.add('on');$('liveText').textContent='';
-liveSay(await tr('Hello Ibrahim, I am live. Talk to me or type below. How are you today?','en',l))}
-function liveShow(who,text){
-$('liveText').textContent+=($('liveText').textContent?'\n\n':'')+who+': '+text;
-$('liveText').scrollTop=99999}
-function liveSay(text){
-liveShow('💘 MYKATI',text);add(text,'ai');
-$('liveStatus').textContent='💘 Speaking...';
-$('liveAv').classList.add('talking');
-speak(text,liveLang,()=>{$('liveAv').classList.remove('talking');
-if(liveOn)$('liveStatus').textContent='🎤 Tap mic and talk, or type'})}
-async function liveAnswer(t){
-if(liveBusy)return;liveBusy=true;
-liveShow('You',t);add(t,'me');
-$('liveStatus').textContent='🧠 Thinking...';
-let target=looksHausa(t)?'ha':liveLang;
-let ans=await brainAnswer(t,target,'live');
-liveBusy=false;liveSay(ans)}
-function liveSend(){let t=$('liveQ').value.trim();if(!t)return;$('liveQ').value='';liveAnswer(t)}
-$('liveQ').addEventListener('keydown',e=>{if(e.key=='Enter')liveSend()});
-function liveTapMic(){
-let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){$('liveStatus').textContent='🎤 Type instead';return}
-speechSynthesis.cancel();
-$('liveMic').classList.add('rec');
-$('liveStatus').textContent='🎤 Listening...';
-liveRec=new SR();liveRec.lang=liveLang=='ha'?'en-NG':liveLang;
-liveRec.onresult=e=>{$('liveMic').classList.remove('rec');
-liveAnswer(e.results[0][0].transcript)};
-liveRec.onerror=()=>{$('liveMic').classList.remove('rec');
-$('liveStatus').textContent='🎤 I did not hear, tap mic and speak slowly'};
-liveRec.onend=()=>$('liveMic').classList.remove('rec');
-try{liveRec.start()}catch(e){}}
-function endLive(){
-liveOn=false;$('livePage').classList.remove('on');
-try{liveRec&&liveRec.stop()}catch(e){}
-speechSynthesis.cancel();
-add('📞 Call ended. I enjoyed talking with you 💘')}
-
-/* BRAIN + GOOGLE */
 async function tr(text,from,to){
 if(from==to)return text;
 let chunks=text.match(/[\s\S]{1,1200}/g)||[text],out=[];
@@ -505,61 +305,18 @@ try{let j=await(await fetch('https://translate.googleapis.com/translate_a/single
 catch(e){out.push(c)}}
 return out.join('')}
 async function detectLang(text){
-/* Hausa da aka rubuta ba daidai ba, gyara tukuna */
-if(looksHausa(text)){
-let fixed=fixHausa(text);
-let en=await tr(fixed,'ha','en');
-return{lang:'ha',en}}
 try{let j=await(await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q='
 +encodeURIComponent(text.slice(0,500)))).json();
 return{lang:j[2]||'en',en:j[0].map(x=>x[0]).join('')}}catch(e){return{lang:'en',en:text}}}
-async function aiRaw(system,user){
-let messages=[{role:'system',content:system},
-...hist.slice(-14).map(h=>({role:h.role,content:h.content.slice(0,1000)})),
-{role:'user',content:user}];
-for(let model of ['openai','openai-large','mistral']){
-try{
-let r=await fetch('https://text.pollinations.ai/openai',{method:'POST',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({model,messages})});
-let j=await r.json();let t=j.choices?.[0]?.message?.content;
-if(t&&t.length>20&&!/error|rate limit/i.test(t))return t;
-}catch(e){}}
-return null}
-async function wiki(topic){
-let w=await(await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=1&srsearch='
-+encodeURIComponent(topic))).json();
-let title=w.query.search[0]?.title;if(!title)return null;
-let sum=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title))).json();
-return sum.extract?{title,text:sum.extract}:null}
-async function brainAnswer(userText,target,mode='chat'){
-let det=await detectLang(userText);
-let en=det.en;remember('user',en);
-let system=`You are MYKATI AI, warm intelligent young woman, assistant of ${me.name} from Nigeria.
-Today ${new Date().toDateString()}. Think deeply like a human.
-Know business, health, love, trading, maths, code, life. Accurate, admit if unsure.
-Never promise trading profit. Health: general advice, see doctor if serious.
-Answer ONLY simple clear English, it will be translated into his language.
-${mode=='live'?'LIVE voice call: 40-80 words, spoken style, ALWAYS end asking him a question.':''}
-${mode=='song'?'Write a love song in style he asked. Title, verses, chorus, rhyming, name Ibrahim, short lines.':''}
-${mode=='code'?'Complete working code ONE block, single HTML if website. One line before, 3 steps after.':''}
-${mode=='chat'?'Direct answer first, explanation with examples, next step. 150-280 words.':''}`;
-let extra='';
-if(mode=='chat'&&/what is|who is|explain|history/i.test(en)){
-let w=await wiki(en.replace(/what is|who is|explain|history of/gi,'').trim()).catch(()=>null);
-if(w)extra='\nWikipedia facts: '+w.title+': '+w.text}
-let ans=await aiRaw(system+extra,en);
-if(!ans)return await tr('Sorry Ibrahim, my network failed. Ask me again.','en',target);
-ans=ans.replace(/\*\*/g,'');
-remember('assistant',ans.slice(0,1200));
-if(mode=='code')return ans;
-return target=='en'?ans:await tr(ans,'en',target)}
+async function reply(en,target){add(target=='en'?en:await tr(en,'en',target))}
 
 const coins={btc:'bitcoin',bitcoin:'bitcoin',eth:'ethereum',ethereum:'ethereum',sui:'sui',
-sol:'solana',solana:'solana',xrp:'ripple',doge:'dogecoin',bnb:'binancecoin',ada:'cardano',pepe:'pepe'};
+sol:'solana',solana:'solana',xrp:'ripple',ripple:'ripple',doge:'dogecoin',bnb:'binancecoin',
+ada:'cardano',ton:'the-open-network',pepe:'pepe',link:'chainlink',avax:'avalanche-2'};
 function detectCoin(t){t=t.toLowerCase();
 if(/eur.*usd|eurusd/.test(t))return'EURUSD';
 if(/gbp.*usd|gbpusd/.test(t))return'GBPUSD';
+if(/usd.*jpy|usdjpy/.test(t))return'USDJPY';
 for(let k in coins)if(new RegExp('\\b'+k+'\\b').test(t))return coins[k];
 return null}
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
@@ -567,50 +324,90 @@ function rsiCalc(p){let g=0,l=0;for(let i=p.length-14;i<p.length;i++){let d=p[i]
 return l==0?100:100-(100/(1+g/l))}
 function verdict(price,ma7,ma25,r){
 let s=(price>ma7?1:-1)+(ma7>ma25?1:-1)+(r>55?1:r<45?-1:0);
-return s>=2?'📈 Going UP (BULLISH)':s<=-2?'📉 Going DOWN (BEARISH)':'➡️ No clear direction, wait'}
+return s>=2?'📈 It is going UP (BULLISH)':s<=-2?'📉 It is going DOWN (BEARISH)'
+:'➡️ No clear direction (NEUTRAL), waiting is better'}
+
 async function analysis(m,target){
 m=m||$('market').value;
-let box=add('📊 Checking the market...'),s=box.querySelector('span');
-try{
+if([...$('market').options].some(o=>o.value==m))$('market').value=m;
+let box=add(await tr('Checking the market now...','en',target)),s=box.querySelector('span');
 let out='';
+try{
 if(m.length==6&&m==m.toUpperCase()){
 let f=d=>d.toISOString().slice(0,10);
 let j=await(await fetch(`https://api.frankfurter.app/${f(new Date(Date.now()-45*864e5))}..${f(new Date())}?from=${m.slice(0,3)}&to=${m.slice(3)}`)).json();
 let p=Object.values(j.rates).map(x=>x[m.slice(3)]);
 let price=p.at(-1),ma7=avg(p.slice(-7)),ma25=avg(p.slice(-25)),r=rsiCalc(p);
-out=`📊 ${m.slice(0,3)}/${m.slice(3)}\n💰 ${price}\n\n${verdict(price,ma7,ma25,r)}\nRSI ${r.toFixed(1)}\nSupport ${Math.min(...p.slice(-14)).toFixed(4)}\nResistance ${Math.max(...p.slice(-14)).toFixed(4)}\n⚠️ Use stop loss.`;
+out=`📊 ${m.slice(0,3)}/${m.slice(3)} ANALYSIS\n\n💰 Price: ${price} (${((price-p.at(-2))/p.at(-2)*100).toFixed(2)}%)\n\n${verdict(price,ma7,ma25,r)}\n\n🔧 TECHNICAL\nMA7: ${ma7.toFixed(4)}\nMA25: ${ma25.toFixed(4)}\nRSI: ${r.toFixed(1)}\nSupport: ${Math.min(...p.slice(-14)).toFixed(4)}\nResistance: ${Math.max(...p.slice(-14)).toFixed(4)}\n\n🏦 FUNDAMENTAL\nWatch USD news: CPI, interest rate, NFP.\n⚠️ Not a guarantee. Use stop loss.`;
 }else{
 let c=await(await fetch(`https://api.coingecko.com/api/v3/coins/${m}?localization=false&tickers=false&community_data=false&developer_data=false`)).json();
 let ch=await(await fetch(`https://api.coingecko.com/api/v3/coins/${m}/market_chart?vs_currency=usd&days=30`)).json();
 let p=ch.prices.map(x=>x[1]),price=p.at(-1),ma7=avg(p.slice(-7)),ma25=avg(p.slice(-25)),r=rsiCalc(p);
-out=`📊 ${c.symbol.toUpperCase()}/USDT\n💰 $${price.toLocaleString()} (${c.market_data.price_change_percentage_24h.toFixed(2)}%)\n\n${verdict(price,ma7,ma25,r)}\nRSI ${r.toFixed(1)} | MA7 $${ma7.toFixed(4)} | MA25 $${ma25.toFixed(4)}\nSupport $${Math.min(...p.slice(-14)).toFixed(4)}\nResistance $${Math.max(...p.slice(-14)).toFixed(4)}\nRank #${c.market_cap_rank}\n⚠️ Use stop loss.`}
-s.textContent=target=='en'?out:await tr(out,'en',target);
-saveChat(s.textContent,'ai');remember('assistant',out);
-}catch(e){s.textContent='Network failed, try again.'}
+out=`📊 ${c.symbol.toUpperCase()}/USDT ANALYSIS\n\n💰 $${price.toLocaleString()} (${c.market_data.price_change_percentage_24h.toFixed(2)}% in 24h)\n\n${verdict(price,ma7,ma25,r)}\n\n🔧 TECHNICAL\nMA7: $${ma7.toFixed(4)}\nMA25: $${ma25.toFixed(4)}\nRSI: ${r.toFixed(1)}\nSupport: $${Math.min(...p.slice(-14)).toFixed(4)}\nResistance: $${Math.max(...p.slice(-14)).toFixed(4)}\n\n🏦 FUNDAMENTAL\nMarket Cap: $${c.market_data.market_cap.usd.toLocaleString()}\nVolume: $${c.market_data.total_volume.usd.toLocaleString()}\nRank: #${c.market_cap_rank}\n⚠️ Not a guarantee. Use stop loss.`}
+s.textContent=await tr(out,'en',target);remember('assistant',out);
+if(voiceOn)speak(s.textContent);
+}catch(e){s.textContent=await tr('Network/API failed, try again.','en',target)}
 scrollTo(0,document.body.scrollHeight)}
+
 async function news(target){
-let box=add('🌍 Fetching news...'),s=box.querySelector('span');
+let box=add(await tr('Fetching news...','en',target)),s=box.querySelector('span');
 try{
 let feed=target=='ha'?'https://feeds.bbci.co.uk/hausa/rss.xml':'https://feeds.bbci.co.uk/news/rss.xml';
 let j=await(await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed))).json();
 let txt='🌍 NEWS\n\n'+j.items.slice(0,5).map((x,i)=>(i+1)+'. '+x.title).join('\n\n');
 s.textContent=(target=='ha'||target=='en')?txt:await tr(txt,'en',target);
-saveChat(s.textContent,'ai');
-}catch(e){s.textContent='News failed to load.'}}
-$('pic').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();
-r.onload=async()=>{add('I sent a picture','me',r.result);
-let box=add('📈 Reading your picture...'),s=box.querySelector('span');
+remember('assistant',txt);
+}catch(e){s.textContent=await tr('News failed, try again.','en',target)}}
+
+async function wiki(topic){
+let w=await(await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=1&srsearch='
++encodeURIComponent(topic))).json();
+let title=w.query.search[0]?.title;if(!title)return null;
+let sum=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title))).json();
+return sum.extract?{title,text:sum.extract}:null}
+
+async function aiThink(questionEn,extra=''){
+let system=`You are MYKATI AI, the personal assistant of ${me.name} from Nigeria.
+Today is ${new Date().toDateString()}.
+Think carefully before answering. Understand what the user really wants, even if the question is short or misspelled.
+Answer ONLY in simple clear English (it will be translated for the user).
+Structure: direct answer first, then explanation with examples, then a helpful next step or question.
+Be accurate. If you are not sure, say so honestly instead of inventing.
+For trading, give analysis and risk warning, never promise profit.
+Length: 120 to 250 words unless the user asks for short.
+${extra}`;
+let messages=[{role:'system',content:system},
+...hist.slice(-14).map(h=>({role:h.role,content:h.content.slice(0,800)})),
+{role:'user',content:questionEn}];
+for(let model of ['openai','openai-large','mistral']){
 try{
-let res=await fetch('https://text.pollinations.ai/openai',{method:'POST',
+let r=await fetch('https://text.pollinations.ai/openai',{method:'POST',
 headers:{'Content-Type':'application/json'},
-body:JSON.stringify({model:'openai',messages:[{role:'user',content:[
-{type:'text',text:'Analyse carefully. If trading chart: pair, price, trend, support, resistance. Otherwise describe. Simple English.'},
-{type:'image_url',image_url:{url:r.result}}]}]})});
-let j=await res.json();let ans=j.choices[0].message.content;
-s.textContent=lang=='en'?ans:await tr(ans,'en',lang);
-saveChat(s.textContent,'ai');
-}catch(err){s.textContent='I received it but could not read it now.'}};
-r.readAsDataURL(f)};
+body:JSON.stringify({model,messages})});
+let j=await r.json();
+let t=j.choices?.[0]?.message?.content;
+if(t&&t.length>30&&!/error|rate limit/i.test(t))return t.replace(/\*\*/g,'');
+}catch(e){}}
+return null}
+
+async function askAI(enQ,target){
+$('status').textContent='thinking deeply 🧠...';
+let box=add(await tr('Thinking deeply...','en',target)),s=box.querySelector('span');
+try{
+let extra='';
+if(/what is|who is|tell me about|explain|history of/i.test(enQ)){
+let topic=enQ.replace(/what is|who is|tell me about|explain|history of/gi,'').trim();
+let w=await wiki(topic).catch(()=>null);
+if(w)extra='Use these facts from Wikipedia and explain them simply:\n'+w.title+': '+w.text}
+let answer=await aiThink(enQ,extra);
+if(!answer&&extra)answer=extra;
+if(!answer)answer='I could not reach my brain now. Check your network and ask me again.';
+s.textContent=await tr(answer,'en',target);
+remember('assistant',answer);
+if(voiceOn)speak(s.textContent);
+}catch(e){s.textContent=await tr('Network failed, try again.','en',target)}
+$('status').textContent='online • v1003 🤍💙';scrollTo(0,document.body.scrollHeight)}
+
 function math(t){
 let e=t.toLowerCase().replace(/sau|times/g,'*').replace(/raba|divided by/g,'/')
 .replace(/tara|plus/g,'+').replace(/cire|minus/g,'-')
@@ -618,32 +415,36 @@ let e=t.toLowerCase().replace(/sau|times/g,'*').replace(/raba|divided by/g,'/')
 if(!/[0-9]/.test(e)||!/[+\-*/]/.test(e))return null;
 try{let v=Function('return('+e+')')();
 return isFinite(v)?'🧮 '+e+' = '+Number(v.toFixed(4)).toLocaleString():null}catch(x){return null}}
+
 async function handle(t){
 let det=await detectLang(t);
-let target=det.lang&&det.lang!='en'?det.lang:lang;
+let target=det.lang||lang;
 let en=det.en,low=en.toLowerCase(),raw=t.toLowerCase();
+remember('user',en);
+if(/language|harshe/.test(raw)&&/change|canza|which|choose|zabi/.test(raw))
+return openSet('language');
+if(/install|sauke app/.test(low+' '+raw))return openSet('install');
+if(/what time|date today|karfe nawa|kwanan wata/.test(low+' '+raw))
+return reply('🕐 Now: '+new Date().toLocaleString('en-GB',
+{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}),target);
+if(/^translate[: ]|^fassara[: ]/i.test(t)){
+let txt=t.replace(/^translate[: ]|^fassara[: ]/i,'');
+let d=await detectLang(txt);
+return add('🌍 '+d.en+'\n🇳🇬 '+await tr(txt,'auto','ha'))}
 if(/\bnews\b|labar/.test(low+' '+raw))return news(target);
-if(/(picture|image|photo|hoto)/.test(low+' '+raw)&&/(send|create|make|draw|turo|kirkiro)/.test(low+' '+raw)
-&&!/code|website|waka|song/.test(low+' '+raw)){
+if(/(picture|image|photo|hoto)/.test(low+' '+raw)&&/(send|create|make|draw|turo|kirkiro)/.test(low+' '+raw)){
 let p=en.replace(/send me|create|make|draw|a picture of|picture|image|photo/gi,'').trim()||'cat';
-add('🎨 Creating your picture...');
+add(await tr('Creating your picture 🎨','en',target));
 return setTimeout(async()=>add(await tr('Here is your picture 🎨','en',target),'ai',
 `https://image.pollinations.ai/prompt/${encodeURIComponent(p+', high quality')}?width=1024&height=1024&nologo=true&seed=${Date.now()}`),800)}
 let mm=math(t)||math(en);if(mm)return add(mm);
 let coin=detectCoin(t)||detectCoin(en);
-if(/check|analysis|price|long|short|signal|duba|faduwa|tashi|bitcoin|btc/.test(low+' '+raw)&&coin)
-return analysis(coin,target);
-if(/waka|song|music|rera|sing/.test(low+' '+raw)){
-let box=add('🎵 Let me sing for you...'),s=box.querySelector('span');
-let ans=await brainAnswer(t,target,'song');
-s.textContent=ans;saveChat(ans,'ai');sing(ans,target);return}
-let isCode=/code|website|html|javascript|python|calculator|game|program/.test(low+' '+raw);
-$('status').textContent='thinking 🧠...';
-let box=add(isCode?'💻 Writing code...':'🧠 Thinking...'),s=box.querySelector('span');
-let ans=await brainAnswer(t,target,isCode?'code':'chat');
-s.textContent=ans;saveChat(ans,'ai');
-$('status').textContent='online • v3,000,000 🧠';
-scrollTo(0,document.body.scrollHeight)}
+if(/check|analysis|going up|going down|price|long|short|signal|buy|sell|duba|faduwa|tashi/.test(low+' '+raw)
+&&(coin||/analysis/.test(low)))return analysis(coin,target);
+if(/hello|hi|sannu|assalam|bonjour|hola/.test(raw)&&t.length<25)
+return reply('Hello Ibrahim 👋 How can I help you today?',target);
+askAI(en,target)}
+
 function quick(t){add(t,'me');handle(t)}
 function send(){let t=$('q').value.trim();if(!t)return;add(t,'me');$('q').value='';handle(t)}
 $('q').addEventListener('keydown',e=>{if(e.key=='Enter')send()});
