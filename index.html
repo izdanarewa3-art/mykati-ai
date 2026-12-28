@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#063d24">
-<title>MYKATI AI v1000</title><link rel="icon" href="logo.png">
+<title>MYKATI AI v1002</title><link rel="icon" href="logo.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--card:#0a3520;--card2:#0d4228;--gold:#d4af37;--gold2:#f3d27a;--blue:#229ed9;--sub:#cfe3d6}
@@ -52,11 +52,14 @@ display:flex;align-items:center;gap:11px;padding:8px 13px;z-index:5;border-botto
 .chead select{background:var(--card);color:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:6px}
 #msgs{padding:82px 10px 130px;min-height:100vh;background:radial-gradient(circle at 50% 0,#0a452a,#04150d 70%)}
 .row{display:flex;margin:7px 0}.row.me{justify-content:flex-end}
-.msg{max-width:86%;padding:11px 14px;border-radius:16px;white-space:pre-wrap;line-height:1.6;
-background:linear-gradient(135deg,#0d4228,#0a3520);border:1px solid #d4af3755;box-shadow:0 3px 10px #0008}
+.msg{max-width:88%;padding:11px 14px;border-radius:16px;white-space:pre-wrap;line-height:1.6;
+background:linear-gradient(135deg,#0d4228,#0a3520);border:1px solid #d4af3755;box-shadow:0 3px 10px #0008;
+word-break:break-word}
 .me .msg{background:linear-gradient(135deg,#0a5c36,#0b6b8f);border:1.5px solid var(--gold)}
 .time{display:block;text-align:right;font-size:11px;color:var(--gold2)}
 .msg img{max-width:100%;border-radius:10px;border:1.5px solid var(--gold)}
+.copybtn{display:block;margin-top:9px;background:#0a5c36;color:var(--gold2);
+border:1.5px solid var(--gold);border-radius:16px;padding:7px 14px;font-size:14px;cursor:pointer}
 .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .langs button{background:#0a5c36;color:#fff;border:1.5px solid var(--gold);
 border-radius:20px;padding:9px 14px;font-size:15px;cursor:pointer}
@@ -112,26 +115,26 @@ background:linear-gradient(135deg,#0a5c36,var(--blue));color:#fff;font-size:17px
 <div class="hero"><div class="center" style="padding:8px">
 <div class="av"><img src="logo.png" onerror="this.outerHTML='M'"></div>
 <h2>MYKATI AI <span style="color:var(--blue)">✔</span></h2>
-<p style="color:var(--gold2)">Brain v1000 🚀🌍🎤</p>
-<p>Crypto • Forex • Voice • Images • Knowledge</p></div></div>
+<p style="color:var(--gold2)">Brain v1002 🧠💻🎤</p>
+<p>Code • Crypto • Forex • Voice • Images</p></div></div>
 <div class="card">
 <div class="set" onclick="openChat('MYKATI AI')"><i>💬</i><div><b>Message</b><p>Start chatting</p></div><span class="arr">›</span></div>
 <div class="set" onclick="openSet('language')"><i>🌍</i><div><b>Language</b><p id="langNow">English</p></div><span class="arr">›</span></div>
+<div class="set" onclick="quickGo('write code for a calculator website')"><i>💻</i><div><b>Write Code</b><p>Websites and apps</p></div><span class="arr">›</span></div>
 <div class="set" onclick="openSet('install')"><i>📱</i><div><b>Install App</b><p>Add to home screen</p></div><span class="arr">›</span></div>
-<div class="set" onclick="quickGo('check BTC')"><i>📊</i><div><b>Analysis</b><p>Technical + Fundamental</p></div><span class="arr">›</span></div>
 </div></section>
 
 <section id="chatPage" class="page">
 <div class="chead"><button onclick="show('chats')" style="border:0;background:none;font-size:28px;color:var(--gold2)">‹</button>
 <div class="av"><img src="logo.png" onerror="this.outerHTML='M'"></div>
-<div><b id="ctitle">MYKATI AI</b><br><small id="status">online • v1000 🚀</small></div>
+<div><b id="ctitle">MYKATI AI</b><br><small id="status">online • v1002 🧠</small></div>
 <select id="market" style="margin-left:auto">
 <option value="bitcoin">BTC</option><option value="ethereum">ETH</option><option value="sui">SUI</option>
 <option value="solana">SOL</option><option value="ripple">XRP</option>
 <option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option></select></div>
 <div id="msgs"></div>
-<div class="quick"><button onclick="quick('check BTC')">📊 Check BTC</button>
-<button onclick="quick('check EUR USD')">💱 EUR/USD</button>
+<div class="quick"><button onclick="quick('check BTC')">📊 BTC</button>
+<button onclick="quick('write code for a calculator')">💻 Code</button>
 <button onclick="openSet('language')">🌍 Language</button>
 <button onclick="quick('news')">🌍 News</button>
 <button onclick="quick('send me a picture of a cat')">🖼️ Image</button></div>
@@ -153,29 +156,25 @@ background:linear-gradient(135deg,#0a5c36,var(--blue));color:#fff;font-size:17px
 
 <script>
 const $=id=>document.getElementById(id);
-const LANGS=[
-['en','🇬🇧 English'],['ha','🇳🇬 Hausa'],['ar','🇸🇦 العربية Arabic'],['fr','🇫🇷 Français'],
+const LANGS=[['en','🇬🇧 English'],['ha','🇳🇬 Hausa'],['ar','🇸🇦 العربية'],['fr','🇫🇷 Français'],
 ['es','🇪🇸 Español'],['pt','🇵🇹 Português'],['de','🇩🇪 Deutsch'],['it','🇮🇹 Italiano'],
 ['ru','🇷🇺 Русский'],['zh-CN','🇨🇳 中文'],['ja','🇯🇵 日本語'],['ko','🇰🇷 한국어'],
-['hi','🇮🇳 हिन्दी'],['ur','🇵🇰 اردو'],['tr','🇹🇷 Türkçe'],['fa','🇮🇷 فارسی'],
-['sw','🇰🇪 Kiswahili'],['yo','🇳🇬 Yorùbá'],['ig','🇳🇬 Igbo'],['am','🇪🇹 አማርኛ'],
-['nl','🇳🇱 Nederlands'],['pl','🇵🇱 Polski'],['id','🇮🇩 Indonesia'],
-['vi','🇻🇳 Tiếng Việt'],['th','🇹🇭 ไทย'],['bn','🇧🇩 বাংলা']];
+['hi','🇮🇳 हिन्दी'],['ur','🇵🇰 اردو'],['tr','🇹🇷 Türkçe'],['sw','🇰🇪 Kiswahili'],
+['yo','🇳🇬 Yorùbá'],['ig','🇳🇬 Igbo']];
 let lang=localStorage.mykatiLang||'en';
 let voiceOn=localStorage.mykatiVoice=='1';
 function langName(c){let f=LANGS.find(x=>x[0]==c);return f?f[1]:c}
 function setLang(c){lang=c;localStorage.mykatiLang=c;$('langNow').textContent=langName(c);closeM();
-tr('Perfect. From now on we will speak this language. Ask me anything.','en',c).then(t=>add(t))}
+tr('Perfect. From now on we will speak this language. Ask me anything, even code.','en',c).then(t=>add(t))}
 
 let me=JSON.parse(localStorage.mykatiMe||'{"name":"Ibrahim Dahiru Zubairu","user":"@mykati","bio":""}');
 function saveMe(){localStorage.mykatiMe=JSON.stringify(me);applyMe()}
 function applyMe(){$('myName').textContent=me.name;$('myUser').textContent=me.user;$('myBio').textContent=me.bio;
 $('myAv').textContent=me.name.split(' ').map(x=>x[0]).slice(0,2).join('');
-$('langNow').textContent=langName(lang);
-$('voiceBtn').classList.toggle('on',voiceOn)}
+$('langNow').textContent=langName(lang);$('voiceBtn').classList.toggle('on',voiceOn)}
 
 const items=[
-['MYKATI AI','✔','Brain v1000 🚀 Voice, all languages','now','1','#229ed9','logo'],
+['MYKATI AI','✔','Brain v1002 🧠 Code, voice, images','now','1','#229ed9','logo'],
 ['Saved Messages','','Saved messages','now','','#229ed9','🔖'],
 ['Crypto Analysis','','BTC, ETH, SUI','now','2','#f7931a','₿'],
 ['Forex Analysis','','EUR/USD, GBP/USD','now','','#22c55e','FX'],
@@ -201,24 +200,18 @@ $('setlist').innerHTML=sets.map(x=>`<div class="set" onclick="openSet('${x[0]}')
 function closeM(){$('modal').classList.remove('on')}
 function sheet(h){$('sheet').innerHTML=h;$('modal').classList.add('on')}
 function openSet(k){
-if(k=='language')sheet(`<h2>🌍 Which language do you want us to speak?</h2>
+if(k=='language')sheet(`<h2>🌍 Which language?</h2>
 <div class="langs">${LANGS.map(x=>`<button onclick="setLang('${x[0]}')">${x[1]}</button>`).join('')}</div>`);
-if(k=='account')sheet(`<h2>👤 Account / Login</h2>
-<label>Full name</label><input id="fName" value="${me.name}">
-<label>Username</label><input id="fUser" value="${me.user}">
-<label>Bio</label><textarea id="fBio">${me.bio}</textarea>
-<button class="btn" onclick="me={name:fName.value,user:fUser.value,bio:fBio.value};saveMe();closeM();add('Welcome '+me.name+' ✅')">Save / Login</button>`);
-if(k=='install')sheet(`<h2>📱 Install MYKATI AI</h2>
-<p>1. Tap the browser menu <b>⋮</b> at the top<br><br>
-2. Tap <b>Add to Home screen</b> / <b>Install app</b><br><br>
-3. Tap <b>Add</b></p>
-<p style="color:var(--gold2)">MYKATI AI will appear on your phone like Telegram, with its own icon.</p>`);
+if(k=='account')sheet(`<h2>👤 Account</h2>
+<input id="fName" value="${me.name}"><input id="fUser" value="${me.user}">
+<textarea id="fBio">${me.bio}</textarea>
+<button class="btn" onclick="me={name:fName.value,user:fUser.value,bio:fBio.value};saveMe();closeM();add('Welcome '+me.name)">Save</button>`);
+if(k=='install')sheet(`<h2>📱 Install</h2><p>Browser menu ⋮ > Add to Home screen > Add</p>`);
 if(k=='chatset')sheet(`<h2>Wallpaper</h2>
 <div class="opt" onclick="msgs.style.background='radial-gradient(circle at 50% 0,#0a452a,#04150d 70%)'">🟢 Dark green</div>
 <div class="opt" onclick="msgs.style.background='radial-gradient(circle at 50% 0,#0b3a5c,#04101d 70%)'">🔵 Dark blue</div>
 <div class="opt" onclick="msgs.style.background='radial-gradient(circle at 50% 0,#5c4a0b,#171204 70%)'">🟡 Dark gold</div>`);
-if(k=='privacy')sheet(`<h2>Privacy</h2><div class="opt">👁️ Last Seen: online</div>
-<div class="opt" onclick="if(confirm('Are you sure?'))localStorage.clear()">🗑️ Delete all data</div>`);
+if(k=='privacy')sheet(`<h2>Privacy</h2><div class="opt" onclick="if(confirm('Sure?'))localStorage.clear()">🗑️ Delete all</div>`);
 if(k=='notif')sheet(`<h2>Notifications</h2>
 <div class="opt" onclick="Notification.requestPermission().then(p=>alert(p))">🔔 Enable</div>`);
 if(k=='data')sheet(`<h2>Data</h2>
@@ -226,13 +219,11 @@ if(k=='data')sheet(`<h2>Data</h2>
 <div class="opt" onclick="hist=[];localStorage.removeItem('mykatiHist');closeM()">🧠 Clear memory</div>`);
 if(k=='folders')sheet(`<h2>Folders</h2>
 <div class="opt" onclick="closeM();show('chats');draw('')">💬 All</div>
-<div class="opt" onclick="closeM();show('chats');draw('Analysis')">📊 Trading</div>
-<div class="opt" onclick="closeM();show('chats');draw('AI')">🤖 AI</div>`);
+<div class="opt" onclick="closeM();show('chats');draw('Analysis')">📊 Trading</div>`);
 if(k=='devices')sheet(`<h2>Devices</h2><div class="opt">📱 This phone ✅</div>`);
-if(k=='about')sheet(`<h2>🚀 MYKATI AI v1000</h2>
-<p>🎤 Voice in and out<br>📈 Chart photo reading<br>🌍 All world languages<br>
-🧠 Memory<br>📊 Crypto & Forex analysis<br>🖼️ Images, 🌍 news, 🧮 maths</p>
-<button class="btn" onclick="closeM();openChat('MYKATI AI')">Start chatting</button>`);
+if(k=='about')sheet(`<h2>🧠 MYKATI AI v1002</h2>
+<p>Ask anything. Code, images, voice, chart photos, all languages, memory, analysis, news.</p>
+<button class="btn" onclick="closeM();openChat('MYKATI AI')">Start</button>`);
 }
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
 $(id).classList.add('on');$('nav').style.display=id=='chatPage'?'none':'flex';
@@ -242,40 +233,42 @@ function quickGo(t){openChat('MYKATI AI');quick(t)}
 
 let hist=JSON.parse(localStorage.mykatiHist||'[]');
 function remember(role,content){hist.push({role,content});
-hist=hist.slice(-12);localStorage.mykatiHist=JSON.stringify(hist)}
+hist=hist.slice(-20);localStorage.mykatiHist=JSON.stringify(hist)}
 
 const msgs=$('msgs');
 const now=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 function add(t,who='ai',img='',buttons=''){let r=document.createElement('div');r.className='row '+who;
-r.innerHTML=`<div class="msg">${img?`<img src="${img}"><br>`:''}<span></span>${buttons}<span class="time">${now()} ${who=='me'?'✓✓':''}</span></div>`;
-r.querySelector('span').textContent=t;msgs.appendChild(r);scrollTo(0,document.body.scrollHeight);
-if(who=='ai'&&voiceOn)speak(t);
-return r}
+r.innerHTML=`<div class="msg">${img?`<img src="${img}"><br>`:''}<span></span>${buttons}
+${who=='ai'?'<button class="copybtn">📋 Copy</button>':''}
+<span class="time">${now()} ${who=='me'?'✓✓':''}</span></div>`;
+r.querySelector('span').textContent=t;
+let cb=r.querySelector('.copybtn');
+if(cb)cb.onclick=()=>{navigator.clipboard.writeText(r.querySelector('span').textContent);
+cb.textContent='✅ Copied'};
+msgs.appendChild(r);scrollTo(0,document.body.scrollHeight);
+if(who=='ai'&&voiceOn)speak(t);return r}
 
-add('Hello Ibrahim 👋 MYKATI AI v1000 🚀\n\n🌍 Which language do you want us to speak?\nChoose below, tap 🎤 and talk, or just write in your language.',
+add('Hello Ibrahim 👋 Brain v1002 🧠\nAsk me anything: questions, code, images, analysis.\n\n🌍 Which language do you want us to speak?',
 'ai','',`<div class="langs">${LANGS.slice(0,10).map(x=>
 `<button onclick="setLang('${x[0]}')">${x[1]}</button>`).join('')}
 <button onclick="openSet('language')">🌍 More...</button></div>`);
 
-/* ===== VOICE ===== */
-function speak(text){
-try{speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(text.replace(/[📊💰📈📉🔧🏦⚠️🌍🧠🚀🎨📌🕐🧮]/g,'').slice(0,500));
+function speak(text){try{speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(text.replace(/[📊💰📈📉🔧🏦⚠️🌍🧠🚀🎨📌🕐🧮💻]/g,'').slice(0,600));
 u.lang=lang=='ha'?'ha-NG':lang;u.rate=0.95;speechSynthesis.speak(u)}catch(e){}}
 function toggleVoice(){voiceOn=!voiceOn;localStorage.mykatiVoice=voiceOn?'1':'0';
 $('voiceBtn').classList.toggle('on',voiceOn);
 if(voiceOn)speak('Voice on');else speechSynthesis.cancel()}
 function listen(){
 let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR)return add('🎤 Voice typing is not supported in this browser. Try Chrome.');
+if(!SR)return add('🎤 Voice typing is not supported here. Try Chrome.');
 let r=new SR();r.lang=lang=='ha'?'ha-NG':lang;
 $('micBtn').classList.add('on');$('status').textContent='listening 🎤...';
 r.onresult=e=>{let t=e.results[0][0].transcript;add(t,'me');handle(t)};
-r.onend=()=>{$('micBtn').classList.remove('on');$('status').textContent='online • v1000 🚀'};
-r.onerror=()=>{$('micBtn').classList.remove('on');add('🎤 I did not hear you, try again.')};
+r.onend=()=>{$('micBtn').classList.remove('on');$('status').textContent='online • v1002 🧠'};
+r.onerror=()=>{$('micBtn').classList.remove('on');add('🎤 I did not hear you.')};
 r.start()}
 
-/* ===== CHART PHOTO ===== */
 $('pic').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();
 r.onload=async()=>{add('I sent a picture','me',r.result);
 let box=add('📈 Reading your picture...'),s=box.querySelector('span');
@@ -283,24 +276,26 @@ try{
 let res=await fetch('https://text.pollinations.ai/openai',{method:'POST',
 headers:{'Content-Type':'application/json'},
 body:JSON.stringify({model:'openai',messages:[{role:'user',content:[
-{type:'text',text:'Describe this image in simple English, maximum 120 words. If it is a trading chart, say the pair, price, trend up or down, support and resistance if visible.'},
+{type:'text',text:'Analyse this image carefully in simple English. If trading chart: pair, price, trend, support, resistance, what to watch. Otherwise describe and explain.'},
 {type:'image_url',image_url:{url:r.result}}]}]})});
 let j=await res.json();let ans=j.choices[0].message.content;
 s.textContent=await tr(ans,'en',lang);remember('assistant',ans);
-}catch(err){s.textContent=await tr('I received your picture, but I could not read it now. Tell me the coin name, for example: check BTC','en',lang)}};
+}catch(err){s.textContent=await tr('I received it but could not read it now. Tell me the coin: check BTC','en',lang)}};
 r.readAsDataURL(f)};
 
 async function tr(text,from,to){
 if(from==to)return text;
+let chunks=text.match(/[\s\S]{1,1200}/g)||[text],out=[];
+for(let c of chunks){
 try{let j=await(await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+from+'&tl='+to+'&dt=t&q='
-+encodeURIComponent(text.slice(0,1500)))).json();
-return j[0].map(x=>x[0]).join('')}catch(e){return text}}
++encodeURIComponent(c))).json();out.push(j[0].map(x=>x[0]).join(''))}
+catch(e){out.push(c)}}
+return out.join('')}
 async function detectLang(text){
 try{let j=await(await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q='
-+encodeURIComponent(text.slice(0,300)))).json();
++encodeURIComponent(text.slice(0,500)))).json();
 return{lang:j[2]||'en',en:j[0].map(x=>x[0]).join('')}}catch(e){return{lang:'en',en:text}}}
-async function reply(englishText,targetLang){
-add(targetLang=='en'?englishText:await tr(englishText,'en',targetLang))}
+async function reply(en,target){add(target=='en'?en:await tr(en,'en',target))}
 
 const coins={btc:'bitcoin',bitcoin:'bitcoin',eth:'ethereum',ethereum:'ethereum',sui:'sui',
 sol:'solana',solana:'solana',xrp:'ripple',ripple:'ripple',doge:'dogecoin',bnb:'binancecoin',
@@ -316,13 +311,13 @@ function rsiCalc(p){let g=0,l=0;for(let i=p.length-14;i<p.length;i++){let d=p[i]
 return l==0?100:100-(100/(1+g/l))}
 function verdict(price,ma7,ma25,r){
 let s=(price>ma7?1:-1)+(ma7>ma25?1:-1)+(r>55?1:r<45?-1:0);
-return s>=2?'📈 It is going UP (BULLISH)':s<=-2?'📉 It is going DOWN (BEARISH)'
-:'➡️ No clear direction (NEUTRAL), waiting is better'}
+return s>=2?'📈 Going UP (BULLISH)':s<=-2?'📉 Going DOWN (BEARISH)'
+:'➡️ No clear direction (NEUTRAL), wait'}
 
-async function analysis(m,targetLang){
+async function analysis(m,target){
 m=m||$('market').value;
 if([...$('market').options].some(o=>o.value==m))$('market').value=m;
-let box=add(await tr('Checking the market now...','en',targetLang)),s=box.querySelector('span');
+let box=add(await tr('Checking the market...','en',target)),s=box.querySelector('span');
 let out='';
 try{
 if(m.length==6&&m==m.toUpperCase()){
@@ -330,27 +325,26 @@ let f=d=>d.toISOString().slice(0,10);
 let j=await(await fetch(`https://api.frankfurter.app/${f(new Date(Date.now()-45*864e5))}..${f(new Date())}?from=${m.slice(0,3)}&to=${m.slice(3)}`)).json();
 let p=Object.values(j.rates).map(x=>x[m.slice(3)]);
 let price=p.at(-1),ma7=avg(p.slice(-7)),ma25=avg(p.slice(-25)),r=rsiCalc(p);
-out=`📊 ${m.slice(0,3)}/${m.slice(3)} ANALYSIS\n\n💰 Price: ${price} (${((price-p.at(-2))/p.at(-2)*100).toFixed(2)}%)\n\n${verdict(price,ma7,ma25,r)}\n\n🔧 TECHNICAL\nMA7: ${ma7.toFixed(4)}\nMA25: ${ma25.toFixed(4)}\nRSI: ${r.toFixed(1)}\nSupport: ${Math.min(...p.slice(-14)).toFixed(4)}\nResistance: ${Math.max(...p.slice(-14)).toFixed(4)}\n\n🏦 FUNDAMENTAL\nWatch USD news: CPI, interest rate, NFP.\n⚠️ Not a guarantee of profit. Use stop loss.`;
+out=`📊 ${m.slice(0,3)}/${m.slice(3)}\n💰 ${price} (${((price-p.at(-2))/p.at(-2)*100).toFixed(2)}%)\n\n${verdict(price,ma7,ma25,r)}\n\nMA7 ${ma7.toFixed(4)} | MA25 ${ma25.toFixed(4)} | RSI ${r.toFixed(1)}\nSupport ${Math.min(...p.slice(-14)).toFixed(4)}\nResistance ${Math.max(...p.slice(-14)).toFixed(4)}\n\nWatch CPI, interest rate, NFP.\n⚠️ Use stop loss.`;
 }else{
 let c=await(await fetch(`https://api.coingecko.com/api/v3/coins/${m}?localization=false&tickers=false&community_data=false&developer_data=false`)).json();
 let ch=await(await fetch(`https://api.coingecko.com/api/v3/coins/${m}/market_chart?vs_currency=usd&days=30`)).json();
 let p=ch.prices.map(x=>x[1]),price=p.at(-1),ma7=avg(p.slice(-7)),ma25=avg(p.slice(-25)),r=rsiCalc(p);
-out=`📊 ${c.symbol.toUpperCase()}/USDT ANALYSIS\n\n💰 $${price.toLocaleString()} (${c.market_data.price_change_percentage_24h.toFixed(2)}% in 24h)\n\n${verdict(price,ma7,ma25,r)}\n\n🔧 TECHNICAL\nMA7: $${ma7.toFixed(4)}\nMA25: $${ma25.toFixed(4)}\nRSI: ${r.toFixed(1)}\nSupport: $${Math.min(...p.slice(-14)).toFixed(4)}\nResistance: $${Math.max(...p.slice(-14)).toFixed(4)}\n\n🏦 FUNDAMENTAL\nMarket Cap: $${c.market_data.market_cap.usd.toLocaleString()}\nVolume: $${c.market_data.total_volume.usd.toLocaleString()}\nRank: #${c.market_cap_rank}\n⚠️ Not a guarantee of profit. Use stop loss.`}
-s.textContent=await tr(out,'en',targetLang);remember('assistant',out);
+out=`📊 ${c.symbol.toUpperCase()}/USDT\n💰 $${price.toLocaleString()} (${c.market_data.price_change_percentage_24h.toFixed(2)}% 24h)\n\n${verdict(price,ma7,ma25,r)}\n\nMA7 $${ma7.toFixed(4)} | MA25 $${ma25.toFixed(4)} | RSI ${r.toFixed(1)}\nSupport $${Math.min(...p.slice(-14)).toFixed(4)}\nResistance $${Math.max(...p.slice(-14)).toFixed(4)}\n\nMarket Cap $${c.market_data.market_cap.usd.toLocaleString()}\nRank #${c.market_cap_rank}\n⚠️ Use stop loss.`}
+s.textContent=await tr(out,'en',target);remember('assistant',out);
 if(voiceOn)speak(s.textContent);
-}catch(e){s.textContent=await tr('Network/API failed, try again.','en',targetLang)}
+}catch(e){s.textContent=await tr('Network/API failed, try again.','en',target)}
 scrollTo(0,document.body.scrollHeight)}
 
-async function news(targetLang){
-let box=add(await tr('Fetching news...','en',targetLang)),s=box.querySelector('span');
+async function news(target){
+let box=add(await tr('Fetching news...','en',target)),s=box.querySelector('span');
 try{
-let feed=targetLang=='ha'?'https://feeds.bbci.co.uk/hausa/rss.xml':'https://feeds.bbci.co.uk/news/rss.xml';
+let feed=target=='ha'?'https://feeds.bbci.co.uk/hausa/rss.xml':'https://feeds.bbci.co.uk/news/rss.xml';
 let j=await(await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed))).json();
 let txt='🌍 NEWS\n\n'+j.items.slice(0,5).map((x,i)=>(i+1)+'. '+x.title).join('\n\n');
-window._news=j.items;
-s.textContent=(targetLang=='ha'||targetLang=='en')?txt:await tr(txt,'en',targetLang);
+s.textContent=(target=='ha'||target=='en')?txt:await tr(txt,'en',target);
 remember('assistant',txt);
-}catch(e){s.textContent=await tr('News failed to load, try again.','en',targetLang)}}
+}catch(e){s.textContent=await tr('News failed, try again.','en',target)}}
 
 async function wiki(topic){
 let w=await(await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=1&srsearch='
@@ -358,32 +352,53 @@ let w=await(await fetch('https://en.wikipedia.org/w/api.php?action=query&list=se
 let title=w.query.search[0]?.title;if(!title)return null;
 let sum=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title))).json();
 return sum.extract?{title,text:sum.extract}:null}
-async function aiThink(q){
-let ctx=hist.slice(-6).map(h=>(h.role=='user'?'User: ':'Assistant: ')+h.content.slice(0,200)).join('\n');
-let prompt='You are MYKATI AI v1000, assistant of Ibrahim. Reply ONLY in simple clear English, '
-+'maximum 130 words, direct answer, no greeting.\nConversation:\n'+ctx+'\nQuestion: '+q;
-for(let model of ['openai','mistral','llama']){
-try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model='+model);
-let t=await r.text();
-if(r.ok&&t.length>15&&!/error|rate limit/i.test(t))return t.replace(/\*\*/g,'')}catch(e){}}
+
+/* ===== BRAIN v1002: THINK + CODE ===== */
+async function aiThink(questionEn,extra='',isCode=false){
+let system=`You are MYKATI AI, personal assistant of ${me.name} from Nigeria.
+Today is ${new Date().toDateString()}.
+Think carefully. Understand what the user really wants even if short or misspelled.
+${isCode?`The user wants CODE. Give complete working code in ONE code block, ready to copy and paste.
+If it is a website, give one single HTML file with CSS and JavaScript inside.
+Before the code write one short line. After the code write how to use it in 3 short steps.
+Do not cut the code short.`:
+`Answer ONLY in simple clear English (it will be translated).
+Direct answer first, then explanation with examples, then a helpful next step.
+Be accurate, admit if unsure. For trading add risk warning.
+Length 150 to 300 words unless user asks short.`}
+${extra}`;
+let messages=[{role:'system',content:system},
+...hist.slice(-14).map(h=>({role:h.role,content:h.content.slice(0,1000)})),
+{role:'user',content:questionEn}];
+for(let model of ['openai','openai-large','mistral']){
+try{
+let r=await fetch('https://text.pollinations.ai/openai',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({model,messages})});
+let j=await r.json();
+let t=j.choices?.[0]?.message?.content;
+if(t&&t.length>30&&!/error|rate limit/i.test(t))return t;
+}catch(e){}}
 return null}
 
-async function askAI(enQ,targetLang){
-$('status').textContent='thinking 🧠...';
-let box=add(await tr('Thinking...','en',targetLang)),s=box.querySelector('span');
+async function askAI(enQ,target,isCode=false){
+$('status').textContent=isCode?'writing code 💻...':'thinking deeply 🧠...';
+let box=add(await tr(isCode?'Writing your code...':'Thinking deeply...','en',target)),s=box.querySelector('span');
 try{
-let answer=null;
-if(/what is|who is|tell me about|explain/i.test(enQ)){
-let topic=enQ.replace(/what is|who is|tell me about|explain/gi,'').trim();
+let extra='';
+if(!isCode&&/what is|who is|tell me about|explain|history of/i.test(enQ)){
+let topic=enQ.replace(/what is|who is|tell me about|explain|history of/gi,'').trim();
 let w=await wiki(topic).catch(()=>null);
-if(w)answer='📌 '+w.title+'\n\n'+w.text}
-if(!answer)answer=await aiThink(enQ);
-if(!answer)answer='I could not find an answer now, please ask again another way.';
-s.textContent=await tr(answer,'en',targetLang);
-remember('assistant',answer);
-if(voiceOn)speak(s.textContent);
-}catch(e){s.textContent=await tr('Network failed, try again.','en',targetLang)}
-$('status').textContent='online • v1000 🚀';scrollTo(0,document.body.scrollHeight)}
+if(w)extra='Facts from Wikipedia, explain simply:\n'+w.title+': '+w.text}
+let answer=await aiThink(enQ,extra,isCode);
+if(!answer&&extra)answer=extra;
+if(!answer)answer='I could not reach my brain now. Check network and ask again.';
+/* code ba a fassara shi, sai bayanin da ke waje */
+s.textContent=isCode?answer:await tr(answer.replace(/\*\*/g,''),'en',target);
+remember('assistant',answer.slice(0,1500));
+if(voiceOn&&!isCode)speak(s.textContent);
+}catch(e){s.textContent=await tr('Network failed, try again.','en',target)}
+$('status').textContent='online • v1002 🧠';scrollTo(0,document.body.scrollHeight)}
 
 function math(t){
 let e=t.toLowerCase().replace(/sau|times/g,'*').replace(/raba|divided by/g,'/')
@@ -394,12 +409,11 @@ try{let v=Function('return('+e+')')();
 return isFinite(v)?'🧮 '+e+' = '+Number(v.toFixed(4)).toLocaleString():null}catch(x){return null}}
 
 async function handle(t){
-remember('user',t);
 let det=await detectLang(t);
 let target=det.lang||lang;
 let en=det.en,low=en.toLowerCase(),raw=t.toLowerCase();
-if(/language|harshe/.test(raw)&&/change|canza|which|choose|zabi/.test(raw))
-return openSet('language');
+remember('user',en);
+if(/language|harshe/.test(raw)&&/change|canza|which|choose|zabi/.test(raw))return openSet('language');
 if(/install|sauke app/.test(low+' '+raw))return openSet('install');
 if(/what time|date today|karfe nawa|kwanan wata/.test(low+' '+raw))
 return reply('🕐 Now: '+new Date().toLocaleString('en-GB',
@@ -409,7 +423,8 @@ let txt=t.replace(/^translate[: ]|^fassara[: ]/i,'');
 let d=await detectLang(txt);
 return add('🌍 '+d.en+'\n🇳🇬 '+await tr(txt,'auto','ha'))}
 if(/\bnews\b|labar/.test(low+' '+raw))return news(target);
-if(/(picture|image|photo|hoto)/.test(low+' '+raw)&&/(send|create|make|draw|turo|kirkiro)/.test(low+' '+raw)){
+if(/(picture|image|photo|hoto)/.test(low+' '+raw)&&/(send|create|make|draw|turo|kirkiro)/.test(low+' '+raw)
+&&!/code|website/.test(low)){
 let p=en.replace(/send me|create|make|draw|a picture of|picture|image|photo/gi,'').trim()||'cat';
 add(await tr('Creating your picture 🎨','en',target));
 return setTimeout(async()=>add(await tr('Here is your picture 🎨','en',target),'ai',
@@ -418,11 +433,11 @@ let mm=math(t)||math(en);if(mm)return add(mm);
 let coin=detectCoin(t)||detectCoin(en);
 if(/check|analysis|going up|going down|price|long|short|signal|buy|sell|duba|faduwa|tashi/.test(low+' '+raw)
 &&(coin||/analysis/.test(low)))return analysis(coin,target);
-if(/hello|hi|sannu|assalam|bonjour|hola/.test(raw)&&t.length<25)
+if(/hello|hi|sannu|assalam/.test(raw)&&t.length<25)
 return reply('Hello Ibrahim 👋 How can I help you today?',target);
-if(/who are you|sunanka|waye kai|version/.test(low+' '+raw))
-return reply('I am MYKATI AI 🤖 Brain v1000. Voice, all world languages, crypto and forex analysis, chart photos, news, maths, translation and images.',target);
-askAI(en,target)}
+/* CODE */
+let isCode=/code|website|web site|app|html|javascript|python|calculator|game|program|script|gyara.*code|fix.*code/.test(low+' '+raw);
+askAI(en,target,isCode)}
 
 function quick(t){add(t,'me');handle(t)}
 function send(){let t=$('q').value.trim();if(!t)return;add(t,'me');$('q').value='';handle(t)}
