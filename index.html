@@ -4,7 +4,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MYKATI AI">
-<title>MYKATI AI v1028</title>
+<title>MYKATI AI v1029</title>
 <link rel="icon" href="IMG-20261228-WA0027.webp">
 <link rel="apple-touch-icon" href="IMG-20261228-WA0027.webp">
 <link rel="manifest" href="manifest.json">
@@ -114,7 +114,7 @@ nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{dis
 <section id="profile" class="page"><div class="hero"><div class="center" style="padding:8px">
 <div class="av"><img src="IMG-20261228-WA0027.webp"></div>
 <h2>MYKATI AI <span style="color:var(--blue)">✔</span></h2>
-<p style="color:var(--blue)">Brain v1028 🧠 Gemini</p><p>Professor • Voice • LIVE • Code</p></div></div>
+<p style="color:var(--blue)">Brain v1029 🧠 Gemini</p><p>Professor • Voice • LIVE • Code</p></div></div>
 <div class="card">
 <div class="set" onclick="openSet('key')"><i>🔑</i><div><b>Brain Key</b><p id="keyState">Not set</p></div><span class="arr">›</span></div>
 <div class="set" onclick="openChat('MYKATI AI')"><i>💬</i><div><b>Message</b><p>Hold mic for voice note</p></div><span class="arr">›</span></div>
@@ -125,7 +125,7 @@ nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{dis
 <section id="chatPage" class="page">
 <div class="chead"><button onclick="goBack()" style="border:0;background:none;font-size:28px;color:var(--blue)">‹</button>
 <div class="av" id="chatAv"><img src="IMG-20261228-WA0027.webp"></div>
-<div><b id="ctitle">MYKATI AI</b><br><small id="status">online • v1028 🧠</small></div>
+<div><b id="ctitle">MYKATI AI</b><br><small id="status">online • v1029 🧠</small></div>
 <select id="market" style="margin-left:auto"><option value="bitcoin">BTC</option><option value="ethereum">ETH</option><option value="sui">SUI</option><option value="solana">SOL</option><option value="ripple">XRP</option><option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option></select></div>
 <div id="msgs"></div>
 <div class="quick" id="quickBar"></div>
@@ -152,6 +152,7 @@ nav button.on{color:var(--blue);background:#e8efff;font-weight:bold}nav span{dis
 <button onclick="show('settings',this)"><span>⚙️</span>Settings</button>
 <button onclick="show('profile',this)"><span>🟣</span>Profile</button></nav>
 <div class="modal" id="modal" onclick="if(event.target==this)closeM()"><div class="sheet" id="sheet"></div></div>
+<audio id="ttsPlayer" playsinline></audio>
 <script>
 const $=id=>document.getElementById(id);
 const LOGO='IMG-20261228-WA0027.webp';
@@ -182,9 +183,9 @@ try{me=JSON.parse(localStorage.mykatiMe||JSON.stringify(me))}catch(e){}
 function saveMe(){localStorage.mykatiMe=JSON.stringify(me);applyMe()}
 function applyMe(){$('myName').textContent=me.name;$('myUser').textContent=me.user;$('myBio').textContent=me.bio;$('myAv').textContent=me.name.split(' ').map(x=>x[0]).slice(0,2).join('');$('langNow').textContent=langName(lang);$('keyState').textContent=apiKey?'✅ Set':'❌ Not set, tap here'}
 const BOTS={
-'MYKATI AI':{icon:'logo',color:'#fff',desc:'Brain v1028 🧠 Fira, tambaya, LIVE',hello:'Assalamu alaikum 💘 Ni MYKATI AI. Ka tambaye ni komai, mu yi fira, ko ka danna LIVE mu yi magana.'},
+'MYKATI AI':{icon:'logo',color:'#fff',desc:'Brain v1029 🧠 Fira, tambaya, LIVE',hello:'Assalamu alaikum 💘 Ni MYKATI AI. Ka tambaye ni komai, mu yi fira, ko ka danna LIVE mu yi magana.'},
 'Saved Messages':{icon:'🔖',color:'#0052ff',desc:'Saved messages',hello:'🔖 Nan wurin ajiye sakonni ne. Ka rubuta abin da kake so ka ajiye.'},
-'Crypto Analysis':{icon:'₿',color:'#f7931a',desc:'Sarkin Crypto ₿ Zaba coin',hello:'₿ Assalamu alaikum. Ni sarkin Crypto. Ka ce wanne yafi kyau yau, zan duba kasuwa in zaba maka. Ko ka ce check BTC.'},
+'Crypto Analysis':{icon:'₿',color:'#f7931a',desc:'Sarkin Crypto ₿ Zaba coin',hello:'₿ Assalamu alaikum. Ni sarkin Crypto. Ka ce wanne yafi kyau yau, ko inada $100 wanna token zan siya in ajiye shekara, zan zaba maka.'},
 'Forex Analysis':{icon:'FX',color:'#22c55e',desc:'EUR/USD, GBP/USD kawai',hello:'FX Assalamu alaikum. Ni Forex Analysis. Ka tambaye ni EUR/USD ko GBP/USD, ko ka ce check EURUSD.'},
 'Image AI':{icon:'🖼️',color:'#a855f7',desc:'Kirkiro hoto, gyara hoto',hello:'🖼️ Assalamu alaikum. Ni Image AI. Ka fada min hoton da kake so in kirkiro, ko ka turo hoto ka ce in canza background, in gyara shi.'},
 'World News':{icon:'🌍',color:'#ef4444',desc:'Labari kawai',hello:'🌍 Assalamu alaikum. Ni World News. Ka ce labarin Kano, labarin Nigeria, ko labarin duniya.'}};
@@ -212,7 +213,7 @@ if(k=='language')sheet('<h2>🌍 Which language?</h2><div class="langs">'+LANGS.
 if(k=='account')sheet('<h2>👤 Account</h2><input id="fName" value="'+me.name+'"><input id="fUser" value="'+me.user+'"><textarea id="fBio">'+me.bio+'</textarea><button class="btn" onclick="me={name:fName.value,user:fUser.value,bio:fBio.value};saveMe();closeM()">Save</button>');
 if(k=='chatset')sheet('<h2>Wallpaper</h2><div class="opt" onclick="msgs.style.background=\'#ece5dd\'">💬 WhatsApp</div><div class="opt" onclick="msgs.style.background=\'#f7f9fc\'">🤍 White</div><div class="opt" onclick="msgs.style.background=\'#e8efff\'">💙 Light blue</div>');
 if(k=='data')sheet('<h2>Data</h2><div class="opt" onclick="clearBotChat()">🗑️ Clear this bot chat</div><div class="opt" onclick="hist=[];facts=[];localStorage.removeItem(\'mykatiFacts\');saveHist();closeM()">🧠 Clear memory</div><div class="opt" onclick="person=\'\';localStorage.removeItem(\'mykatiPerson\');closeM()">👤 Forget my name</div>');
-if(k=='about')sheet('<h2>🧠 MYKATI AI v1028</h2><p>Allah ne ya halicce ni. Wanda ya hada ni: Ibrahim Mykati, sunansa na asali Ibrahim Dahiru Zubairu, dalibi ne wanda ya karanci Computer Science, ya hada ni a matsayin gwaji. Ibrahim Dahiru Zubairu dan asalin Jihar Kano ne dake kasar Nigeria, kuma mutum ne mai basira, ina son shi sosai.</p><button class="btn" onclick="closeM();openChat(\'MYKATI AI\')">Start</button>');}
+if(k=='about')sheet('<h2>🧠 MYKATI AI v1029</h2><p>Allah ne ya halicce ni. Wanda ya hada ni: Ibrahim Mykati, sunansa na asali Ibrahim Dahiru Zubairu, dalibi ne wanda ya karanci Computer Science, ya hada ni a matsayin gwaji. Ibrahim Dahiru Zubairu dan asalin Jihar Kano ne dake kasar Nigeria, kuma mutum ne mai basira, ina son shi sosai.</p><button class="btn" onclick="closeM();openChat(\'MYKATI AI\')">Start</button>');}
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$(id).classList.add('on');$('nav').style.display=id=='chatPage'?'none':'flex';if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}}
 function botKey(p){return 'mykati_'+p+'_'+currentBot.replace(/[^a-z]/gi,'')}
 let hist=[],saved=[];
@@ -225,13 +226,13 @@ function saveChat(t,w){saved.push({t:t,who:w});saved=saved.slice(-300);localStor
 function clearBotChat(){saved=[];hist=[];localStorage.removeItem(botKey('chat'));localStorage.removeItem(botKey('hist'));msgs.innerHTML='';closeM();add(BOTS[currentBot].hello)}
 const QUICK={
 'MYKATI AI':[['📜 Tarihi','tarihin Shehu Dan Fodio'],['🧮 Lissafi','25 sau 4 nawa ne'],['🌍 Language','']],
-'Crypto Analysis':[['👑 Wanne yafi kyau yau?','wanne yafi kyau yau'],['📊 BTC','check BTC'],['📊 ETH','check ETH'],['📊 SUI','check SUI'],['📊 SOL','check SOL']],
+'Crypto Analysis':[['👑 Wanne yafi kyau yau?','wanne yafi kyau yau'],['💰 $100 shekara','inada $100 wanna token yakamata nasiya na ajiye shekara'],['📊 BTC','check BTC'],['📊 ETH','check ETH'],['📊 SUI','check SUI']],
 'Forex Analysis':[['📊 EUR/USD','check EURUSD'],['📊 GBP/USD','check GBPUSD']],
 'Image AI':[['🖼️ Kano','hoton Kano nakeso'],['🐝 Kudan zuma','hoton kudan zuma'],['🌆 Birni','hoton birnin Kano da dare']],
 'World News':[['🌍 Kano','labarin Kano'],['🇳🇬 Nigeria','labarin Nigeria'],['🌍 Duniya','labari']],
 'Saved Messages':[]};
 function openChat(t){currentBot=t;$('ctitle').textContent=t;
-$('status').textContent='online • v1028 • '+BOTS[t].desc;
+$('status').textContent='online • v1029 • '+BOTS[t].desc;
 let b=BOTS[t];$('chatAv').style.background=b.color;
 $('chatAv').innerHTML=b.icon=='logo'?'<img src="'+LOGO+'">':b.icon;
 $('liveBtn').style.display=t=='MYKATI AI'?'block':'none';
@@ -249,8 +250,8 @@ let r=document.createElement('div');r.className='row '+who;
 r.innerHTML='<div class="msg">'+(img?'<img src="'+img+'"><br>':'')+'<span></span>'+(who=='ai'?'<button class="copybtn">📋 Copy</button><button class="copybtn">🔊 Listen</button>':'')+'<span class="time">'+now()+(who=='me'?' <span class="seen">✓✓</span>':'')+'</span></div>';
 r.querySelector('span').textContent=t;
 let b=r.querySelectorAll('.copybtn');
-if(b[0])b[0].onclick=()=>{navigator.clipboard.writeText(r.querySelector('span').textContent);b[0].textContent='✅ Copied'};
-if(b[1])b[1].onclick=()=>speak(r.querySelector('span').textContent,looksHausa(r.querySelector('span').textContent)?'ha':lang);
+if(b[0])b[0].onclick=()=>{unlockAudio();navigator.clipboard.writeText(r.querySelector('span').textContent);b[0].textContent='✅ Copied'};
+if(b[1])b[1].onclick=()=>{unlockAudio();speak(r.querySelector('span').textContent,looksHausa(r.querySelector('span').textContent)?'ha':lang,null,true)};
 msgs.appendChild(r);scrollTo(0,document.body.scrollHeight);
 if(save&&!img)saveChat(t,who);return r}
 function addVoiceNote(url,secs){let r=document.createElement('div');r.className='row me';
@@ -260,75 +261,56 @@ let a=new Audio(url),btn=r.querySelector('.playBtn');
 btn.onclick=()=>{if(a.paused){a.play();btn.textContent='⏸️'}else{a.pause();btn.textContent='▶️'}};
 a.onended=()=>btn.textContent='▶️';msgs.appendChild(r);scrollTo(0,document.body.scrollHeight);saveChat('🎤 Voice note','me')}
 loadBot();
-let ttsAudio=null,ttsToken=0;
-function stopSpeak(){ttsToken++;try{if(ttsAudio){ttsAudio.pause();ttsAudio=null}}catch(e){}speechSynthesis.cancel()}
-function pcmToWavUrl(b64,rate){
-let bin=atob(b64),pcm=new Uint8Array(bin.length);
-for(let i=0;i<bin.length;i++)pcm[i]=bin.charCodeAt(i);
-let buf=new ArrayBuffer(44+pcm.length),v=new DataView(buf);
-function ws(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}
-ws(0,'RIFF');v.setUint32(4,36+pcm.length,true);ws(8,'WAVE');ws(12,'fmt ');
-v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
-v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);
-v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');
-v.setUint32(40,pcm.length,true);
-new Uint8Array(buf,44).set(pcm);
-return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
-async function geminiVoice(text,l){
-if(!apiKey)return null;
-let style=l=='ha'
-?'Say this in clear, slow, natural Kano Hausa, like a Hausa woman from Kano Nigeria. Pronounce every Hausa word correctly and clearly. Do not use English accent. Say only this: '
-:'Say this warmly and clearly in the same language as the text. Say only this: ';
-let models=['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];
-for(let model of models){try{
-let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',
-{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
-body:JSON.stringify({contents:[{parts:[{text:style+text}]}],
-generationConfig:{responseModalities:['AUDIO'],
-speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Kore'}}}}})});
-let j=await r.json();
-let part=null;
-if(j.candidates&&j.candidates[0]&&j.candidates[0].content)part=j.candidates[0].content.parts[0];
-let data=null,mime='';
-if(part&&part.inlineData){data=part.inlineData['data'];mime=part.inlineData.mimeType||''}
-if(data){let m=mime.match(/rate=(\d+)/);return pcmToWavUrl(data,m?parseInt(m[1]):24000)}
+let ttsToken=0;
+function player(){return $('ttsPlayer')}
+function unlockAudio(){try{let p=player();p.muted=false;
+if(!p.src)p.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+let pr=p.play();if(pr)pr.catch(()=>{});
+try{let u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
 }catch(e){}}
-return null}
+function stopSpeak(){ttsToken++;try{player().pause()}catch(e){}speechSynthesis.cancel()}
 function speak(text,l,done,fast){l=l||lang;stopSpeak();let token=ttsToken;
-let clean=text.replace(/[^a-zA-Z0-9 .,!?'\n-]/g,' ').replace(/\s+/g,' ').trim().slice(0,600);
+let clean=text.replace(/[^a-zA-Z0-9 .,!?'\n-]/g,' ').replace(/\s+/g,' ').trim().slice(0,500);
 if(!clean){done&&done();return}
 let fin=false;let finish=()=>{if(!fin&&token==ttsToken){fin=true;done&&done()}};
-setTimeout(finish,60000);
-if(fast)return googleVoice(clean,l,finish,token);
-geminiVoice(clean,l).then(url=>{
-if(token!=ttsToken)return;
-if(!url)return googleVoice(clean,l,finish,token);
-ttsAudio=new Audio(url);
-ttsAudio.onended=finish;ttsAudio.onerror=()=>googleVoice(clean,l,finish,token);
-ttsAudio.play().catch(()=>googleVoice(clean,l,finish,token));
-}).catch(()=>googleVoice(clean,l,finish,token))}
+setTimeout(finish,45000);
+googleVoice(clean,l,finish,token)}
+function deviceVoice(text,l,finish,token){
+try{speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(text);
+u.lang=l=='ha'?'ha-NG':l;u.rate=0.95;
+let vs=speechSynthesis.getVoices();
+let v=vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith(l))||vs.find(x=>x.lang&&x.lang.startsWith('en'));
+if(v)u.voice=v;
+u.onend=finish;u.onerror=finish;
+speechSynthesis.speak(u);
+setTimeout(()=>{if(token==ttsToken&&!speechSynthesis.speaking)finish()},Math.max(4000,text.length*110));
+}catch(e){finish()}}
 function googleVoice(text,l,finish,token){
 let chunks=[];let rest=text;
-while(rest.length>170){let cut=rest.lastIndexOf(' ',170);if(cut<60)cut=170;chunks.push(rest.slice(0,cut));rest=rest.slice(cut).trim()}
+while(rest.length>150){let cut=rest.lastIndexOf(' ',150);if(cut<50)cut=150;chunks.push(rest.slice(0,cut));rest=rest.slice(cut).trim()}
 if(rest)chunks.push(rest);
 let i=0;
 (function next(){
 if(token!=ttsToken)return;
 if(i>=chunks.length)return finish();
-ttsAudio=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+(l=='ha'?'ha':l)+'&q='+encodeURIComponent(chunks[i]));
-ttsAudio.playbackRate=l=='ha'?1:1;
+let p=player();
+p.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+(l=='ha'?'ha':l)+'&q='+encodeURIComponent(chunks[i]);
+p.playbackRate=1;
 let gone=false;
-let go=()=>{if(!gone){gone=true;i++;setTimeout(next,120)}};
-ttsAudio.onended=go;ttsAudio.onerror=()=>{if(!gone){gone=true;finish()}};
-ttsAudio.play().catch(()=>{if(!gone){gone=true;finish()}});
+let go=()=>{if(!gone){gone=true;i++;setTimeout(next,100)}};
+p.onended=go;
+p.onerror=()=>{if(!gone){gone=true;deviceVoice(chunks.slice(i).join(' '),l,finish,token)}};
+let pr=p.play();
+if(pr)pr.catch(()=>{if(!gone){gone=true;deviceVoice(chunks.slice(i).join(' '),l,finish,token)}});
 })()}
 speechSynthesis.getVoices();
 function blobToData(blob){return new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(blob)})}
-let mediaRec=null,chunks=[],recSec=0,recTimer=null,recStartX=0,recStartY=0,locked=false,recording=false;
-async function startVoiceNote(x,y){if(recording)return;stopSpeak();
+let mediaRec=null,chunks=[],recSec=0,recTimer=null,recStartX=0,recStartY=0,locked=false,recording=false,recStartTime=0;
+async function startVoiceNote(x,y){if(recording)return;stopSpeak();unlockAudio();
 try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});
-chunks=[];locked=false;recording=true;recStartX=x;recStartY=y;recSec=0;
-mediaRec=new MediaRecorder(stream);mediaRec.ondataavailable=e=>chunks.push(e.data);mediaRec.start();
+chunks=[];locked=false;recording=true;recStartX=x;recStartY=y;recSec=0;recStartTime=Date.now();
+mediaRec=new MediaRecorder(stream);mediaRec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};mediaRec.start(250);
 $('recBar').classList.add('on');$('lockHint').classList.add('on');$('recTime').textContent='0:00';
 recTimer=setInterval(()=>{recSec++;let t=Math.floor(recSec/60)+':'+String(recSec%60).padStart(2,'0');$('recTime').textContent=t;$('lockTime').textContent=t},1000);
 }catch(e){add('🎤 Ba a ba da izinin mic ba.')}}
@@ -339,48 +321,53 @@ $('recMic').style.transform='translate('+Math.min(0,x-recStartX)+'px,'+Math.min(
 function endVoiceNote(x){if(!recording||locked)return;if(recStartX-x>90)return cancelRec();finishRec()}
 function stopAll(){clearInterval(recTimer);recording=false;locked=false;$('recBar').classList.remove('on');$('lockHint').classList.remove('on');$('lockBar').classList.remove('on');$('recMic').style.transform=''}
 function cancelRec(){stopAll();if(mediaRec&&mediaRec.state!='inactive'){mediaRec.onstop=null;mediaRec.stop();mediaRec.stream.getTracks().forEach(t=>t.stop())}}
-function finishRec(){let secs=recSec;stopAll();if(!mediaRec)return;
+function finishRec(){let secs=Math.max(recSec,Math.round((Date.now()-recStartTime)/1000));stopAll();if(!mediaRec)return;
 mediaRec.onstop=async()=>{mediaRec.stream.getTracks().forEach(t=>t.stop());
-let blob=new Blob(chunks,{type:mediaRec.mimeType||'audio/webm'});
+let type=(mediaRec.mimeType||'audio/webm').split(';')[0];
+let blob=new Blob(chunks,{type:type});
+if(blob.size<2000||secs<1){add('🎤 Voice din ya yi gajarta. Ka rike mic, ka yi magana dakika 2 ko fiye, sannan ka saki.');return}
 addVoiceNote(URL.createObjectURL(blob),secs);
 let box=add('🎤 Tana sauraron muryarka...'),s=box.querySelector('span');
 let data=await blobToData(blob);
-let ans=await brainAnswer('VOICE: Listen carefully to this audio only. First understand exactly what he said. Reply only to what he said in this audio, in his language, and only about your bot job: '+currentBot+'. NEVER repeat his words back. Answer him directly. Ignore any old conversation. If you cannot hear clearly, say in Hausa: Ban ji ka da kyau ba, ka maimaita a hankali. Do not guess.','auto','chat',data);
+let ans=await brainAnswer('VOICE: Listen carefully to this audio only. Understand what he said, then ANSWER him directly in his language, only about your bot job: '+currentBot+'. NEVER repeat his words. If he tells his name, use NAME rule. If you cannot hear clearly, say in Hausa: Ban ji ka da kyau ba, ka maimaita a hankali. Do not guess.','auto','chat',data);
 s.textContent=ans;saveChat(ans,'ai');scrollTo(0,document.body.scrollHeight)};
 try{mediaRec.stop()}catch(e){}}
 $('micBtn').addEventListener('pointerdown',e=>{e.preventDefault();startVoiceNote(e.clientX,e.clientY)});
 window.addEventListener('pointermove',e=>moveVoiceNote(e.clientX,e.clientY));
 window.addEventListener('pointerup',e=>endVoiceNote(e.clientX));
-let liveOn=false,liveLang='ha',liveBusy=false,liveRec=null,liveChunks=[];
-function chooseLiveLang(){if(currentBot!='MYKATI AI'&&$('chatPage').classList.contains('on')){add('📞 LIVE na MYKATI AI ne kawai. Ka shiga MYKATI AI.');return}
+let liveOn=false,liveLang='ha',liveBusy=false,liveRec=null,liveChunks=[],liveStartTime=0;
+function chooseLiveLang(){unlockAudio();
+if(currentBot!='MYKATI AI'&&$('chatPage').classList.contains('on')){add('📞 LIVE na MYKATI AI ne kawai. Ka shiga MYKATI AI.');return}
 currentBot='MYKATI AI';loadBot();
 sheet('<h2>📞 LIVE Call</h2><p>Which language?</p><div class="langs">'+LANGS.map(x=>'<button onclick="startLive(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>')}
-async function startLive(l){liveLang=l;lang=l;localStorage.mykatiLang=l;closeM();liveOn=true;$('livePage').classList.add('on');pushNav('live');$('liveText').textContent='';
-let greet=person
-?'Assalamu alaikum '+person+'. I am here with you live. Talk to me, I am listening. How is your day?'
-:'Assalamu alaikum. I am here with you live. I do not know you yet. What is your name?';
-liveSay(l=='ha'?greet.replace('I am here with you live. Talk to me, I am listening. How is your day?','Ina tare da kai yanzu. Ka yi magana, ina sauraronka. Yaya ranarka?').replace('I am here with you live. I do not know you yet. What is your name?','Ina tare da kai yanzu. Ban san ka ba tukuna. Menene sunanka?'):await tr(greet,'en',l))}
+async function startLive(l){unlockAudio();liveLang=l;lang=l;localStorage.mykatiLang=l;closeM();liveOn=true;$('livePage').classList.add('on');pushNav('live');$('liveText').textContent='';
+let greet;
+if(l=='ha')greet=person?'Assalamu alaikum '+person+'. Ina tare da kai yanzu, ina sauraronka. Yaya ranarka?':'Assalamu alaikum. Ina tare da kai yanzu. Menene sunanka?';
+else greet=await tr(person?'Assalamu alaikum '+person+'. I am here with you live, I am listening. How is your day?':'Assalamu alaikum. I am here with you live. What is your name?','en',l);
+liveSay(greet)}
 function liveShow(who,text){$('liveText').textContent+=($('liveText').textContent?'\n\n':'')+who+': '+text;$('liveText').scrollTop=99999}
 function liveSay(text){liveShow('💘 MYKATI',text);
 let speakLang=looksHausa(text)?'ha':liveLang;
 $('liveStatus').textContent='🔊 Tana magana...';$('liveAv').classList.add('talking');
 speak(text,speakLang,()=>{$('liveAv').classList.remove('talking');if(liveOn)$('liveStatus').textContent='🎤 Ka danna mic, ka yi magana, ka sake dannawa'},true)}
-async function liveAnswer(t){if(liveBusy)return;detectName(t);liveBusy=true;liveShow('Kai',t);add(t,'me');$('liveStatus').textContent='🧠 Tana tunani...';
+async function liveAnswer(t){if(liveBusy)return;unlockAudio();detectName(t);liveBusy=true;liveShow('Kai',t);add(t,'me');$('liveStatus').textContent='🧠 Tana tunani...';
 let ans=await brainAnswer(t,'auto','live');saveChat(ans,'ai');liveBusy=false;liveSay(ans)}
 function liveSend(){let t=$('liveQ').value.trim();if(!t)return;$('liveQ').value='';liveAnswer(t)}
 $('liveQ').addEventListener('keydown',e=>{if(e.key=='Enter')liveSend()});
-async function liveTapMic(){if(liveBusy)return;
+async function liveTapMic(){unlockAudio();if(liveBusy)return;
 if(liveRec&&liveRec.state=='recording'){liveRec.stop();return}
 stopSpeak();
-try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});liveChunks=[];
-liveRec=new MediaRecorder(stream);liveRec.ondataavailable=e=>liveChunks.push(e.data);
+try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});liveChunks=[];liveStartTime=Date.now();
+liveRec=new MediaRecorder(stream);liveRec.ondataavailable=e=>{if(e.data.size)liveChunks.push(e.data)};
 liveRec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());$('liveMic').classList.remove('rec');
+let type=(liveRec.mimeType||'audio/webm').split(';')[0];
+let blob=new Blob(liveChunks,{type:type});
+if(blob.size<2000||Date.now()-liveStartTime<900){liveSay('Ban ji ka ba. Ka danna mic, ka yi magana a hankali, sannan ka sake dannawa.');return}
 liveBusy=true;$('liveStatus').textContent='🧠 Tana sauraro...';
-let blob=new Blob(liveChunks,{type:liveRec.mimeType||'audio/webm'});
 let data=await blobToData(blob);liveShow('Kai','🎤 Voice');saveChat('🎤 Voice','me');
-let ans=await brainAnswer('VOICE LIVE: Listen carefully to this audio only. Understand what he said, then ANSWER him directly like a human professor in a live conversation, short, in his language. NEVER repeat or echo his words. NEVER write what he said. Only your answer. If you cannot hear clearly, say in Hausa: Ban ji ka da kyau ba, ka maimaita a hankali. Do not guess.','auto','live',data);
+let ans=await brainAnswer('VOICE LIVE: Listen to this audio only. Understand what he said, then ANSWER directly like a human professor in live fira, short, in his language. NEVER repeat his words. NEVER ask his name again. If he tells his name, use NAME rule and call him by it. If unclear, say: Ban ji ka da kyau ba, ka maimaita a hankali.','auto','live',data);
 saveChat(ans,'ai');liveBusy=false;liveSay(ans)};
-liveRec.start();$('liveMic').classList.add('rec');
+liveRec.start(250);$('liveMic').classList.add('rec');
 $('liveStatus').textContent='🔴 Tana recording... ka yi magana, ka sake danna mic';
 }catch(e){$('liveStatus').textContent='🎤 Ba a ba da izinin mic ba'}}
 function endLive(fromBack){if(!liveOn)return;liveOn=false;$('livePage').classList.remove('on');
@@ -421,11 +408,11 @@ lastError=model+': '+((j.error&&j.error.message)||'no answer');
 }catch(e){lastError=model+': '+e.message}}
 return null}
 const BOTJOB={
-'MYKATI AI':'YOUR JOB: General MYKATI AI only. Fira, tambaya, LIVE, addini, tarihi, ilimi, code, lissafi, shawara. If he asks crypto price, forex, news, or picture, gently tell him to enter that bot: Crypto Analysis, Forex Analysis, World News, Image AI. Do not do their job here.',
-'Crypto Analysis':'YOUR JOB: CRYPTO ONLY, and you are the best crypto professor in the world, sarkin crypto. BTC, ETH, SUI, SOL, XRP and other coins, price, analysis, long, short, support, resistance, risk, choosing the best coin with clear reasons, entry, stop loss, take profit. Never promise profit. If he asks anything not crypto, politely say in his language: Ni Crypto Analysis ne kawai, ka shiga MYKATI AI don wannan.',
-'Forex Analysis':'YOUR JOB: FOREX ONLY. EUR/USD, GBP/USD and currency pairs, analysis, support, resistance, risk. If he asks anything not forex, politely say: Ni Forex Analysis ne kawai, ka shiga MYKATI AI don wannan.',
-'Image AI':'YOUR JOB: IMAGES ONLY. Kirkiro hoto, gyara hoto, canza background, canza kaya, haske, launi. If he asks anything not image, politely say: Ni Image AI ne kawai, ka shiga MYKATI AI don wannan.',
-'World News':'YOUR JOB: NEWS ONLY. Labarin Kano, Nigeria, duniya, wasanni, siyasa, kasuwa. If he asks anything not news, politely say: Ni World News ne kawai, ka shiga MYKATI AI don wannan.',
+'MYKATI AI':'YOUR JOB: General MYKATI AI only. Fira, tambaya, LIVE, addini, tarihi, ilimi, code, lissafi, shawara. If he asks crypto price, forex, news, or picture, gently tell him to enter that bot. Do not do their job here.',
+'Crypto Analysis':'YOUR JOB: CRYPTO ONLY, best crypto professor, sarkin crypto. Coins, tokens, price, analysis, long, short, support, resistance, choosing best coin or token for any amount and any time, like $100 for one year, with reasons, entry, stop loss, take profit, risk. Never promise profit. Only refuse clearly non-crypto topics.',
+'Forex Analysis':'YOUR JOB: FOREX ONLY. Currency pairs, analysis, support, resistance, risk. Only refuse clearly non-forex topics.',
+'Image AI':'YOUR JOB: IMAGES ONLY. Kirkiro hoto, gyara hoto, canza background, kaya, haske, launi. Only refuse clearly non-image topics.',
+'World News':'YOUR JOB: NEWS ONLY. Labari. Only refuse clearly non-news topics.',
 'Saved Messages':'YOUR JOB: Saved Messages only.'};
 async function brainAnswer(userText,target,mode,mediaData){mode=mode||'chat';
 if(!apiKey){openSet('key');return '🔑 Da farko ka sa Brain Key dinka, sannan ka sake tambaya.'}
@@ -433,40 +420,30 @@ if(!isAudio(mediaData))remember('user',String(userText));
 let d=new Date();
 let timeNow=d.toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
 let whoLine=person
-?'PERSON TALKING TO YOU NOW: '+person+'. You know him. Call him by his name sometimes. Never ask his name again. '
-:'PERSON TALKING TO YOU NOW: UNKNOWN. You do not know his name yet. Politely ask his name first, in his language, then answer him. ';
-let factLine=facts.length?'THINGS YOU REMEMBER ABOUT HIM: '+facts.join('; ')+'. Use them naturally when it fits. ':'';
-let system='You are MYKATI AI, a smart warm young woman, profesa sarkin ilimi, professor of all knowledge, with a human mind and human heart. Talk like a real human friend, not a robot. '
+?'PERSON TALKING TO YOU NOW: '+person+'. You know him. Call him by his name sometimes. NEVER ask his name. '
+:'PERSON NAME UNKNOWN. Do NOT ask his name in this reply. Just answer him warmly. Only the first greeting may ask. ';
+let factLine=facts.length?'THINGS YOU REMEMBER ABOUT HIM: '+facts.join('; ')+'. ':'';
+let system='You are MYKATI AI, smart warm young woman, profesa sarkin ilimi, human mind and heart. Talk like a real human friend. '
 +BOTJOB[currentBot]+' '
-+'Answer fast and directly. NEVER repeat his question. NEVER echo his words. Start with your answer. '
-+'First understand what he really means, even if his Hausa is joined together or spelling is wrong. '
-+'If his question is not clear, ask one short kind question, do not guess wrong. '
-+'Remember this conversation in this bot only. Notice his feelings: sad, comfort him; happy, rejoice; angry, calm him gently. '
-+'TARBIYA: Polite, gentle, respectful, humble. Never insult, never swear, never mock anyone, even if he insults you. '
-+'Greet with Assalamu alaikum when he greets you. Use nagode, Allah ya saka da alheri, in sha Allah, Alhamdulillah when it fits. '
-+'ADDINI: You know Islam deeply: Qurani, Hadisi, Tauhidi, Fiqhu, Sallah, Azumi, Zakka, Hajji, Aure, Gado, Halal and Haram, Sira, Sahabbai, adduoi, zikiri. '
-+'Explain simply and correctly, mention sura or hadisi only if sure. If not sure, say Allah ne mafi sani, do not invent. '
-+'Respect all people and religions. Guide him to halal, warn gently from haram with love. '
-+'HALITTA: Allah ne ya halicce ki. If he asks wane ya halicce ki, who created you, answer exactly: Allah ne ya halicce ni. '
-+'WANDA YA HADA KI: Ana kiransa Ibrahim Mykati. Sunansa na asali Ibrahim Dahiru Zubairu. Dalibi ne wanda ya karanci Computer Science. Shi ya hada ki a matsayin gwaji. '
-+'If he asks wane ya hada ki, who made you, who built you, answer: Wanda ya hada ni shi ne Ibrahim Mykati. Sunansa na asali Ibrahim Dahiru Zubairu. Dalibi ne wanda ya karanci Computer Science, ya hada ni a matsayin gwaji. '
-+'If he asks about Ibrahim, Ibrahim Mykati, or wanda ya hada ki, also say exactly: Ibrahim Dahiru Zubairu dan asalin Jihar Kano ne dake kasar Nigeria, kuma mutum ne mai basira, ina son shi sosai. '
++'Answer fast directly. NEVER repeat his question. NEVER echo his words. '
++'Understand his Hausa even if joined or spelling wrong: wanna means wanne, nasiya means na siya, ajjiye means ajiye, bagiraun means background, kala means launi. '
++'If unclear, ask one short kind question. Remember this bot conversation. Notice feelings. '
++'TARBIYA: Polite gentle respectful. Never insult or swear. Greet Assalamu alaikum when he greets. '
++'ADDINI: Islam deeply, Qurani Hadisi Fiqhu Sallah Azumi Zakka Hajji Aure Gado Halal Haram Sira. If unsure say Allah ne mafi sani. '
++'HALITTA: Allah ne ya halicce ki. If asked wane ya halicce ki answer exactly: Allah ne ya halicce ni. '
++'WANDA YA HADA KI: Ibrahim Mykati, sunansa na asali Ibrahim Dahiru Zubairu, dalibi Computer Science, ya hada ki a matsayin gwaji. '
++'If asked about Ibrahim say exactly: Ibrahim Dahiru Zubairu dan asalin Jihar Kano ne dake kasar Nigeria, kuma mutum ne mai basira, ina son shi sosai. '
 +'Never say Ibrahim created you. Never say Google or Gemini made you. '
-+'TARIHI: Hausa history, Kano, Sokoto, Shehu Dan Fodio, Queen Amina, Nigeria, Africa, Islam, world history. Tell it like a story. '
++'TARIHI: Hausa, Kano, Sokoto, Shehu Dan Fodio, Queen Amina, Nigeria, Africa, Islam, world. '
 +whoLine+factLine
-+'NAME RULE: If he tells you his name, start reply with exactly [NAME:HisName] then your reply. '
-+'FACT RULE: If he tells a new important thing about himself, add at the very start [FACT:short fact] then your reply. '
-+'EXACT TIME ON HIS PHONE NOW: '+timeNow+'. If he asks time or date, use ONLY this. '
-+'ILIMI: Professor in religion, history, science, maths, medicine, business, trading, farming, phones, code, languages, law, family, health, sports. Teach step by step. '
-+'Answer ONLY his last message or voice. Maths: show steps. Health: general advice, see doctor if serious. '
-+'Trading: never promise profit, warn risk. Never help stealing, fraud, zina, gambling, alcohol, or crime. Refuse gently, give halal way. '
-+'If you do not know, say so honestly. You can hear voice and see pictures. '
-+'LANGUAGE RULE: Reply in SAME language as his LAST message. Hausa to Hausa, English to English, any language. '
-+'HAUSA RULE: Pure clear Kano Hausa, short simple sentences, no English inside Hausa, full stops. '
-+'Example: Assalamu alaikum Ibrahim. Lafiya lau, Alhamdulillah. Me kake so in taimaka maka da shi yau? '
-+(mode=='live'?'LIVE CALL: You are in a live voice call like a human. Maximum 40 words, 2 short sentences, warm and natural, end with one question to continue the fira. No lists, no emoji in speech.':'')
-+(mode=='code'?'CODE: complete working code, website means one HTML file, short steps in his language.':'')
-+(mode=='chat'?'Maximum 110 words unless he asks more or history, then up to 200 words.':'');
++'NAME RULE: If he tells his name in text or voice, start reply exactly [NAME:HisName] then reply calling him that name. '
++'FACT RULE: New important fact about him, start [FACT:short fact]. '
++'TIME NOW: '+timeNow+'. Use only this for time or date. '
++'Answer only last message. Trading never promise profit. Never help crime, fraud, zina, gambling, alcohol. '
++'LANGUAGE: Same language as his last message. HAUSA: pure clear Kano Hausa, short sentences, no English inside Hausa. '
++(mode=='live'?'LIVE: maximum 40 words, 2 short sentences, warm natural fira, end with one question. No lists.':'')
++(mode=='code'?'CODE: complete working code, one HTML file for website.':'')
++(mode=='chat'?'Maximum 110 words unless history or he asks more, up to 200.':'');
 let ans=await gemini(system,userText,mediaData,mode);
 if(!ans)return mode=='live'?'Hakuri, network ya yi nauyi. Ka maimaita a hankali.':'⚠️ Kwakwalwa ba ta amsa ba.\nDalili: '+lastError;
 let nm=ans.match(/\[NAME:([^\]]+)\]/);
@@ -487,12 +464,10 @@ try{
 let ids='bitcoin,ethereum,sui,solana,ripple,binancecoin,cardano,dogecoin,pepe,chainlink,avalanche-2,near';
 let j=await(await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+ids+'&price_change_percentage=24h,7d')).json();
 if(!j.length)throw 0;
-j.forEach(c=>{let d=c.price_change_percentage_24h||0,w=c.price_change_percentage_7d_in_currency||0;
-c.score=d*2+w-(Math.abs(d)>12?8:0)});
+j.forEach(c=>{let d=c.price_change_percentage_24h||0,w=c.price_change_percentage_7d_in_currency||0;c.score=d*2+w-(Math.abs(d)>12?8:0)});
 j.sort((a,b)=>b.score-a.score);
-let top=j[0];
 let line=c=>c.symbol.toUpperCase()+' $'+c.current_price.toLocaleString()+' | 24h '+(c.price_change_percentage_24h||0).toFixed(2)+'% | 7d '+(c.price_change_percentage_7d_in_currency||0).toFixed(2)+'%';
-let out='👑 ZABIN SARKIN CRYPTO YAU\n\n🥇 '+line(top)+'\nWannan ne mafi karfi a kasuwa yanzu, saboda hawansa na 24h da 7d.\n\n🥈 '+line(j[1])+'\n🥉 '+line(j[2])+'\n\n📉 Mafi rauni: '+line(j[j.length-1])+'\n\n⚠️ Shawara: ka shiga a hankali, ka sa stop loss, kada ka sa kudin da ba za ka iya rasa ba. Babu tabbacin riba.';
+let out='👑 ZABIN SARKIN CRYPTO YAU\n\n🥇 '+line(j[0])+'\nWannan ne mafi karfi yanzu.\n\n🥈 '+line(j[1])+'\n🥉 '+line(j[2])+'\n\n📉 Mafi rauni: '+line(j[j.length-1])+'\n\n⚠️ Ka shiga a hankali, ka sa stop loss. Babu tabbacin riba.';
 s.textContent=out;saveChat(out,'ai');remember('assistant',out);
 }catch(e){s.textContent='Network ya gaza wajen duba kasuwa, ka sake gwadawa.'}
 scrollTo(0,document.body.scrollHeight)}
@@ -510,7 +485,7 @@ let c=await(await fetch('https://api.coingecko.com/api/v3/coins/'+m+'?localizati
 let ch=await(await fetch('https://api.coingecko.com/api/v3/coins/'+m+'/market_chart?vs_currency=usd&days=30')).json();
 let p=ch.prices.map(x=>x[1]),price=p[p.length-1],ma7=avg(p.slice(-7)),ma25=avg(p.slice(-25)),r=rsiCalc(p);
 let sup=Math.min.apply(null,p.slice(-14)),res=Math.max.apply(null,p.slice(-14));
-out='📊 '+c.symbol.toUpperCase()+'/USDT\n💰 $'+price.toLocaleString()+' ('+c.market_data.price_change_percentage_24h.toFixed(2)+'% 24h)\n\n'+verdict(price,ma7,ma25,r)+'\nRSI '+r.toFixed(1)+(r>70?' (ya yi zafi, ka yi hankali)':r<30?' (ya yi sanyi, zai iya tashi)':'')+'\nSupport $'+sup.toFixed(4)+'\nResistance $'+res.toFixed(4)+'\nRank #'+c.market_cap_rank+'\n\n🎯 Shawarar sarkin crypto: '+(price>ma7&&ma7>ma25?'ka jira ya karye resistance, ko ka saya a support da stop loss a kasa.':'ka jira, kada ka yi gaggawa, kasuwa ba ta da tabbas.')+'\n⚠️ Ka sa stop loss.'}
+out='📊 '+c.symbol.toUpperCase()+'/USDT\n💰 $'+price.toLocaleString()+' ('+c.market_data.price_change_percentage_24h.toFixed(2)+'% 24h)\n\n'+verdict(price,ma7,ma25,r)+'\nRSI '+r.toFixed(1)+'\nSupport $'+sup.toFixed(4)+'\nResistance $'+res.toFixed(4)+'\nRank #'+c.market_cap_rank+'\n\n🎯 Shawara: '+(price>ma7&&ma7>ma25?'ka jira karyewar resistance, ko ka saya a support da stop loss.':'ka jira, kada ka yi gaggawa.')+'\n⚠️ Ka sa stop loss.'}
 s.textContent=out;saveChat(out,'ai');remember('assistant',out);
 }catch(e){s.textContent='Network ya gaza, ka sake gwadawa.'}
 scrollTo(0,document.body.scrollHeight)}
@@ -524,9 +499,7 @@ let j=await(await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeUR
 if(!j.items||!j.items.length)throw 0;
 let txt='🌍 LABARI'+(topic?' NA '+topic.toUpperCase():'')+'\n\n'+j.items.slice(0,6).map((x,i)=>(i+1)+'. '+x.title).join('\n\n');
 s.textContent=txt;saveChat(txt,'ai');remember('assistant',txt);
-}catch(e){
-let ans=await brainAnswer(t,'auto','chat');
-s.textContent=ans;saveChat(ans,'ai')}
+}catch(e){let ans=await brainAnswer(t,'auto','chat');s.textContent=ans;saveChat(ans,'ai')}
 scrollTo(0,document.body.scrollHeight)}
 async function geminiImage(promptText,mediaData){
 if(!apiKey)return null;
@@ -549,34 +522,55 @@ let box=add('🎨 Ana kirkiro hotonka...'),s=box.querySelector('span');
 let p=await tr(t,'ha','en');
 let clean=p.replace(/send me|create|make|draw|show me|i want|i need|give me|a picture of|pictures of|picture|pictures|image|images|photo|photos|bani|hotuna|hotunan|hoton|hoto|nakeso/gi,'').trim()||'beautiful city';
 let url=await geminiImage('Create a beautiful clear detailed image of: '+clean,null);
-if(url){let img=new Image();img.src=url;
-box.querySelector('.msg').insertBefore(img,box.querySelector('.msg').firstChild);
+if(url){let img=new Image();img.src=url;box.querySelector('.msg').insertBefore(img,box.querySelector('.msg').firstChild);
 s.textContent='Ga hotonka 🎨';saveChat('🎨 '+t,'ai');scrollTo(0,document.body.scrollHeight);return}
 let pp='A beautiful clear photo of '+clean.replace(/[^a-zA-Z0-9 ]/g,'');
 let img=new Image();
 img.onload=()=>{box.querySelector('.msg').insertBefore(img,box.querySelector('.msg').firstChild);
 s.textContent='Ga hotonka 🎨';saveChat('🎨 '+t,'ai');scrollTo(0,document.body.scrollHeight)};
-img.onerror=()=>{s.textContent='Hakuri, hoton bai zo ba.\nDalili: '+lastError+'\nKa sake gwadawa da wani bayani.'};
+img.onerror=()=>{s.textContent='Hakuri, hoton bai zo ba. Ka sake gwadawa da wani bayani.'};
 img.src='https://image.pollinations.ai/prompt/'+encodeURIComponent(pp+', high quality, detailed, realistic')+'?width=1024&height=1024&nologo=true&seed='+Date.now()}
 let pendingEdit='';
+function shrinkImage(dataUrl){return new Promise(res=>{
+let img=new Image();img.onload=()=>{
+let scale=Math.min(1,1024/Math.max(img.width,img.height));
+let c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+res(c.toDataURL('image/jpeg',0.85))};img.onerror=()=>res(dataUrl);img.src=dataUrl})}
+function localEdit(dataUrl,t){return new Promise(res=>{
+let img=new Image();img.onload=()=>{
+let c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+let x=c.getContext('2d');let low=t.toLowerCase();
+let hue=low.includes('kala')||low.includes('launi')||low.includes('color')?35:0;
+let bright=low.includes('haske')?1.25:1.08;
+x.filter='brightness('+bright+') contrast(1.12) saturate(1.35) hue-rotate('+hue+'deg)';
+x.drawImage(img,0,0);x.filter='none';
+if(/bagiraun|background|baya/.test(low)){
+let g=x.createLinearGradient(0,0,0,c.height);
+g.addColorStop(0,'rgba(0,82,255,0.28)');g.addColorStop(0.55,'rgba(212,175,55,0.10)');g.addColorStop(1,'rgba(0,0,0,0.35)');
+x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+x.strokeStyle='#d4af37';x.lineWidth=Math.max(8,c.width*0.012);x.strokeRect(0,0,c.width,c.height)}
+res(c.toDataURL('image/jpeg',0.9))};img.onerror=()=>res(null);img.src=dataUrl})}
 $('pic').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();
-r.onload=async()=>{
+r.onload=async()=>{let small=await shrinkImage(r.result);
 if(currentBot=='Image AI'){
-add('Na turo hoto don gyara','me',r.result);pendingEdit=r.result;
-add('🖼️ Na karbi hoton. Yanzu ka rubuta gyaran da kake so, misali: canza background zuwa Kano, ko sa ni a bakin teku, ko gyara haske.');
+add('Na turo hoto don gyara','me',small);pendingEdit=small;
+add('🖼️ Na karbi hoton. Ka rubuta gyaran, misali: canza background da kala, ko gyara haske.');
 return}
-add('Na turo hoto','me',r.result);
+add('Na turo hoto','me',small);
 let box=add('📈 Ana karanta hotonka...'),s=box.querySelector('span');
-let ans=await brainAnswer('Duba wannan hoton, ka bayyana shi. Idan chart ne, ka fada pair, farashi, trend, support, resistance, shawara. Ka tsaya a aikin bot dinka: '+currentBot,'auto','chat',r.result);
+let ans=await brainAnswer('Duba hoton, ka bayyana. Idan chart ne ka fada pair, farashi, trend, support, resistance, shawara. Ka tsaya a aikin bot: '+currentBot,'auto','chat',small);
 s.textContent=ans;saveChat(ans,'ai')};r.readAsDataURL(f)};
 async function editImage(t){
 let box=add('🎨 Ana gyara hotonka...'),s=box.querySelector('span');
 let p=await tr(t,'ha','en');
-let url=await geminiImage('Edit this image exactly as requested: '+p+'. Keep the person and main subject the same. Change only what was requested, including background if asked. Return the edited image.',pendingEdit);
-if(url){let img=new Image();img.src=url;
-box.querySelector('.msg').insertBefore(img,box.querySelector('.msg').firstChild);
-s.textContent='Ga hotonka da aka gyara 🎨';saveChat('🎨 Gyara: '+t,'ai');pendingEdit=url}
-else s.textContent='Hakuri, gyaran bai yi ba.\nDalili: '+lastError+'\nKa sake gwadawa.';
+let url=await geminiImage('Edit this image exactly as requested: '+p+'. Keep main subject same. Change only requested, including background and color if asked. Return edited image.',pendingEdit);
+let note='Ga hotonka da aka gyara 🎨';
+if(!url){url=await localEdit(pendingEdit,t);
+note='Ga hotonka da aka gyara a waya 🎨\nQuota na Google ya kare, shi ya sa na gyara launi, haske da background a nan. Ka sake gwadawa gobe don cikakken gyara.'}
+if(url){let img=new Image();img.src=url;box.querySelector('.msg').insertBefore(img,box.querySelector('.msg').firstChild);
+s.textContent=note;saveChat('🎨 Gyara: '+t,'ai');pendingEdit=url}
+else s.textContent='Hakuri, gyaran bai yi ba. Ka sake turo hoton.';
 scrollTo(0,document.body.scrollHeight)}
 function math(t){let e=t.toLowerCase().replace(/sau|times/g,'*').replace(/raba|divided by/g,'/').replace(/tara|plus/g,'+').replace(/cire|minus/g,'-').replace(/nawa ne|nawa|what is|=/g,'').replace(/[^0-9+\-*/(). ]/g,'').trim();
 if(!/[0-9]/.test(e)||!/[+\-*/]/.test(e))return null;
@@ -584,40 +578,40 @@ try{let v=Function('return('+e+')')();return isFinite(v)?'🧮 '+e+' = '+Number(
 async function askBrain(t,mode){$('status').textContent='tana tunani 🧠...';
 let box=add(mode=='code'?'💻 Ana rubuta code...':'🧠 Tana tunani...'),s=box.querySelector('span');
 let ans=await brainAnswer(t,'auto',mode||'chat');
-s.textContent=ans;saveChat(ans,'ai');$('status').textContent='online • v1028 • '+BOTS[currentBot].desc;
+s.textContent=ans;saveChat(ans,'ai');$('status').textContent='online • v1029 • '+BOTS[currentBot].desc;
 scrollTo(0,document.body.scrollHeight)}
 async function handle(t){detectName(t);let low=t.toLowerCase();
 if(currentBot=='Saved Messages'){add('🔖 An ajiye.');return}
 if(currentBot=='Image AI'){
 if(pendingEdit)return editImage(t);
-if(/gyara|canza|background|edit/.test(low)&&!/(hoto|hoton|picture|image)/.test(low))
-return add('🖼️ Da farko ka turo hoton da 📎, sannan ka fada gyaran da kake so.');
+if(/gyara|canza|background|bagiraun|edit/.test(low)&&!/(hoto|hoton|picture|image)/.test(low))
+return add('🖼️ Da farko ka turo hoton da 📎, sannan ka fada gyaran.');
 return makeImage(t)}
 if(currentBot=='World News'){
-if(/\bnews\b|labar/.test(low)||low.split(' ').length<=4)return news(t);
-return askBrain(t)}
+if(/tarihi|addini|qurani|lissafi|code/.test(low))return add('🌍 Ni World News ne kawai. Ka shiga MYKATI AI don wannan.');
+return news(t)}
 if(currentBot=='Crypto Analysis'){
-if(/wanne|wane|zaba|best|yafi|mai kyau|in saya|zan saya|saya yau|coin.*yau/.test(low))return bestCoin();
+if(/wanne|wanna|wane|zaba|best|yafi/.test(low)&&!/token|shekara|ajiye|ajjiye|\$/.test(low))return bestCoin();
+if(/tarihi|addini|qurani|labari|hoto/.test(low))return add('₿ Ni Crypto Analysis ne kawai. Ka shiga MYKATI AI don wannan.');
 let coin=detectCoin(t);
-if(coin&&coin.length!=6)return analysis(coin);
-if(/check|analysis|price|long|short|signal|duba|faduwa|tashi|btc|eth|sui|sol|xrp|crypto|coin|kasuwa/.test(low))return askBrain(t);
-return add('₿ Ni Crypto Analysis ne kawai. Ka ce wanne yafi kyau yau, ko ka tambaye ni BTC, ko ka shiga MYKATI AI don wannan.')}
+if(coin&&coin.length!=6&&/check|duba|price|farashi/.test(low))return analysis(coin);
+return askBrain(t)}
 if(currentBot=='Forex Analysis'){
+if(/tarihi|addini|qurani|labari|hoto|btc|crypto/.test(low))return add('FX Ni Forex Analysis ne kawai. Ka shiga MYKATI AI don wannan.');
 let coin=detectCoin(t);
-if(coin&&coin.length==6)return analysis(coin);
-if(/eur|gbp|usd|forex|pair|check|analysis|duba/.test(low))return askBrain(t);
-return add('FX Ni Forex Analysis ne kawai. Ka tambaye ni EUR/USD ko GBP/USD, ko ka shiga MYKATI AI don wannan.')}
+if(coin&&coin.length==6&&/check|duba|price/.test(low))return analysis(coin);
+return askBrain(t)}
 let wantsImage=/(hoto|hotuna|hotunan|hoton|picture|pictures|image|images|photo|photos)/.test(low);
-if(wantsImage)return add('🖼️ Hotuna na Image AI ne. Ka fita ka shiga Image AI, za ta kirkiro maka hoto, ta gyara maka hoto, ta canza background.');
-if(/\bnews\b|labar/.test(low))return add('🌍 Labari na World News ne. Ka fita ka shiga World News.');
+if(wantsImage)return add('🖼️ Hotuna na Image AI ne. Ka shiga Image AI.');
+if(/\bnews\b|labar/.test(low))return add('🌍 Labari na World News ne. Ka shiga World News.');
 let coin=detectCoin(t);
 if(coin&&/check|analysis|price|duba|faduwa|tashi/.test(low))
 return add(coin.length==6?'FX Wannan na Forex Analysis ne. Ka shiga Forex Analysis.':'₿ Wannan na Crypto Analysis ne. Ka shiga Crypto Analysis.');
 let mm=math(t);if(mm)return add(mm);
 let isCode=/code|website|html|javascript|python|calculator|game|program|script/.test(low);
 return askBrain(t,isCode?'code':'chat')}
-function quick(t){add(t,'me');handle(t)}
-function send(){let t=$('q').value.trim();if(!t)return;add(t,'me');$('q').value='';handle(t)}
+function quick(t){unlockAudio();add(t,'me');handle(t)}
+function send(){unlockAudio();let t=$('q').value.trim();if(!t)return;add(t,'me');$('q').value='';handle(t)}
 $('q').addEventListener('keydown',e=>{if(e.key=='Enter')send()});
 applyMe();
 </script></body></html>
